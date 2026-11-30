@@ -557,14 +557,14 @@ func set_darkness(darkness: float) -> void:
 ## simulated pneumatically: 5.0 bar pipe released, a 1.5 bar drop at full
 ## service and venting on emergency, and cylinder pressure proportional to the
 ## demand up to 3.8 bar. ESTIMATED, typical of the class.
-func update_instruments(kmh: float, limit_kmh: float, power: int, brake: int,
+func update_instruments(kmh: float, limit_kmh: float, power: int, brake: float,
 		emergency: bool, traction_n: float, v_ms: float, doors_open: bool,
 		clock: String, tgt_kmh := -1.0, tgt_dist := -1.0, sys := "ETCS",
 		msg := "") -> void:
 	if _console == null:
 		return
-	var bp := 0.0 if emergency else 5.0 - 1.5 * float(brake) / 7.0
-	var bc := 3.8 if emergency else 3.8 * float(brake) / 7.0
+	var bp := 0.0 if emergency else 5.0 - 1.5 * brake
+	var bc := 3.8 if emergency else 3.8 * brake
 	var amps := traction_n * maxf(v_ms, 1.5) / 3000.0 * (1.0 if power > 0 else 0.0)
 	_set_needle("speed", kmh, 0.0, 160.0)
 	_set_needle("limit", limit_kmh, 0.0, 160.0)
@@ -573,14 +573,17 @@ func update_instruments(kmh: float, limit_kmh: float, power: int, brake: int,
 	_set_needle("kv", 3.25, 0.0, 4.0)
 	_set_needle("amp", clampf(amps, -1000.0, 1000.0), -1000.0, 1000.0)
 	if _controller != null:
-		# Pull back for power, push forward for brake: 4 degrees a notch.
+		# As on the MS96: push the handle forward (away from the driver) for
+		# traction, P7 all the way forward; pull it back for the brake, EB
+		# fully back. Negative rotation about x tips the top away from the
+		# driver.
 		var ang := 0.0
 		if emergency:
-			ang = -38.0
+			ang = 38.0
 		elif power > 0:
-			ang = 4.0 * float(power)
+			ang = -4.5 * float(power)
 		else:
-			ang = -4.0 * float(brake)
+			ang = 30.0 * brake
 		_controller.rotation_degrees.x = ang
 	for l in _door_lamps:
 		l.material_override = _lamp_on if doors_open else _lamp_off

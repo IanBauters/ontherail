@@ -42,6 +42,7 @@ const POST_SPACING := 12.0
 
 
 static func build(track: TrackData, parent: Node3D) -> void:
+	_lights.clear()
 	for st in track.stations:
 		var s_c := float(st["s"])
 		var s0 := clampf(s_c - PLATFORM_LENGTH * 0.5, 0.0, track.length)
@@ -78,6 +79,15 @@ static func _build_platform(track: TrackData, parent: Node3D, track_index: int,
 		var up := Vector3.UP
 		var in_off := side * EDGE_OFFSET
 		var out_off := side * (EDGE_OFFSET + PLATFORM_HALF_WIDTH)
+		# An island platform: where another track runs alongside on this side
+		# (Waregem's third track, from OSM), the platform reaches across to
+		# serve it, stopping the same clearance short of that track.
+		var base_off := (c - track.position_at(s)).dot(track.left_at(s))
+		var other := SideTracks.nearest_offset(s, side, 18.0 + absf(base_off))
+		if other != INF:
+			var rel := (other - base_off) * side
+			if rel > EDGE_OFFSET * 2.0 + 1.0 and rel < 16.0:
+				out_off = side * (rel - EDGE_OFFSET)
 		var edge_off := side * (EDGE_OFFSET + EDGE_STRIP)
 		var top_y := c.y + PLATFORM_HEIGHT
 		var bot_y := c.y - PLATFORM_DEPTH
@@ -126,6 +136,7 @@ static func _build_platform(track: TrackData, parent: Node3D, track_index: int,
 	_build_name_board(track, parent, track_index, side, (s0 + s1) * 0.5,
 			station_name)
 	_build_stop_marker(track, parent, track_index, side, s0 + 6.0)
+	_build_lamps(track, parent, track_index, side, s0, s1)
 
 
 static func _build_canopy(track: TrackData, parent: Node3D, track_index: int,
@@ -185,6 +196,89 @@ static func _build_canopy(track: TrackData, parent: Node3D, track_index: int,
 	mi.mesh = st.commit()
 	mi.material_override = Materials.canopy()
 	parent.add_child(mi)
+
+
+## Platform lighting: a lamp post every LAMP_SPACING metres with a head that
+## glows after dark, and real lights over the platform. The lights are
+## switched on only near the train (see `update_lights`), because a phone
+## cannot afford dozens of lights at once.
+const LAMP_SPACING := 20.0
+const LIGHT_SPACING := 40.0
+const LAMP_HEIGHT := 4.6
+
+static var _lights: Array[OmniLight3D] = []
+static var _lamp_mat: StandardMaterial3D
+
+
+static func lamp_material() -> StandardMaterial3D:
+	if _lamp_mat == null:
+		_lamp_mat = StandardMaterial3D.new()
+		_lamp_mat.albedo_color = Color(0.9, 0.88, 0.8)
+		_lamp_mat.emission_enabled = true
+		_lamp_mat.emission = Color(1.0, 0.86, 0.62)
+		_lamp_mat.emission_energy_multiplier = 0.0
+	return _lamp_mat
+
+
+static func _build_lamps(track: TrackData, parent: Node3D, track_index: int,
+		side: float, s0: float, s1: float) -> void:
+	var posts := SurfaceTool.new()
+	posts.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var heads := SurfaceTool.new()
+	heads.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var off := side * (EDGE_OFFSET + 1.5)
+	var ps := s0 + 8.0
+	var since_light := LIGHT_SPACING
+	while ps <= s1 - 4.0:
+		var c := track.position_on(track_index, ps)
+		var l := track.left_on(track_index, ps)
+		var t := track.tangent_on(track_index, ps)
+		var base := c + l * off + Vector3.UP * PLATFORM_HEIGHT
+		var h := LAMP_HEIGHT - PLATFORM_HEIGHT
+		TrackMesh._box_at(posts, base + Vector3.UP * h * 0.5, Vector3(0.10, h, 0.10), l, t)
+		# Arm out over the platform edge, and the lamp head on it.
+		var arm_end := base - l * side * 0.9 + Vector3.UP * h
+		TrackMesh._box_at(posts, (base + Vector3.UP * h + arm_end) * 0.5,
+				Vector3(0.9, 0.06, 0.06), l, t)
+		TrackMesh._box_at(heads, arm_end - Vector3.UP * 0.08, Vector3(0.50, 0.10, 0.22), l, t)
+		since_light += LAMP_SPACING
+		if since_light >= LIGHT_SPACING:
+			since_light = 0.0
+			var light := OmniLight3D.new()
+			light.light_color = Color(1.0, 0.86, 0.62)
+			light.light_energy = 0.0
+			light.omni_range = 16.0
+			light.omni_attenuation = 1.2
+			light.shadow_enabled = false
+			light.visible = false
+			parent.add_child(light)
+			light.global_position = arm_end - Vector3.UP * 0.3
+			_lights.append(light)
+		ps += LAMP_SPACING
+	for pair in [[posts, Materials.signal_mast(), "LampPosts%d" % track_index],
+			[heads, lamp_material(), "LampHeads%d" % track_index]]:
+		var stt: SurfaceTool = pair[0]
+		stt.generate_normals()
+		var mi := MeshInstance3D.new()
+		mi.name = pair[2]
+		mi.mesh = stt.commit()
+		mi.material_override = pair[1]
+		parent.add_child(mi)
+
+
+## Light the stations for the time of day: lamp heads glow and the lights near
+## `near` come on as it gets dark (`darkness` 0 by day, 1 at night). Dusk, not
+## full night, is when station lighting switches on.
+static func update_lights(near: Vector3, darkness: float) -> void:
+	var on := clampf((darkness - 0.15) / 0.35, 0.0, 1.0)
+	if _lamp_mat != null:
+		_lamp_mat.emission_energy_multiplier = 3.0 * on
+	for light in _lights:
+		if not is_instance_valid(light):
+			continue
+		var close := light.global_position.distance_to(near) < 450.0
+		light.visible = on > 0.0 and close
+		light.light_energy = 2.2 * on
 
 
 static func _build_name_board(track: TrackData, parent: Node3D,

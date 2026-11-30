@@ -68,6 +68,9 @@ var s := 0.0            ## chainage along the route, metres
 var v := 0.0            ## speed, m/s
 var power_step := 0     ## 0 (coast) .. 7 (full traction)
 var brake_step := 0     ## 0 (released) .. 7 (full service brake)
+## The brake handle's position, 0..1, stepless. The driver's handle sets this
+## directly; `brake_step` follows it (rounded up) for the code that wants steps.
+var brake_demand := 0.0
 var emergency := false
 var doors_open := false
 var door_left_open := false
@@ -128,6 +131,7 @@ func reset(at_s: float, at_v := 0.0) -> void:
 	v = at_v
 	power_step = 0
 	brake_step = 0
+	brake_demand = 0.0
 	emergency = false
 	brake_application = 0.0
 	traction_application = 0.0
@@ -145,11 +149,23 @@ func set_power_step(step: int) -> void:
 	if power_step > 0 and brake_step > 0 and not emergency:
 		# A real handle cannot be in power and brake at once; power wins.
 		brake_step = 0
+		brake_demand = 0.0
 
 
 ## Select a brake step, 0..7. Step 0 is released, 7 is full service brake.
 func set_brake_step(step: int) -> void:
 	brake_step = clampi(step, 0, BRAKE_STEPS)
+	brake_demand = float(brake_step) / float(BRAKE_STEPS)
+	if brake_step > 0 and power_step > 0:
+		power_step = 0
+
+
+## Set the brake handle anywhere in its travel, 0 (released) .. 1 (full
+## service). There are no notches: the brake is felt, not counted.
+func set_brake_demand(f: float) -> void:
+	brake_demand = clampf(f, 0.0, 1.0)
+	brake_step = int(ceil(brake_demand * float(BRAKE_STEPS) - 0.001)) \
+			if brake_demand > 0.001 else 0
 	if brake_step > 0 and power_step > 0:
 		power_step = 0
 
@@ -159,6 +175,7 @@ func set_emergency(active: bool) -> void:
 	if active:
 		power_step = 0
 		brake_step = BRAKE_STEPS
+		brake_demand = 1.0
 
 
 ## Request door release. Doors cannot be released on a moving train: the
@@ -183,7 +200,7 @@ func power_fraction() -> float:
 
 ## Fraction of full service brake currently requested, 0..1.
 func brake_fraction() -> float:
-	return float(brake_step) / float(BRAKE_STEPS)
+	return brake_demand if brake_step > 0 else 0.0
 
 
 ## What the driver's handle reads, in the form the HUD and the cab show it:
@@ -194,7 +211,7 @@ func handle_text() -> String:
 	if power_step > 0:
 		return "%d P" % power_step
 	if brake_step > 0:
-		return "%d B" % brake_step
+		return "B %d%%" % int(round(brake_demand * 100.0))
 	return "0 N"
 
 

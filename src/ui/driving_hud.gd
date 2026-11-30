@@ -459,7 +459,7 @@ static func _short_aspect(aspect: int) -> String:
 		SignalPlan.Aspect.RED:
 			return "RED"
 		SignalPlan.Aspect.APPROACH:
-			return "YELLOW"
+			return "DOUBLE YELLOW"
 		SignalPlan.Aspect.DOUBLE_YELLOW:
 			return "DOUBLE YELLOW"
 		_:

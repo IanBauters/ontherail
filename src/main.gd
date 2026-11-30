@@ -173,6 +173,7 @@ func _ready() -> void:
 				return
 
 	physics.reset(session.start_km * 1000.0, 0.0)
+	_prev_sim_s = physics.s
 	_route_dir = session.route_dir if not session.skip_menu \
 			else str(_args.get("route", DEFAULT_ROUTE))
 	if session.weather_live and not _args.has("time"):
@@ -228,7 +229,7 @@ func _ready() -> void:
 	controls.build()
 	if _args.has("no-hud"):
 		controls.visible = false
-	controls.brake_changed.connect(func(step: int) -> void: physics.set_brake_step(step))
+	controls.brake_changed.connect(func(f: float) -> void: physics.set_brake_demand(f))
 	controls.power_changed.connect(func(step: int) -> void: physics.set_power_step(step))
 	# EB on the master controller is the emergency brake; leaving EB releases it.
 	controls.emergency_changed.connect(func(on: bool) -> void:
@@ -273,6 +274,22 @@ func _ready() -> void:
 	_apply_train_transform()
 	# Debug: --top-view=H looks straight down from H metres over the train,
 	# for checking that the aerial photo lies under the track.
+	# Debug: --signal-view looks at the next signal from a few metres in front
+	# of it, beside the line, for checking how signals look.
+	if _args.has("signal-view"):
+		var sig := signal_plan.next_signal(physics.s)
+		if sig != null:
+			var cam := Camera3D.new()
+			cam.name = "SignalView"
+			add_child(cam)
+			var at := track.position_at(sig.s - 9.0) + Vector3.UP * 3.4 \
+					+ track.left_at(sig.s) * 1.2
+			var target := track.position_at(sig.s) + Vector3.UP * 3.5 \
+					+ track.left_at(sig.s) * track.outer_side(0) * SignalPlan.MAST_OFFSET
+			cam.global_position = at
+			cam.look_at(target, Vector3.UP)
+			cam.fov = 40.0
+			cam.make_current.call_deferred()
 	if _args.has("top-view"):
 		var top := Camera3D.new()
 		top.name = "TopView"
@@ -482,6 +499,10 @@ func _build_track() -> void:
 	root.name = "PermanentWay"
 	add_child(root)
 	TrackMesh.build_static(track, root)
+	# Extra tracks (third tracks, yards) from OSM, before the platforms, which
+	# widen into island platforms where one runs alongside.
+	SideTracks.load_route(_route_dir if _route_dir != "" else DEFAULT_ROUTE)
+	SideTracks.build(track, root)
 	TrackMesh.build_ground(track, root)
 	TrackMesh.build_catenary(track, root)
 	TrackMesh.build_vegetation(track, root)
@@ -661,7 +682,11 @@ func _update_traffic_transforms() -> void:
 		if t.exited:
 			continue
 		var nose := traffic.nose_position(t)
-		var dirv := traffic.nose_tangent(t)
+		# Heading from two points a bogie-spacing apart, not the 5 m sample
+		# the nose happens to be on, so the consist turns smoothly.
+		var behind := track.position_on(t.track, t.s - float(t.dir) * 18.7)
+		var dirv := (nose - behind).normalized() if nose.distance_to(behind) > 1.0 \
+				else traffic.nose_tangent(t)
 		# The consist mesh is centred on its middle and points along +Z, so the
 		# body sits half a train behind the nose.
 		var centre := nose - dirv * (t.length * 0.5)
@@ -794,8 +819,10 @@ func _process(delta: float) -> void:
 	_accum += frame
 	var steps := 0
 	while _accum >= SIM_DT and steps < 600:
+		_prev_sim_s = physics.s
 		physics.step(SIM_DT, track)
 		_check_balise_crossings()
+		_check_signal_passed()
 		_apply_protection(SIM_DT)
 		_protection_audio()
 		if traffic:
@@ -809,6 +836,10 @@ func _process(delta: float) -> void:
 		_update_signal_aspects(false)
 
 	_apply_train_transform()
+	_station_light_timer += frame
+	if _station_light_timer > 0.5:
+		_station_light_timer = 0.0
+		StationMesh.update_lights(train_root.global_position, _darkness)
 	_update_sleepers(false)
 	_update_traffic_transforms()
 	_update_weather_fx()
@@ -854,7 +885,7 @@ func _update_cab() -> void:
 		tgt_d = float(nxt.get("s", physics.s)) - physics.s
 	var sys := "ETCS" if session.protection_mode == Protection.Mode.ETCS else "TBL1+"
 	visual.cab.update_instruments(physics.speed_kmh(), limit, physics.power_step,
-			physics.brake_step, physics.emergency, physics.traction_force,
+			physics.brake_fraction(), physics.emergency, physics.traction_force,
 			physics.v, physics.doors_open, _clock_text(), tgt_v, tgt_d, sys, "")
 
 
@@ -878,7 +909,7 @@ func _autodrive_step() -> void:
 		physics.set_power_step(0)
 		physics.set_brake_step(2)
 	if controls:
-		controls.sync(physics.power_step, physics.brake_step, physics.emergency)
+		controls.sync(physics.power_step, physics.brake_fraction(), physics.emergency)
 
 
 ## Recompute every signal aspect from where every train actually is.
@@ -911,6 +942,36 @@ func _update_signal_aspects(force: bool) -> void:
 
 ## Pass a balise group: hand the code for the signal's current aspect to the
 ## onboard equipment.
+## The crocodile sits at the signal itself, not at the balises: one bell as
+## the train passes a signal showing green, and nothing at any other beacon.
+var _last_signal_passed := -1
+## Chainage at the previous physics tick, and the blended chainage drawn this
+## frame. See `_apply_train_transform`.
+var _prev_sim_s := 0.0
+var _render_s := 0.0
+var _darkness := 0.0
+var _station_light_timer := 1.0
+var _signal_cursor_ready := false
+
+
+func _check_signal_passed() -> void:
+	if signal_plan == null:
+		return
+	var sig := signal_plan.last_signal(physics.s)
+	var idx := sig.index if sig != null else -2
+	if not _signal_cursor_ready:
+		# Signals already behind the train at the start were not passed.
+		_signal_cursor_ready = true
+		_last_signal_passed = idx
+		return
+	if sig == null or idx == _last_signal_passed:
+		return
+	_last_signal_passed = idx
+	if audio != null and sig.aspect == SignalPlan.Aspect.CLEAR \
+			and protection.mode != Protection.Mode.ETCS:
+		audio.crocodile_bell()
+
+
 func _check_balise_crossings() -> void:
 	while _next_balise < _balise_groups.size():
 		var group: Dictionary = _balise_groups[_next_balise]
@@ -923,11 +984,6 @@ func _check_balise_crossings() -> void:
 			continue
 		var sig: SignalPlan.TrackSignal = signal_plan.signals[idx]
 		protection.pass_balise(sig.code(), sig.aspect, gs)
-		# The crocodile at the signal: a bell for green. (The whistle for a
-		# restrictive aspect comes from the protection state, below.)
-		if audio != null and sig.aspect == SignalPlan.Aspect.CLEAR \
-				and protection.mode != Protection.Mode.ETCS:
-			audio.crocodile_bell()
 
 
 ## Start the balise cursor after every group already behind the train.
@@ -975,7 +1031,7 @@ func _apply_protection(dt: float) -> void:
 	var demand := protection.step(dt, physics.v, physics.s, physics)
 	if demand and not physics.emergency:
 		physics.set_emergency(true)
-		controls.sync(physics.power_step, physics.brake_step, physics.emergency)
+		controls.sync(physics.power_step, physics.brake_fraction(), physics.emergency)
 		if hud:
 			hud.show_message("PROTECTION: emergency brake", 3.0)
 	elif not demand and physics.emergency and not protection.emergency_demanded:
@@ -1001,6 +1057,7 @@ func _update_sun() -> void:
 	Weather.apply(weather, _env, _sun, dark, rot, _live_conditions())
 	if visual != null:
 		visual.set_darkness(dark)
+	_darkness = dark
 
 
 func _live_conditions() -> Dictionary:
@@ -1043,16 +1100,52 @@ func _update_weather_fx() -> void:
 		rain.global_position = cam.global_position
 
 
+## Place the train for this frame.
+##
+## Two things keep this smooth. First, the physics runs on a fixed 120 Hz tick
+## and the screen does not, so the drawn position is blended between the last
+## two ticks rather than snapping to whichever tick ran last (which judders on
+## a 90 or 120 Hz phone). Second, the train is not one rigid body hung off the
+## nose: each car is placed by its own two bogies on the track, so it follows
+## curves and gradients, and its heading changes continuously instead of in a
+## step every 5 m track sample.
 func _apply_train_transform() -> void:
-	var p := track.position_at(physics.s)
-	var t := track.tangent_at(physics.s)
-	var right := t.cross(Vector3.UP)
+	var alpha := clampf(_accum / SIM_DT, 0.0, 1.0)
+	var s := lerpf(_prev_sim_s, physics.s, alpha)
+	if absf(physics.s - _prev_sim_s) > 50.0:
+		s = physics.s  # a jump (reset, start): do not blend across it
+	_render_s = s
+	var half_bc := TrainVisual.BOGIE_CENTRES * 0.5
+	# The root follows the leading car's bogies, so the cab camera is smooth.
+	train_root.global_transform = _car_frame(s, s - TrainVisual.CAR_LENGTH * 0.5,
+			half_bc, true)
+	if visual != null:
+		for i in visual.cars.size():
+			var centre_s := s - TrainVisual.CAR_LENGTH * (float(i) + 0.5)
+			visual.cars[i].global_transform = _car_frame(centre_s, centre_s,
+					half_bc, false)
+
+
+## The world transform for a car whose bogies sit `half_bc` either side of
+## chainage `centre_s`. With `at_nose`, the origin is put at chainage `s` (the
+## train root's convention) instead of at the car centre.
+func _car_frame(s: float, centre_s: float, half_bc: float, at_nose: bool) -> Transform3D:
+	var pf := track.position_at(centre_s + half_bc)
+	var pr := track.position_at(centre_s - half_bc)
+	var fwd := pf - pr
+	if fwd.length_squared() < 1e-8:
+		fwd = track.tangent_at(centre_s)
+	fwd = fwd.normalized()
+	var right := fwd.cross(Vector3.UP)
 	if right.length_squared() < 1e-8:
 		right = Vector3.RIGHT
 	right = right.normalized()
-	var up := (-t).cross(right).normalized()
-	var basis := Basis(right, up, -t)
-	train_root.global_transform = Transform3D(basis, p)
+	var up := (-fwd).cross(right).normalized()
+	var basis := Basis(right, up, -fwd)
+	var origin := (pf + pr) * 0.5
+	if at_nose:
+		origin += fwd * (s - centre_s)
+	return Transform3D(basis, origin)
 
 
 func _update_sleepers(force: bool) -> void:
@@ -1085,7 +1178,7 @@ func _on_camera_requested() -> void:
 
 func _on_emergency_toggled() -> void:
 	physics.set_emergency(not physics.emergency)
-	controls.sync(physics.power_step, physics.brake_step, physics.emergency)
+	controls.sync(physics.power_step, physics.brake_fraction(), physics.emergency)
 	if physics.emergency:
 		hud.show_message("EMERGENCY BRAKE APPLIED", 4.0)
 	else:
@@ -1097,7 +1190,7 @@ func _on_doors_changed(left: bool, right: bool) -> void:
 		hud.set_door_state(physics.door_left_open, physics.door_right_open)
 		hud.show_message("Door interlock: the train is still moving", 2.5)
 		return
-	controls.sync(physics.power_step, physics.brake_step, physics.emergency)
+	controls.sync(physics.power_step, physics.brake_fraction(), physics.emergency)
 	if physics.doors_open:
 		hud.show_message("Doors released - traction isolated", 2.0)
 
@@ -1150,7 +1243,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		_:
 			return
-	controls.sync(physics.power_step, physics.brake_step, physics.emergency)
+	controls.sync(physics.power_step, physics.brake_fraction(), physics.emergency)
 
 
 ## Builds the world and reports timing. Used to isolate where time goes when a
@@ -1162,6 +1255,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _probe_traffic() -> void:
 	var start := float(_args.get("start-km", "0")) * 1000.0
 	physics.reset(start, 0.0)
+	_prev_sim_s = physics.s
 	_build_track()
 	var seconds := float(_args.get("seconds", "240"))
 	var dt := 1.0 / 60.0
