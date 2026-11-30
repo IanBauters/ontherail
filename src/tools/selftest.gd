@@ -209,6 +209,15 @@ static func _test_double_track(track: TrackData) -> void:
 		if cross_a * cross_b < 0.0:
 			crossings += 1
 	_check("tracks do not swap sides", crossings <= 2, "%d crossings" % crossings)
+	# Belgium runs on the left: with the line we drive, the other line must be
+	# on our right, so opposing trains pass on the right.
+	var probe := track.length * 0.5
+	var other := track.position_on(1, probe) - track.position_on(0, probe)
+	_check("the player drives on the left-hand line",
+			other.dot(track.left_on(0, probe)) < 0.0)
+	_check("each line's outer side faces away from the other",
+			track.outer_side(0) > 0.0 and track.outer_side(1) < 0.0,
+			"%+.0f / %+.0f" % [track.outer_side(0), track.outer_side(1)])
 
 
 # --- controller -------------------------------------------------------------
@@ -513,6 +522,17 @@ static func _test_audio(config: TrainConfig) -> void:
 
 	var warn := TrainAudio.new()
 	warn.protection_warning()
+	var bell := TrainAudio.new()
+	bell.crocodile_bell()
+	var bell_on := TrainAudio.rms(bell.render_block(4410))
+	var bell_tail := TrainAudio.rms(bell.render_block(44100))
+	_check("the crocodile bell rings, then dies away", bell_on > 0.02
+			and bell_tail < bell_on * 0.6, "%.3f -> %.3f" % [bell_on, bell_tail])
+	bell.free()
+	var wh := TrainAudio.new()
+	wh.crocodile_whistle()
+	_check("the crocodile whistle sounds", TrainAudio.rms(wh.render_block(4410)) > 0.02)
+	wh.free()
 	var r_warn := TrainAudio.rms(warn.render_block(int(TrainAudio.MIX_RATE * 0.5)))
 	_check("ETCS warning sounds", r_warn > 0.005, "rms %.4f" % r_warn)
 

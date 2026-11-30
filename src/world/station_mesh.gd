@@ -49,9 +49,11 @@ static func build(track: TrackData, parent: Node3D) -> void:
 		if s1 - s0 < 20.0:
 			continue
 		var name := str(st["name"])
-		_build_platform(track, parent, 0, -1.0, s0, s1, name)
+		# Each platform on its line's outer flank, from the data rather than a
+		# fixed hand - a hard-coded side put one between the tracks.
+		_build_platform(track, parent, 0, track.outer_side(0), s0, s1, name)
 		if track.has_second_track():
-			_build_platform(track, parent, 1, 1.0, s0, s1, name)
+			_build_platform(track, parent, 1, track.outer_side(1), s0, s1, name)
 
 
 ## One side platform: a concrete slab along the track, a yellow tactile edge,

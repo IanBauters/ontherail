@@ -23,6 +23,7 @@ signal emergency_toggled
 signal horn_pressed
 signal doors_changed(left: bool, right: bool)
 signal acknowledge(held: bool)
+signal pause_requested
 
 const COL_TEXT := Color(1, 1, 1, 0.96)
 const COL_DIM := Color(1, 1, 1, 0.62)
@@ -75,116 +76,108 @@ func build() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 
-	# --- top strip: doors, camera, emergency -------------------------------
-	var strip := _panel(root)
-	_place(strip, 0.5, 0.0, -392, 16, 784, 92)
+	# Layout, in the 1280 x 576 design canvas (which the phone scales up about
+	# 1.9x). Thumb targets are at least 76 units tall (~7 mm on a Pixel 8), and
+	# no text is smaller than 18 units (~1.8 mm). The master controller owns
+	# the right edge (DriveControls); the left edge is a column of big buttons;
+	# the top is one slim strip of information.
+	var right_gutter := DriveControls.WIDTH + DriveControls.MARGIN * 2.0
 
-	_door_left_button = _button(strip, "◀ DOORS", 168, 56, COL_TEXT)
-	_place(_door_left_button, 0.0, 0.0, 14, 18, 168, 56)
-	_door_left_button.pressed.connect(func() -> void: _toggle_doors(true, not _door_left))
+	# --- left column: horn, acknowledge, doors -------------------------------
+	var bx := 10.0
+	var bw := 128.0
+	var bh := 86.0
+	_horn_button = _button(root, "HORN", bw, bh, COL_TEXT)
+	_place(_horn_button, 0.0, 0.0, bx, 66, bw, bh)
+	_horn_button.pressed.connect(func() -> void: horn_pressed.emit())
 
-	_door_right_button = _button(strip, "DOORS ▶", 168, 56, COL_TEXT)
-	_place(_door_right_button, 0.0, 0.0, 196, 18, 168, 56)
-	_door_right_button.pressed.connect(func() -> void: _toggle_doors(false, not _door_right))
-
-	_camera_button = _button(strip, "Cab", 150, 56, COL_TEXT)
-	_place(_camera_button, 0.0, 0.0, 388, 18, 150, 56)
-	_camera_button.pressed.connect(func() -> void: camera_requested.emit())
-
-	_emergency_button = _button(strip, "EMERGENCY", 200, 56, COL_DANGER)
-	_place(_emergency_button, 0.0, 0.0, 556, 18, 200, 56)
-	_emergency_button.pressed.connect(func() -> void: emergency_toggled.emit())
-
-	# --- next restriction, top centre under the strip ----------------------
-	var next_panel := _panel(root)
-	_place(next_panel, 0.5, 0.0, -300, 118, 600, 58)
-
-	_next_limit_label = _label(next_panel, "next  --", 19, COL_DIM)
-	_place(_next_limit_label, 0.0, 0.0, 16, 0, 568, 58)
-	_next_limit_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_next_limit_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-
-	# --- next station, top left --------------------------------------------
-	var station_panel := _panel(root)
-	_place(station_panel, 0.0, 0.0, LEVER_GUTTER + 6, 20, 340, 96)
-
-	_station_label = _label(station_panel, "Deinze", 24, COL_TEXT)
-	_place(_station_label, 0.0, 0.0, 14, 10, 312, 32)
-
-	_distance_label = _label(station_panel, "0.0 km", 16, COL_DIM)
-	_place(_distance_label, 0.0, 0.0, 14, 44, 312, 24)
-
-	_grade_label = _label(station_panel, "", 14, COL_DIM)
-	_place(_grade_label, 0.0, 0.0, 14, 68, 312, 22)
-
-	# --- clock, top right ---------------------------------------------------
-	_time_label = _label(root, "", 19, COL_DIM)
-	_place(_time_label, 1.0, 0.0, -LEVER_GUTTER - 186, 24, 170, 26)
-	_time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-
-	# --- protection status, under the station panel ------------------------
-	var prot_panel := _panel(root)
-	_place(prot_panel, 0.0, 0.0, LEVER_GUTTER + 6, 124, 340, 62)
-
-	_prot_label = _label(prot_panel, "TBL1+  NCV", 18, COL_OK)
-	_place(_prot_label, 0.0, 0.0, 14, 6, 312, 24)
-
-	_ack_button = _button(prot_panel, "ACKNOWLEDGE", 200, 24, COL_WARN)
-	_place(_ack_button, 0.0, 0.0, 14, 32, 200, 24)
+	_ack_button = _button(root, "ACK", bw, bh, COL_WARN)
+	_place(_ack_button, 0.0, 0.0, bx, 66 + (bh + 10) * 1, bw, bh)
 	# The acknowledgement is a hold-and-release gesture on the real equipment,
 	# not a tap: button_down and button_up are the two halves of it.
 	_ack_button.button_down.connect(func() -> void: acknowledge.emit(true))
 	_ack_button.button_up.connect(func() -> void: acknowledge.emit(false))
 
-	# The explanation sits under the protection panel, not inside it. It needs
-	# two wrapped lines on a narrow phone, and the panel is a fixed 62 px tall;
-	# putting it in the panel either overflows it or collides with the
-	# ACKNOWLEDGE button, both of which were visible before this was split out.
-	_explain_label = _label(root, "", 13, COL_DIM)
-	_place(_explain_label, 0.0, 0.0, LEVER_GUTTER + 6, 190, 340, 40)
-	_explain_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_door_left_button = _button(root, "◀ DOORS", bw, bh, COL_TEXT)
+	_place(_door_left_button, 0.0, 1.0, bx, -(bh + 10) * 2, bw, bh)
+	_door_left_button.pressed.connect(func() -> void: _toggle_doors(true, not _door_left))
+
+	_door_right_button = _button(root, "DOORS ▶", bw, bh, COL_TEXT)
+	_place(_door_right_button, 0.0, 1.0, bx, -(bh + 10), bw, bh)
+	_door_right_button.pressed.connect(func() -> void: _toggle_doors(false, not _door_right))
+
+	# --- top strip: next stop | signal & protection | clock, camera, pause ----
+	var top := _panel(root)
+	top.anchor_left = 0.0
+	top.anchor_right = 1.0
+	top.offset_left = bx
+	top.offset_right = -right_gutter
+	top.offset_top = 8
+	top.offset_bottom = 58
+
+	_station_label = _label(top, "", 22, COL_TEXT)
+	_place(_station_label, 0.0, 0.0, 12, 2, 330, 26)
+	_distance_label = _label(top, "", 18, COL_DIM)
+	_place(_distance_label, 0.0, 0.0, 12, 26, 330, 22)
+
+	_prot_label = _label(top, "TBL1+", 20, COL_OK)
+	_place(_prot_label, 0.5, 0.0, -230, 2, 380, 26)
+	_prot_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_next_limit_label = _label(top, "", 18, COL_DIM)
+	_place(_next_limit_label, 0.5, 0.0, -230, 26, 380, 22)
+	_next_limit_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+	_time_label = _label(top, "", 24, COL_TEXT)
+	_place(_time_label, 1.0, 0.0, -268, 10, 80, 30)
+	_time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
+	_camera_button = _button(top, "Cab", 96, 42, COL_TEXT)
+	_place(_camera_button, 1.0, 0.0, -180, 4, 96, 42)
+	_camera_button.pressed.connect(func() -> void: camera_requested.emit())
+
+	var pause := _button(top, "II", 70, 42, COL_TEXT)
+	_place(pause, 1.0, 0.0, -78, 4, 70, 42)
+	pause.pressed.connect(func() -> void: pause_requested.emit())
+
+	# Gradient is shown in the stop panel line on the assist level only; kept
+	# as a label so the difficulty setting can hide it.
+	_grade_label = _label(root, "", 18, COL_DIM)
+	_place(_grade_label, 0.0, 0.0, bx + bw + 14, 66, 300, 24)
+
+	# Aspect explanation, assist level only.
+	_explain_label = _label(root, "", 18, COL_DIM)
+	_place(_explain_label, 0.5, 0.0, -300, 64, 600, 26)
+	_explain_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_explain_label.visible = false
 
-	# Horn, under the protection panel. The real horn is a console button rather
-	# than a lever, so it belongs with the other push buttons, not with the
-	# handles.
-	_horn_button = _button(root, "HORN", 200, 40, COL_TEXT)
-	_place(_horn_button, 0.0, 0.0, LEVER_GUTTER + 6, 236, 200, 40)
-	_horn_button.pressed.connect(func() -> void: horn_pressed.emit())
-
-	# --- stop banner: only appears on the approach to a station -------------
+	# --- stop marker, Hmmsim-style: distance to the stop mark ----------------
 	_stop_banner = _label(root, "", 30, COL_WARN)
-	_place(_stop_banner, 0.5, 0.0, -420, 196, 840, 44)
+	_place(_stop_banner, 0.5, 0.0, -340, 96, 600, 40)
 	_stop_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
-	# --- permitted speed, above the speedometer ----------------------------
-	var limit_panel := _panel(root)
-	_limit_panel = limit_panel
-	_place(limit_panel, 0.5, 1.0, -58, -300, 116, 78)
+	# --- transient message, centre --------------------------------------------
+	_message_label = _label(root, "", 26, COL_WARN)
+	_place(_message_label, 0.5, 0.0, -340, 140, 600, 36)
+	_message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
-	_limit_label = _label(limit_panel, "120", 42, COL_OK)
-	_place(_limit_label, 0.0, 0.0, 0, 0, 116, 78)
-	_limit_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_limit_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-
-	# --- speed, bottom centre ----------------------------------------------
+	# --- speed, bottom centre: exterior views only (the cab has its dials) ----
 	var speed_panel := _panel(root)
 	_speed_panel = speed_panel
-	_place(speed_panel, 0.5, 1.0, -118, -212, 236, 140)
-
-	_speed_label = _label(speed_panel, "0", 76, COL_TEXT)
-	_place(_speed_label, 0.0, 0.0, 0, 4, 236, 100)
+	_place(speed_panel, 0.5, 1.0, -170, -96, 200, 86)
+	_speed_label = _label(speed_panel, "0", 54, COL_TEXT)
+	_place(_speed_label, 0.0, 0.0, 0, 0, 140, 86)
 	_speed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_speed_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_unit_label = _label(speed_panel, "km/h", 18, COL_DIM)
+	_place(_unit_label, 0.0, 0.0, 128, 50, 70, 24)
 
-	_unit_label = _label(speed_panel, "km/h", 15, COL_DIM)
-	_place(_unit_label, 0.0, 0.0, 0, 104, 236, 24)
-	_unit_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-
-	# --- transient message, centre -----------------------------------------
-	_message_label = _label(root, "", 26, COL_WARN)
-	_place(_message_label, 0.5, 0.0, -400, 262, 800, 40)
-	_message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var limit_panel := _panel(root)
+	_limit_panel = limit_panel
+	_place(limit_panel, 0.5, 1.0, 40, -96, 96, 86)
+	_limit_label = _label(limit_panel, "120", 40, COL_OK)
+	_place(_limit_label, 0.0, 0.0, 0, 0, 96, 86)
+	_limit_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_limit_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
 
 ## Anchor a control to a fractional point of its parent and give it a size.
@@ -238,7 +231,7 @@ func _button(parent: Control, text: String, w: float, h: float,
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(w, h)
-	b.add_theme_font_size_override("font_size", 18)
+	b.add_theme_font_size_override("font_size", 22)
 	b.add_theme_color_override("font_color", colour)
 	b.add_theme_color_override("font_hover_color", colour)
 	b.add_theme_color_override("font_pressed_color", colour)
@@ -246,7 +239,10 @@ func _button(parent: Control, text: String, w: float, h: float,
 	normal.bg_color = Color(1, 1, 1, 0.07)
 	normal.border_color = Color(1, 1, 1, 0.18)
 	normal.set_border_width_all(1)
-	normal.set_corner_radius_all(8)
+	normal.set_corner_radius_all(14)
+	normal.bg_color = Color(0.03, 0.04, 0.06, 0.55)
+	normal.border_color = Color(colour.r, colour.g, colour.b, 0.45)
+	normal.set_border_width_all(2)
 	var pressed := normal.duplicate()
 	pressed.bg_color = Color(colour.r, colour.g, colour.b, 0.30)
 	pressed.border_color = Color(colour.r, colour.g, colour.b, 0.85)
@@ -280,10 +276,10 @@ func set_door_state(left: bool, right: bool) -> void:
 
 func _refresh_door_buttons() -> void:
 	if _door_left_button:
-		_door_left_button.text = "◀ DOORS OPEN" if _door_left else "◀ DOORS"
+		_door_left_button.text = "◀ OPEN" if _door_left else "◀ DOORS"
 		_door_left_button.modulate = Color(1.4, 1.4, 1.4) if _door_left else Color.WHITE
 	if _door_right_button:
-		_door_right_button.text = "DOORS OPEN ▶" if _door_right else "DOORS ▶"
+		_door_right_button.text = "OPEN ▶" if _door_right else "DOORS ▶"
 		_door_right_button.modulate = Color(1.4, 1.4, 1.4) if _door_right else Color.WHITE
 
 
@@ -327,9 +323,18 @@ func update_from(physics: TrainPhysics, track: TrackData, clock_text: String) ->
 				("arr " + timing) if calls else "no stop"]
 		# The stop marker is posted at the platform end, so the countdown only
 		# appears on the approach - a permanent banner would be noise.
-		if calls and _wants("show_stop_countdown") and rem < 1500.0 and rem > -5.0:
-			_stop_banner.text = "%s  ·  stop in %d m" % [
-				str(st["name"]).to_upper(), int(round(maxf(rem, 0.0)))]
+		# Stop marker, Hmmsim-style: count down to the stop mark, and turn
+		# green inside the +/- 2 m window where the doors may be released.
+		if calls and _wants("show_stop_countdown") and rem < 600.0 and rem > -30.0:
+			if absf(rem) <= 2.0:
+				_stop_banner.text = "%s   STOP  ✓  %+.1f m" % [name.to_upper(), -rem]
+				_stop_banner.add_theme_color_override("font_color", COL_OK)
+			elif rem < 0.0:
+				_stop_banner.text = "%s   overshot  %d m" % [name.to_upper(), int(round(-rem))]
+				_stop_banner.add_theme_color_override("font_color", COL_DANGER)
+			else:
+				_stop_banner.text = "%s   stop in  %d m" % [name.to_upper(), int(round(rem))]
+				_stop_banner.add_theme_color_override("font_color", COL_WARN)
 		else:
 			_stop_banner.text = ""
 
@@ -339,8 +344,6 @@ func update_from(physics: TrainPhysics, track: TrackData, clock_text: String) ->
 
 	_time_label.text = clock_text
 
-	# Emergency button reflects state rather than just offering an action.
-	_emergency_button.text = "RELEASE" if physics.emergency else "EMERGENCY"
 	set_door_state(physics.door_left_open, physics.door_right_open)
 
 	if _message_timer > 0.0:

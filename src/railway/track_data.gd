@@ -43,6 +43,8 @@ var points := PackedVector3Array()
 ## The neighbouring running track, at the same chainages. Empty on a single
 ## track route or a test track.
 var adjacent := PackedVector3Array()
+## True when the two lines were swapped on load to give left-hand running.
+var swapped_for_left_running := false
 ## Chainage in metres, one per sample.
 var chainage := PackedFloat32Array()
 var grade := PackedFloat32Array()
@@ -128,6 +130,16 @@ func load_from_bytes(bytes: PackedByteArray) -> bool:
 
 	points = track_positions[0]
 	adjacent = track_positions[1] if track_count > 1 else PackedVector3Array()
+	# Belgium runs on the left. The route packages store the two running lines
+	# in whatever order the source data had them; if the line we drive (with
+	# increasing chainage) has its neighbour on its left, we are on the
+	# right-hand track - wrong-line running - and opposing trains would pass on
+	# the wrong side. Swap so the player is on the left-hand line.
+	if has_second_track() and _neighbour_on_left():
+		var tmp := points
+		points = adjacent
+		adjacent = tmp
+		swapped_for_left_running = true
 
 	stations.clear()
 	var pos := need
@@ -245,6 +257,30 @@ func position_at(s: float) -> Vector3:
 
 
 ## True when the route carries a neighbouring running track.
+## Whether the adjacent line lies on the left of the driven line, measured at a
+## few points along the route (majority vote, so a crossover cannot fool it).
+func _neighbour_on_left() -> bool:
+	var votes := 0
+	var n := points.size()
+	for k in 7:
+		var i := clampi(int(float(n - 2) * (float(k) + 0.5) / 7.0), 0, n - 2)
+		var t := points[i + 1] - points[i]
+		var left := Vector3(t.z, 0.0, -t.x)
+		votes += 1 if (adjacent[i] - points[i]).dot(left) > 0.0 else -1
+	return votes > 0
+
+
+## Which side of running line `index` (in its own direction of increasing
+## chainage) faces away from the other line: +1 its left, -1 its right. On
+## single track the field side is taken as the left.
+func outer_side(index: int) -> float:
+	if not has_second_track():
+		return 1.0
+	var probe := clampf(length * 0.5, 0.0, length)
+	var d := position_on(1 - clampi(index, 0, 1), probe) - position_on(index, probe)
+	return -1.0 if d.dot(left_on(index, probe)) > 0.0 else 1.0
+
+
 func has_second_track() -> bool:
 	return adjacent.size() == points.size() and not adjacent.is_empty()
 

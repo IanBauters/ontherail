@@ -19,10 +19,22 @@ extends RefCounted
 ## where the protection actually is. A TBL1+-only group is two balises (VERIFIED
 ## N_TOTAL = 001), which is what is drawn.
 
-const LAMP_RADIUS := 0.115
-const HEAD_WIDTH := 0.52
-const HEAD_HEIGHT := 1.30
-const HEAD_THICKNESS := 0.20
+const LAMP_RADIUS := 0.095
+const HEAD_WIDTH := 0.62
+const HEAD_HEIGHT := 1.02
+const HEAD_THICKNESS := 0.16
+
+## Lamp layout on the head, metres from its centre (x to the driver's right,
+## y up). Two columns: yellow top-left and bottom-right, so double yellow shows
+## as two yellows on the diagonal; red and green across the middle. ESTIMATED
+## from photographs - correct it against a real head if it differs. Belgian
+## "yellow" lamps read orange, which is what the hex is.
+const LAMPS := [
+	{"role": "y1", "hex": "#FF9A1A", "at": Vector2(-0.14, 0.32)},
+	{"role": "red", "hex": "#E8141B", "at": Vector2(-0.14, 0.0)},
+	{"role": "green", "hex": "#19D25A", "at": Vector2(0.14, 0.0)},
+	{"role": "y2", "hex": "#FF9A1A", "at": Vector2(0.14, -0.32)},
+]
 
 var _lamps: Array = []       ## [{node, colour}]
 var _plan: SignalPlan
@@ -42,53 +54,120 @@ func _build_signal(sig: SignalPlan.TrackSignal, track: TrackData, parent: Node3D
 	var c := track.position_on(idx, s)
 	var l := track.left_on(idx, s)
 	var t := track.tangent_on(idx, s)
-	# A signal stands on the left of its own line as that line's driver sees it.
-	# On the opposing line "left" is the other side, so the offset flips.
-	var base := c + l * SignalPlan.MAST_OFFSET * float(dir)
+	# Belgium runs on the left and puts its signals on the left of the line as
+	# its driver sees it - which, on double track, is the outer side, away
+	# from the other line. An earlier version offset to the left of the
+	# chainage direction regardless, and on this route that stood every signal
+	# in the gap between the two tracks.
+	var outer := track.outer_side(idx)
+	var side := l * outer
+	var base := c + side * SignalPlan.MAST_OFFSET
+	# The head faces back down the line, towards the approaching driver.
+	var toward := -t * float(dir)
 
-	# Post.
-	var post_st := SurfaceTool.new()
-	post_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var post_h := SignalPlan.MAST_HEIGHT
-	TrackMesh._box_at(post_st, base + Vector3.UP * post_h * 0.5,
-			Vector3(0.13, post_h, 0.13), l, t)
-	# Head, on top of the post, facing back down the track toward the driver.
-	var head_y := post_h + HEAD_HEIGHT * 0.5 - 0.1
-	var head_centre := base + Vector3.UP * head_y
-	TrackMesh._box_at(post_st, head_centre,
-			Vector3(HEAD_WIDTH, HEAD_HEIGHT, HEAD_THICKNESS), l, t)
-	var post_mi := MeshInstance3D.new()
-	post_mi.name = "Signal%d_Post" % sig.index
-	post_mi.mesh = post_st.commit()
-	post_mi.material_override = Materials.signal_post()
-	parent.add_child(post_mi)
+	# Mast: a galvanised tube on a concrete foot.
+	TrackMesh._box_at(st, base + Vector3.UP * 0.25, Vector3(0.45, 0.5, 0.45), l, t)
+	TrackMesh._box_at(st, base + Vector3.UP * post_h * 0.5,
+			Vector3(0.14, post_h, 0.14), l, t)
+	# A short bracket out towards the track, so the head sits nearer the
+	# driver's line of sight than the mast.
+	var head_x := base - side * 0.35
+	TrackMesh._box_at(st, (base + head_x) * 0.5 + Vector3.UP * (post_h - 0.15),
+			Vector3(0.45, 0.10, 0.10), l, t)
+	var mast_mi := MeshInstance3D.new()
+	mast_mi.name = "Signal_T%d_%d_Mast" % [idx, sig.index]
+	mast_mi.mesh = st.commit()
+	mast_mi.material_override = Materials.signal_mast()
+	parent.add_child(mast_mi)
 
-	# Three lamps stacked: green (bottom), yellow (middle), red (top), which is
-	# the Belgian order read from below.
-	var colours := [
-		{"hex": "#1FBF4A", "dy": -0.38},
-		{"hex": "#FFC21A", "dy": 0.0},
-		{"hex": "#E01B22", "dy": 0.38},
-	]
-	for entry in colours:
-		var dy: float = entry["dy"]
+	# Head: black, with a white border.
+	var head_c := head_x + Vector3.UP * (post_h + HEAD_HEIGHT * 0.5 - 0.15)
+	var hs := SurfaceTool.new()
+	hs.begin(Mesh.PRIMITIVE_TRIANGLES)
+	TrackMesh._box_at(hs, head_c, Vector3(HEAD_WIDTH, HEAD_HEIGHT, HEAD_THICKNESS), l, t)
+	var head_mi := MeshInstance3D.new()
+	head_mi.name = "Signal_T%d_%d_Head" % [idx, sig.index]
+	head_mi.mesh = hs.commit()
+	head_mi.material_override = Materials.signal_post()
+	parent.add_child(head_mi)
+	var bs := SurfaceTool.new()
+	bs.begin(Mesh.PRIMITIVE_TRIANGLES)
+	TrackMesh._box_at(bs, head_c - toward * 0.012,
+			Vector3(HEAD_WIDTH + 0.10, HEAD_HEIGHT + 0.10, HEAD_THICKNESS), l, t)
+	var border := MeshInstance3D.new()
+	border.mesh = bs.commit()
+	border.material_override = Materials.signal_border()
+	parent.add_child(border)
+
+	# Lamps, in two columns. Right of the driver is -side.
+	var across := -side
+	for entry in LAMPS:
+		var p: Vector2 = entry["at"]
+		var centre := head_c + across * p.x + Vector3.UP * p.y \
+				+ toward * (HEAD_THICKNESS * 0.5 + 0.01)
+		# Hood over the lamp: a dark visor that keeps the sun off the lens.
+		var hood := MeshInstance3D.new()
+		var hb := BoxMesh.new()
+		hb.size = Vector3(LAMP_RADIUS * 2.6, 0.025, 0.20)
+		hood.mesh = hb
+		hood.material_override = Materials.signal_post()
+		parent.add_child(hood)
+		hood.global_position = centre + Vector3.UP * (LAMP_RADIUS + 0.03) + toward * 0.09
+		hood.look_at(hood.global_position + toward, Vector3.UP)
+		# Lens: a flat disc facing the driver.
 		var lamp := MeshInstance3D.new()
-		var sphere := SphereMesh.new()
-		sphere.radius = LAMP_RADIUS
-		sphere.height = LAMP_RADIUS * 2.0
-		sphere.radial_segments = 10
-		sphere.rings = 5
-		lamp.mesh = sphere
-		# Push the lamp toward the driver's side of the head so it is not buried.
-		lamp.position = head_centre + Vector3.UP * dy - t * 0.12 * float(dir)
-		lamp.name = "Signal_T%d_%d_Lamp%d" % [_plan.track_index, sig.index,
-				int(round(dy * 10.0))]
+		var cyl := CylinderMesh.new()
+		cyl.top_radius = LAMP_RADIUS
+		cyl.bottom_radius = LAMP_RADIUS
+		cyl.height = 0.03
+		cyl.radial_segments = 14
+		lamp.mesh = cyl
+		lamp.name = "Signal_T%d_%d_Lamp_%s" % [idx, sig.index, entry["role"]]
 		parent.add_child(lamp)
+		lamp.global_position = centre
+		lamp.look_at(centre + toward, Vector3.UP)
+		lamp.rotate_object_local(Vector3.RIGHT, PI * 0.5)
 		_lamps.append({
 			"node": lamp,
 			"signal": sig.index,
 			"hex": str(entry["hex"]),
+			"role": str(entry["role"]),
 		})
+
+	# Identification plate under the head: white, black lettering.
+	var plate_c := head_c + Vector3.UP * (-HEAD_HEIGHT * 0.5 - 0.24) \
+			+ toward * (HEAD_THICKNESS * 0.5)
+	var plate := MeshInstance3D.new()
+	var pb := BoxMesh.new()
+	pb.size = Vector3(0.56, 0.26, 0.02)
+	plate.mesh = pb
+	plate.material_override = Materials.signal_border()
+	parent.add_child(plate)
+	plate.global_position = plate_c
+	plate.look_at(plate_c + toward, Vector3.UP)
+	var lbl := Label3D.new()
+	lbl.text = sig_name(sig, idx)
+	lbl.font_size = 64
+	lbl.pixel_size = 0.16 / 64.0
+	lbl.modulate = Color(0.05, 0.05, 0.05)
+	lbl.outline_size = 0
+	lbl.shaded = false
+	lbl.double_sided = false
+	parent.add_child(lbl)
+	lbl.global_position = plate_c + toward * 0.015
+	# Label3D faces +Z; turn it to face the driver.
+	lbl.look_at(lbl.global_position - toward, Vector3.UP)
+
+
+## The plate text: B for an automatic block signal, then a number from its
+## position, as Infrabel names them. Illustrative - the real names come from
+## the signalling dataset, which is not in the open data.
+static func sig_name(sig: SignalPlan.TrackSignal, idx: int) -> String:
+	var n := int(round(sig.s / 100.0))
+	return "B.%d%s" % [n, "" if idx == 0 else "B"]
 
 
 func _build_balises(track: TrackData, parent: Node3D) -> void:
@@ -128,7 +207,7 @@ func update_aspects() -> void:
 			continue
 		var aspect: int = _plan.signals[sig_index].aspect
 		var hex: String = entry["hex"]
-		var lit := _is_lit(aspect, hex)
+		var lit := _is_lit(aspect, str(entry["role"]))
 		node.material_override = Materials.signal_lamp(hex) if lit \
 				else Materials.signal_lamp_off()
 
@@ -141,12 +220,12 @@ func update_aspects() -> void:
 ##                  given one lamp per colour. Documented in 04-assumptions.
 ##   APPROACH       yellow
 ##   RED            red
-static func _is_lit(aspect: int, hex: String) -> bool:
+static func _is_lit(aspect: int, role: String) -> bool:
 	match aspect:
 		SignalPlan.Aspect.CLEAR:
-			return hex == "#1FBF4A"
+			return role == "green"
 		SignalPlan.Aspect.DOUBLE_YELLOW, SignalPlan.Aspect.APPROACH:
-			return hex == "#FFC21A"
+			return role == "y1" or role == "y2"
 		SignalPlan.Aspect.RED:
-			return hex == "#E01B22"
+			return role == "red"
 	return false

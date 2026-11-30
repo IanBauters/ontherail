@@ -204,6 +204,25 @@ static func canopy() -> Material:
 
 
 ## The dark railside furniture of a signal: matte black post and head.
+## Galvanised steel mast.
+static func signal_mast() -> Material:
+	return _cached("signal_mast", func() -> Material:
+		var m := StandardMaterial3D.new()
+		m.albedo_color = srgb(0.55, 0.57, 0.58)
+		m.metallic = 0.5
+		m.roughness = 0.6
+		return m)
+
+
+## The white border round a signal head, and the white number plate.
+static func signal_border() -> Material:
+	return _cached("signal_border", func() -> Material:
+		var m := StandardMaterial3D.new()
+		m.albedo_color = srgb(0.92, 0.92, 0.90)
+		m.roughness = 0.6
+		return m)
+
+
 static func signal_post() -> Material:
 	return _cached("signal_post", func() -> Material:
 		var m := StandardMaterial3D.new()

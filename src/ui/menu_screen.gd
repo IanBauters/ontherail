@@ -88,8 +88,24 @@ func build(cfg: SessionConfig, as_mode := "title") -> void:
 	col.name = "Column"
 	col.add_theme_constant_override("separation", 10)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	DrivingHud._place(col, 0.5, 0.5, -COL_W * 0.5, -col_h * 0.5, COL_W, col_h)
-	_root.add_child(col)
+	if mode == "title":
+		# On a phone in landscape the title column is taller than the screen,
+		# so it scrolls: swipe up to reach Drive.
+		var scroll := ScrollContainer.new()
+		scroll.name = "Scroll"
+		scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		_root.add_child(scroll)
+		var holder := Control.new()
+		holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		holder.custom_minimum_size = Vector2(0, col_h + 140.0)
+		holder.mouse_filter = Control.MOUSE_FILTER_PASS
+		scroll.add_child(holder)
+		DrivingHud._place(col, 0.5, 0.0, -COL_W * 0.5, 20, COL_W, col_h + 100.0)
+		holder.add_child(col)
+	else:
+		DrivingHud._place(col, 0.5, 0.5, -COL_W * 0.5, -col_h * 0.5, COL_W, col_h)
+		_root.add_child(col)
 
 	# --- heading ------------------------------------------------------------
 	var title := Label.new()

@@ -1,53 +1,46 @@
 class_name DriveControls
 extends CanvasLayer
-## The two driving handles, and nothing else.
+## The driver's master controller, Hmmsim-style: one big combined handle on the
+## right edge of the screen.
 ##
-## Layout follows Hmmsim 2 on iPad, which is the reference the brief names:
+## Like the real MS96 (and like Hmmsim), power and brake are one handle. From
+## the top: P7 ... P1, N (neutral), B1 ... B7, and EB at the bottom. Pull the
+## handle up for traction, push it down to brake; dragging into EB applies the
+## emergency brake, dragging back out of it releases it.
 ##
-##   POWER on the LEFT edge, BRAKE on the RIGHT edge, both full height, both
-##   stepped rather than continuous, both grabbed anywhere on the bar.
-##
-## The sides are not arbitrary. A driver's right hand works the brake and the
-## left works power on this stock, and every Hmmsim screenshot puts them that
-## way round; the earlier version of this file had them mirrored, which is the
-## kind of error that feels wrong to anyone who has played the reference but is
-## hard to name.
-##
-## Seven traction steps, seven brake steps, and a neutral position at the
-## bottom of each. The step count is the one the physics implements
-## (`TrainPhysics.POWER_STEPS`), not a separate UI number, so the two cannot
-## drift apart.
-##
-## Why stepped: a continuous slider cannot be set repeatably with a thumb, and
-## the whole task is stopping at a mark. A real handle has detents; so does this.
+## Sized for a thumb on a phone: the whole strip is the touch target, so you can
+## put your thumb anywhere on it and slide, without hunting for a small knob.
 
 signal power_changed(step: int)
 signal brake_changed(step: int)
+signal emergency_changed(on: bool)
 
-const LEVER_WIDTH := 168.0
-const LEVER_HEIGHT := 660.0
-const EDGE_MARGIN := 22.0
+## Canvas units (the project's design canvas is 1280 x 576).
+const WIDTH := 150.0
+const MARGIN := 10.0
 
-var power_lever: Lever
-var brake_lever: Lever
+var controller: MasterController
 
 
-class Lever extends Control:
-	signal changed(step: int)
+class MasterController extends Control:
+	signal notch_changed(notch: int)
 
-	var step := 0
-	var steps := 7
-	var label := ""
-	var accent := Color(0.40, 0.85, 0.55)
+	## Positive = power step, 0 = neutral, negative = brake step, EB below that.
+	var notch := 0
+	var max_power := 7
+	var max_brake := 7
 	var _dragging := false
+
+	func eb_notch() -> int:
+		return -(max_brake + 1)
+
+	func count() -> int:
+		return max_power + max_brake + 2
 
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_STOP
 
 	func _gui_input(event: InputEvent) -> void:
-		# Touch first: on Android this is the only path that matters, and a
-		# ScreenTouch that begins inside the bar should grab it immediately
-		# rather than needing a separate press-then-drag.
 		if event is InputEventScreenTouch:
 			_dragging = event.pressed
 			if event.pressed:
@@ -65,132 +58,151 @@ class Lever extends Control:
 			_set_from_y(event.position.y)
 			accept_event()
 
-	## Set the handle from a point inside the bar. The full bar height maps to
-	## the full step range, so a thumb anywhere in the bar can reach every step
-	## without having to find a 2 mm tick.
-	func _set_from_y(y: float) -> void:
-		var top := _track_top()
-		var bottom := _track_bottom()
-		var t := clampf((bottom - y) / maxf(bottom - top, 1.0), 0.0, 1.0)
-		set_step(int(roundf(t * steps)))
+	func _top() -> float:
+		return 44.0
 
-	func set_step(new_step: int) -> void:
-		var v := clampi(new_step, 0, steps)
-		if v == step:
+	func _bottom() -> float:
+		return size.y - 24.0
+
+	## Row index 0 is P7 at the top; the last row is EB.
+	func _row_y(row: int) -> float:
+		return lerpf(_top(), _bottom(), float(row) / float(count() - 1))
+
+	func _notch_of_row(row: int) -> int:
+		return max_power - row
+
+	func _row_of_notch(n: int) -> int:
+		return max_power - n
+
+	func _set_from_y(y: float) -> void:
+		var f := clampf((y - _top()) / maxf(_bottom() - _top(), 1.0), 0.0, 1.0)
+		set_notch(_notch_of_row(int(round(f * float(count() - 1)))))
+
+	func set_notch(n: int) -> void:
+		var v := clampi(n, eb_notch(), max_power)
+		if v == notch:
 			return
-		step = v
-		changed.emit(step)
+		notch = v
+		notch_changed.emit(notch)
 		queue_redraw()
 
-	func _track_top() -> float:
-		return 58.0
-
-	func _track_bottom() -> float:
-		return size.y - 46.0
+	static func label_of(n: int, eb: int) -> String:
+		if n > 0:
+			return "P%d" % n
+		if n == 0:
+			return "N"
+		if n == eb:
+			return "EB"
+		return "B%d" % -n
 
 	func _draw() -> void:
 		var w := size.x
 		var h := size.y
-		var cx := w * 0.5
-		var top := _track_top()
-		var bottom := _track_bottom()
-
-		# Backing panel. Deliberately translucent: the reference lets the world
-		# show through, and a solid black slab on a phone screen reads as a
-		# missing asset rather than as a control.
-		draw_rect(Rect2(0, 0, w, h), Color(0.03, 0.04, 0.06, 0.42))
-		draw_rect(Rect2(0, 0, w, h), Color(1, 1, 1, 0.10), false, 2.0)
-
-		# Trough.
-		var trough := Rect2(cx - 13, top, 26, bottom - top)
-		draw_rect(trough, Color(0, 0, 0, 0.35))
-		draw_rect(trough, Color(1, 1, 1, 0.14), false, 2.0)
-
-		# Detent ticks, one per step, with the number beside every tick so the
-		# player can see which step they are about to select before releasing.
 		var font := ThemeDB.fallback_font
-		for i in steps + 1:
-			var y := lerpf(bottom, top, float(i) / float(steps))
-			var major := i == 0 or i == steps
-			var tick := 16.0 if major else 10.0
-			var col := Color(1, 1, 1, 0.50 if major else 0.26)
-			draw_line(Vector2(cx - 13 - tick, y), Vector2(cx - 13, y), col, 2.0)
-			draw_line(Vector2(cx + 13, y), Vector2(cx + 13 + tick, y), col, 2.0)
-			# Tick numbers live at the far right edge, clear of the centred
-			# POWER/BRAKE and STEP labels. Placed at cx+13+tick they collided
-			# with both, which made the top of each lever unreadable.
-			draw_string(font, Vector2(w - 26, y + 6), str(i),
-					HORIZONTAL_ALIGNMENT_RIGHT, 20, 15,
-					Color(1, 1, 1, 0.55))
+		draw_rect(Rect2(0, 0, w, h), Color(0.03, 0.04, 0.06, 0.50))
+		draw_rect(Rect2(0, 0, w, h), Color(1, 1, 1, 0.14), false, 2.0)
+		var slot_x := w * 0.62
+		draw_rect(Rect2(slot_x - 7, _top(), 14, _bottom() - _top()), Color(0, 0, 0, 0.45))
 
-		# Applied portion, from neutral up to the handle.
-		var handle_y := lerpf(bottom, top, float(step) / float(steps))
-		if step > 0:
-			draw_rect(Rect2(cx - 8, handle_y, 16, bottom - handle_y),
-					Color(accent, 0.80))
+		for row in count():
+			var n := _notch_of_row(row)
+			var y := _row_y(row)
+			var col := Color(0.55, 0.92, 0.6) if n > 0 else Color(1, 1, 1)
+			if n < 0:
+				col = Color(1.0, 0.70, 0.35)
+			if n == eb_notch():
+				col = Color(1.0, 0.35, 0.32)
+			var fs := 22 if (n == 0 or n == eb_notch()) else 18
+			var a := 0.95 if n == notch else 0.6
+			draw_string(font, Vector2(8, y + fs * 0.36), label_of(n, eb_notch()),
+					HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(col, a))
+			draw_line(Vector2(slot_x - 18, y), Vector2(slot_x - 9, y), Color(col, 0.5), 2.0)
 
-		# Handle: wide enough for a thumb, and taller than the tick spacing so
-		# adjacent steps stay distinguishable at a glance.
-		var handle := Rect2(4, handle_y - 30, w - 8, 60)
-		draw_rect(handle, Color(0.05, 0.06, 0.08, 0.92))
-		draw_rect(handle, accent, false, 3.0)
-		# Three grip lines, so the handle reads as something to grab.
+		# Handle: a wide grip across the strip.
+		var hy := _row_y(_row_of_notch(notch))
+		var accent := Color(1, 1, 1)
+		if notch > 0:
+			accent = Color(0.45, 0.95, 0.55)
+		elif notch == eb_notch():
+			accent = Color(1.0, 0.3, 0.28)
+		elif notch < 0:
+			accent = Color(1.0, 0.65, 0.3)
+		var grip := Rect2(slot_x - 44, hy - 22, 88, 44)
+		draw_rect(grip, Color(0.06, 0.07, 0.09, 0.95))
+		draw_rect(grip, accent, false, 3.0)
 		for k in 3:
-			var gy := handle_y - 10.0 + float(k) * 10.0
-			draw_line(Vector2(cx - w * 0.20, gy), Vector2(cx + w * 0.20, gy),
-					Color(accent, 0.55), 2.0)
+			var gy := hy - 9.0 + float(k) * 9.0
+			draw_line(Vector2(slot_x - 30, gy), Vector2(slot_x + 30, gy), Color(accent, 0.6), 2.0)
 
-		draw_string(font, Vector2(0, 34), label, HORIZONTAL_ALIGNMENT_CENTER,
-				cx + 20, 20, Color(1, 1, 1, 0.86))
-		draw_string(font, Vector2(0, h - 12), "STEP %d" % step,
-				HORIZONTAL_ALIGNMENT_CENTER, w, 16, Color(1, 1, 1, 0.60))
+		# The current notch, big, at the top.
+		var txt := label_of(notch, eb_notch())
+		draw_string(font, Vector2(0, 32), txt, HORIZONTAL_ALIGNMENT_CENTER, w, 28, accent)
 
 
 func build() -> void:
 	layer = 9
 	var root := Control.new()
-	root.name = "Levers"
+	root.name = "Controls"
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 
-	# POWER, left edge.
-	power_lever = Lever.new()
-	power_lever.label = "POWER"
-	power_lever.steps = TrainPhysics.POWER_STEPS
-	power_lever.accent = Color(0.42, 0.88, 0.52)
-	DrivingHud._place(power_lever, 0.0, 1.0, EDGE_MARGIN,
-			-LEVER_HEIGHT - EDGE_MARGIN, LEVER_WIDTH, LEVER_HEIGHT)
-	power_lever.changed.connect(func(s: int) -> void: power_changed.emit(s))
-	root.add_child(power_lever)
-
-	# BRAKE, right edge.
-	brake_lever = Lever.new()
-	brake_lever.label = "BRAKE"
-	brake_lever.steps = TrainPhysics.BRAKE_STEPS
-	brake_lever.accent = Color(1.0, 0.62, 0.30)
-	DrivingHud._place(brake_lever, 1.0, 1.0, -LEVER_WIDTH - EDGE_MARGIN,
-			-LEVER_HEIGHT - EDGE_MARGIN, LEVER_WIDTH, LEVER_HEIGHT)
-	brake_lever.changed.connect(func(s: int) -> void: brake_changed.emit(s))
-	root.add_child(brake_lever)
+	controller = MasterController.new()
+	controller.name = "MasterController"
+	controller.max_power = TrainPhysics.POWER_STEPS
+	controller.max_brake = TrainPhysics.BRAKE_STEPS
+	controller.anchor_left = 1.0
+	controller.anchor_right = 1.0
+	controller.anchor_top = 0.0
+	controller.anchor_bottom = 1.0
+	controller.offset_left = -WIDTH - MARGIN
+	controller.offset_right = -MARGIN
+	controller.offset_top = MARGIN
+	controller.offset_bottom = -MARGIN
+	root.add_child(controller)
+	controller.notch_changed.connect(_on_notch)
 
 
-## Put both handles at neutral without emitting, used after an emergency
-## application and at the start of a run.
+var _was_eb := false
+
+
+func _on_notch(n: int) -> void:
+	var eb := n == controller.eb_notch()
+	if eb != _was_eb:
+		_was_eb = eb
+		emergency_changed.emit(eb)
+	if n > 0:
+		brake_changed.emit(0)
+		power_changed.emit(n)
+	elif n == 0:
+		power_changed.emit(0)
+		brake_changed.emit(0)
+	else:
+		power_changed.emit(0)
+		brake_changed.emit(mini(-n, controller.max_brake))
+
+
+## Put the handle at neutral without emitting.
 func reset() -> void:
-	for lever in [power_lever, brake_lever]:
-		if lever == null:
-			continue
-		lever.step = 0
-		lever.queue_redraw()
+	if controller:
+		controller.notch = 0
+		_was_eb = false
+		controller.queue_redraw()
 
 
-## Reflect a step the physics set by itself (emergency brake, autodrive), so
-## the handle never disagrees with the machine.
-func sync(power_step: int, brake_step: int) -> void:
-	if power_lever and power_lever.step != power_step:
-		power_lever.step = clampi(power_step, 0, power_lever.steps)
-		power_lever.queue_redraw()
-	if brake_lever and brake_lever.step != brake_step:
-		brake_lever.step = clampi(brake_step, 0, brake_lever.steps)
-		brake_lever.queue_redraw()
+## Reflect what the physics set by itself (emergency brake, autodrive), so the
+## handle never disagrees with the machine.
+func sync(power_step: int, brake_step: int, emergency := false) -> void:
+	if controller == null:
+		return
+	var n := 0
+	if emergency:
+		n = controller.eb_notch()
+	elif power_step > 0:
+		n = power_step
+	elif brake_step > 0:
+		n = -brake_step
+	_was_eb = emergency
+	if controller.notch != n:
+		controller.notch = n
+		controller.queue_redraw()

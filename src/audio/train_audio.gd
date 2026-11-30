@@ -44,6 +44,18 @@ const HORN_HIGH_HZ := 392.0
 ## TBL1+ gong: a short decaying tone pair. ESTIMATED.
 const GONG_HZ := 620.0
 
+## Crocodile bell: the ping when the train passes an open (green) signal. A
+## struck bell, so inharmonic partials (the classic 1 : 2.76 : 5.40 ratios of a
+## bar or small bell) each dying away at its own rate. ESTIMATED by ear.
+const BELL_HZ := 1320.0
+const BELL_PARTIALS := [[1.0, 1.0, 1.10], [2.76, 0.45, 0.55], [5.40, 0.22, 0.28]]
+const BELL_SECONDS := 1.8
+
+## Crocodile whistle: the restrictive-aspect warning the driver acknowledges.
+## A shrill two-tone whistle. ESTIMATED.
+const WHISTLE_HZ := 1750.0
+const WHISTLE_SECONDS := 1.4
+
 ## ETCS warning: a repeating two-tone beep, 880/660 Hz. ESTIMATED.
 const WARNING_HZ_A := 880.0
 const WARNING_HZ_B := 660.0
@@ -68,6 +80,9 @@ var _noise_mid := 0.0
 var _horn_left := 0.0
 var _gong_left := 0.0
 var _warning_left := 0.0
+var _bell_t := -1.0
+var _whistle_left := 0.0
+var _whistle_phase := 0.0
 
 ## Smoothed inputs, so a lever moved in one frame does not click.
 var _power_smooth := 0.0
@@ -104,6 +119,17 @@ func horn(seconds := 1.2) -> void:
 func protection_gong() -> void:
 	_gong_left = 0.9
 	_gong_phase = 0.0
+
+
+## The ping for an open signal, as the crocodile gives it.
+func crocodile_bell() -> void:
+	_bell_t = 0.0
+
+
+## The whistle for a restrictive signal.
+func crocodile_whistle() -> void:
+	_whistle_left = WHISTLE_SECONDS
+	_whistle_phase = 0.0
 
 
 func protection_warning() -> void:
@@ -226,7 +252,29 @@ func render_block(frames: int) -> PackedVector2Array:
 						< WARNING_BEEP_PERIOD else WARNING_HZ_B
 				warn = sin(cycle * TAU * f) * 0.10
 
-		var s := rolling + tone + air + squeal + horn + gong + warn
+		# --- crocodile bell: struck, each partial decaying on its own
+		var bell := 0.0
+		if _bell_t >= 0.0:
+			for pt in BELL_PARTIALS:
+				var f: float = BELL_HZ * float(pt[0])
+				bell += sin(_bell_t * TAU * f) * float(pt[1]) * exp(-_bell_t / float(pt[2]))
+			# A few milliseconds of attack so the strike does not click.
+			bell *= 0.16 * clampf(_bell_t / 0.004, 0.0, 1.0)
+			_bell_t += inv_rate
+			if _bell_t > BELL_SECONDS:
+				_bell_t = -1.0
+
+		# --- crocodile whistle: two close tones warbling against each other
+		var whistle := 0.0
+		if _whistle_left > 0.0:
+			_whistle_left = maxf(_whistle_left - inv_rate, 0.0)
+			_whistle_phase += inv_rate
+			var wenv := clampf(_whistle_left / 0.06, 0.0, 1.0) \
+					* clampf(_whistle_phase / 0.03, 0.0, 1.0)
+			whistle = (sin(_whistle_phase * TAU * WHISTLE_HZ)
+					+ sin(_whistle_phase * TAU * WHISTLE_HZ * 1.19) * 0.6) * 0.08 * wenv
+
+		var s := rolling + tone + air + squeal + horn + gong + warn + bell + whistle
 		out[i] = Vector2(clampf(s, -1.0, 1.0), clampf(s, -1.0, 1.0))
 	return out
 

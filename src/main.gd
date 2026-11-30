@@ -210,6 +210,7 @@ func _ready() -> void:
 	hud.camera_requested.connect(_on_camera_requested)
 	hud.emergency_toggled.connect(_on_emergency_toggled)
 	hud.doors_changed.connect(_on_doors_changed)
+	hud.pause_requested.connect(func() -> void: _set_paused(true))
 	hud.acknowledge.connect(func(held: bool) -> void: protection.acknowledge(held))
 	hud.horn_pressed.connect(func() -> void:
 		if audio:
@@ -229,6 +230,10 @@ func _ready() -> void:
 		controls.visible = false
 	controls.brake_changed.connect(func(step: int) -> void: physics.set_brake_step(step))
 	controls.power_changed.connect(func(step: int) -> void: physics.set_power_step(step))
+	# EB on the master controller is the emergency brake; leaving EB releases it.
+	controls.emergency_changed.connect(func(on: bool) -> void:
+		if on != physics.emergency:
+			_on_emergency_toggled())
 
 	protection = Protection.new()
 	protection.setup(signal_plan, session.protection_mode)
@@ -358,6 +363,12 @@ func _set_paused(value: bool) -> void:
 			menu = null
 		if audio:
 			audio.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+## Android's back gesture pauses the run, like Escape on a keyboard.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and _world_ready:
+		_set_paused(not paused)
 
 
 ## The `--view=` name as the rig's enum.
@@ -867,7 +878,7 @@ func _autodrive_step() -> void:
 		physics.set_power_step(0)
 		physics.set_brake_step(2)
 	if controls:
-		controls.sync(physics.power_step, physics.brake_step)
+		controls.sync(physics.power_step, physics.brake_step, physics.emergency)
 
 
 ## Recompute every signal aspect from where every train actually is.
@@ -912,6 +923,11 @@ func _check_balise_crossings() -> void:
 			continue
 		var sig: SignalPlan.TrackSignal = signal_plan.signals[idx]
 		protection.pass_balise(sig.code(), sig.aspect, gs)
+		# The crocodile at the signal: a bell for green. (The whistle for a
+		# restrictive aspect comes from the protection state, below.)
+		if audio != null and sig.aspect == SignalPlan.Aspect.CLEAR \
+				and protection.mode != Protection.Mode.ETCS:
+			audio.crocodile_bell()
 
 
 ## Start the balise cursor after every group already behind the train.
@@ -941,8 +957,10 @@ func _protection_audio() -> void:
 		return
 	_last_protection_state = state
 	if protection.mode == Protection.Mode.TBL1PLUS:
+		# Restrictive aspect to acknowledge: the crocodile's whistle, not a
+		# bell - the bell means "open", and using it for both was backwards.
 		if protection.ack_pending or protection.tbl_state == "CVR":
-			audio.protection_gong()
+			audio.crocodile_whistle()
 		elif protection.tbl_state == "FU":
 			audio.protection_warning()
 	elif protection.mode == Protection.Mode.ETCS:
@@ -957,7 +975,7 @@ func _apply_protection(dt: float) -> void:
 	var demand := protection.step(dt, physics.v, physics.s, physics)
 	if demand and not physics.emergency:
 		physics.set_emergency(true)
-		controls.sync(physics.power_step, physics.brake_step)
+		controls.sync(physics.power_step, physics.brake_step, physics.emergency)
 		if hud:
 			hud.show_message("PROTECTION: emergency brake", 3.0)
 	elif not demand and physics.emergency and not protection.emergency_demanded:
@@ -1067,7 +1085,7 @@ func _on_camera_requested() -> void:
 
 func _on_emergency_toggled() -> void:
 	physics.set_emergency(not physics.emergency)
-	controls.sync(physics.power_step, physics.brake_step)
+	controls.sync(physics.power_step, physics.brake_step, physics.emergency)
 	if physics.emergency:
 		hud.show_message("EMERGENCY BRAKE APPLIED", 4.0)
 	else:
@@ -1079,7 +1097,7 @@ func _on_doors_changed(left: bool, right: bool) -> void:
 		hud.set_door_state(physics.door_left_open, physics.door_right_open)
 		hud.show_message("Door interlock: the train is still moving", 2.5)
 		return
-	controls.sync(physics.power_step, physics.brake_step)
+	controls.sync(physics.power_step, physics.brake_step, physics.emergency)
 	if physics.doors_open:
 		hud.show_message("Doors released - traction isolated", 2.0)
 
@@ -1132,7 +1150,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		_:
 			return
-	controls.sync(physics.power_step, physics.brake_step)
+	controls.sync(physics.power_step, physics.brake_step, physics.emergency)
 
 
 ## Builds the world and reports timing. Used to isolate where time goes when a
