@@ -1,0 +1,103 @@
+{
+  "route_id": "be.kortrijk-deinze",
+  "name": "Kortrijk - Harelbeke - Waregem - Deinze",
+  "version": "0.2.0-vertical-slice",
+  "data_date": "2026-11-29",
+  "format_version": 2,
+  "origin": {
+    "lambert72_x": 72203.36649424171,
+    "lambert72_y": 168780.60245533526,
+    "wgs84_lat": 50.82425577326158,
+    "wgs84_lon": 3.264577917431535
+  },
+  "grid_convergence_deg": -0.8510509187951975,
+  "length_m": 26360.0,
+  "samples": 5273,
+  "spacing_m": 5.0,
+  "tracks": [
+    {
+      "index": 0,
+      "code": "L 75_1",
+      "role": "driving track"
+    },
+    {
+      "index": 1,
+      "code": "L 75_2",
+      "role": "adjacent running track",
+      "side_of_travel": "left",
+      "separation_m": {
+        "median": 3.76,
+        "min": 3.67,
+        "max": 5.11
+      }
+    }
+  ],
+  "stations": [
+    {
+      "name": "Kortrijk",
+      "name_fr": "Courtrai",
+      "s": 0.0,
+      "offset_m": 27.7,
+      "index": 0,
+      "flags": 0
+    },
+    {
+      "name": "Harelbeke",
+      "name_fr": "Harelbeke",
+      "s": 5205.0,
+      "offset_m": 6.0,
+      "index": 1041,
+      "flags": 0
+    },
+    {
+      "name": "Waregem",
+      "name_fr": "Waregem",
+      "s": 14100.0,
+      "offset_m": 6.9,
+      "index": 2820,
+      "flags": 0
+    },
+    {
+      "name": "Deinze",
+      "name_fr": "Deinze",
+      "s": 26360.0,
+      "offset_m": 36.7,
+      "index": 5272,
+      "flags": 0
+    }
+  ],
+  "provenance": {
+    "horizontal_alignment": "Infrabel geosporen, CC0, native EPSG:31370; both running tracks (L 75_1, L 75_2)",
+    "rail_elevation": "Infrabel track segments (3D), CC0",
+    "electrification": "Infrabel lijnsecties, CC0",
+    "etcs": "Infrabel geo-etcs, CC0",
+    "station_order": "NMBS/SNCB GTFS via iRail: 78 of 95 direct Kortrijk-Brussels trips stop at these stations",
+    "gradient": "derived: smoothed elevation difference",
+    "curvature": "derived: heading change over a 40 m window",
+    "speed_profile": "PROVISIONAL, derived from curvature (a_lat=0.65 m/s^2, cap 120.0 km/h). Not official line speed."
+  },
+  "files": {
+    "track": "track.bin"
+  },
+  "weather_points": [
+    {
+      "name": "Kortrijk",
+      "lat": 50.824504,
+      "lon": 3.264548,
+      "s": 0.0
+    },
+    {
+      "name": "Waregem",
+      "lat": 50.89246,
+      "lon": 3.42551,
+      "s": 14100.0
+    },
+    {
+      "name": "Deinze",
+      "lat": 50.978261,
+      "lon": 3.534435,
+      "s": 26360.0
+    }
+  ],
+  "weather_points_note": "Sample points for live weather (Open-Meteo): station positions from the NMBS GTFS feed."
+}

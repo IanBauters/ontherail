@@ -1,0 +1,74 @@
+{
+  "route_id": "be.kortrijk-gent-brussels",
+  "name": "Kortrijk - Gent-Sint-Pieters - Brussels",
+  "version": "0.1.0-phase1",
+  "data_date": "2026-11-29",
+  "origin": {
+    "lambert72_x": 72203.37803142091,
+    "lambert72_y": 168784.82063639504,
+    "wgs84_lat": 50.82429369024224,
+    "wgs84_lon": 3.2645771914812336
+  },
+  "grid_convergence_deg": -0.8510514789690752,
+  "length_m": 41350.0,
+  "samples": 8271,
+  "spacing_m": 5.0,
+  "stations": [
+    {
+      "name": "Kortrijk",
+      "s": 0.0,
+      "offset_m": 23.4,
+      "index": 0,
+      "flags": 0
+    },
+    {
+      "name": "Gent-Sint-Pieters",
+      "s": 41350.0,
+      "offset_m": 397.0,
+      "index": 8270,
+      "flags": 0
+    }
+  ],
+  "provenance": {
+    "horizontal_alignment": "Infrabel geosporen, CC0, native EPSG:31370",
+    "rail_elevation": "Infrabel track segments (3D), CC0",
+    "electrification": "Infrabel lijnsecties, CC0",
+    "etcs": "Infrabel geo-etcs, CC0",
+    "track_path": "derived by graph search over Infrabel geometry",
+    "gradient": "derived: smoothed elevation difference",
+    "curvature": "derived: heading change over a 40 m window",
+    "speed_profile": "PROVISIONAL, derived from curvature (a_lat=0.65 m/s^2, cap 120.0 km/h). Not official line speed."
+  },
+  "segments": [
+    {
+      "type": "track",
+      "track_code": "L 75_2",
+      "line": "75",
+      "length_m": 41350.5
+    }
+  ],
+  "files": {
+    "track": "track.bin"
+  },
+  "weather_points": [
+    {
+      "name": "Kortrijk",
+      "lat": 50.8245,
+      "lon": 3.2646,
+      "s": 0.0
+    },
+    {
+      "name": "Deinze",
+      "lat": 50.9844,
+      "lon": 3.5273,
+      "s": 26360.0
+    },
+    {
+      "name": "Gent-Sint-Pieters",
+      "lat": 51.0357,
+      "lon": 3.7106,
+      "s": 41350.0
+    }
+  ],
+  "weather_points_note": "Sample points for live weather (Open-Meteo). Station positions, approximate to ~100 m; the weather model grid is ~1-2 km."
+}

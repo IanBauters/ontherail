@@ -1,0 +1,126 @@
+{
+  "_comment": "SNCB/NMBS MS96 (AM96) configuration. Every numeric field carries a confidence label. See docs/research/ms96-technical-data.md for the full source table.",
+  "id": "ms96",
+  "name": "SNCB MS96 (AM96)",
+  "class": "three-car electric multiple unit",
+  "formation": ["Bx", "B", "ADx"],
+  "units_built": 120,
+  "build_years": "1996-2000",
+
+  "dimensions": {
+	"length_over_couplers_m": 79.2,
+	"car_length_m": 26.4,
+	"width_m": 2.86,
+	"height_m": 4.05,
+	"bogie_centres_m": [18.7, 18.4, 18.7],
+	"axle_spacing_m": 2.56,
+	"wheel_dia_new_m": { "motor": 1.01, "trailer": 0.92 },
+	"track_gauge_m": 1.435,
+	"axle_arrangement": "Bo'Bo'+2'2'+2'2'"
+  },
+
+  "mass": {
+	"tare_dc_t": 157.0,
+	"tare_dual_t": 162.0,
+	"normal_load_dc_t": 187.0,
+	"normal_load_dual_t": 191.5,
+	"adhesive_mass_t": 76.0,
+	"_confidence": "VERIFIED - SNCB technical monograph ch.7; belrail/lijn58 datasheets give 169/175 t, a different service-mass convention"
+  },
+
+  "traction": {
+	"voltage": "3000 V DC (all units); 25000 V AC 50 Hz on dual-voltage units 441-490",
+	"motor_type": "ACEC 4EXA3046 asynchronous",
+	"motor_count": 4,
+	"motor_kw_each": 350,
+	"motor_nm_rated_each": 1683,
+	"gear_ratio": 4.565,
+	"power_continuous_kw": 1400,
+	"v_max_kmh": 160.0,
+	"f_start_kn": 124.0,
+	"v_break_kmh": 44.0,
+	"power_steps": 7,
+	"rotational_inertia_factor": 0.08,
+	"traction_build_up_s": 0.35,
+	"traction_release_s": 0.25,
+	"_confidence": "power, motors, gear and v_max VERIFIED. Seven traction steps are a REQUIREMENT of the brief and match the real two-handle controller's discrete positions. f_start and v_break DERIVED: v_break falls out of 1400 kW / 124 kN = 43.6 km/h; f_start is the value that reproduces the published 0.60 m/s^2 at normal load *once rotational inertia is included* (124 kN / (187 t x 1.08) less running resistance = 0.60 m/s^2). The earlier 115 kN figure omitted rotational inertia and was therefore 8% optimistic. rotational_inertia_factor, build-up and release are ESTIMATES for an inverter-fed EMU."
+  },
+
+  "resistance": {
+	"_comment": "Davis-type: R = A + B*v + C*v^2, newtons, v in m/s. A and C are ESTIMATES calibrated to give a plausible 160 km/h resistance for a 79 m EMU; replace with ORE/UIC data in Phase 2.",
+	"a_n": 2750.0,
+	"b_n_per_ms": 6.5,
+	"c_n_per_ms2": 8.6,
+	"curve_resistance": {
+	  "model": "Rockl",
+	  "constant": 650.0,
+	  "min_radius_m": 300.0,
+	  "zero_radius_m": 55.0,
+	  "_confidence": "ESTIMATE - standard railway engineering approximation"
+	}
+  },
+
+  "braking": {
+	"dynamic": {
+	  "type": "regenerative",
+	  "min_speed_kmh": 45.0,
+	  "available_on_25kv": false,
+	  "_confidence": "VERIFIED - SNCB monograph; non-reversible rectifier on 25 kV AC"
+	},
+	"friction": {
+	  "disc_units": 24,
+	  "block_units": 24,
+	  "load_proportional": true
+	},
+	"magnetic_track_brake": {
+	  "bogies": 3,
+	  "electromagnets": 6,
+	  "emergency_only": true,
+	  "_confidence": "VERIFIED - SNCB monograph; the live lijn58 page wrongly says 2 bogies"
+	},
+	"decel_service_ms2": 1.0,
+	"decel_emergency_ms2": 1.45,
+	"build_up_s": 0.9,
+	"release_s": 1.4,
+	"emergency_build_up_s": 0.35,
+	"_confidence": "decel and timings ESTIMATED - no published brake schedule found. The only real anchor is a 1.34 m/s^2 mean from the 2016 Hermalle-sous-Huy investigation. Replace when drawing C-6-073M is obtained."
+  },
+
+  "adhesion": {
+	"enabled": true,
+	"dry": 0.33,
+	"wet": 0.25,
+	"leaves": 0.15,
+	"_confidence": "ESTIMATE - typical wheel/rail values; Belgian-specific curves not sourced"
+  },
+
+  "protection": {
+	"tbl1plus": true,
+	"memor": true,
+	"etcs": {
+	  "level_1": true,
+	  "level_1_ls": true,
+	  "level_2": "partial",
+	  "baseline3_l2_retrofit_in_progress": true
+	},
+	"kvb": { "dual_voltage_units": true, "dc_only_units": false },
+	"_confidence": "TBL1+ fleet-wide from end-2010 VERIFIED; ETCS L1+L2 fitment from 2020 VERIFIED, L2 retrofit still in progress per SNCB 2023. Delivered with TBL2, not TBL1."
+  },
+
+  "livery": {
+	"body": "#C5C8C9",
+	"body_name": "RAL 7035 light grey",
+	"roof_and_equipment": "#4A4E52",
+	"band": "#0F4C81",
+	"band_name": "RAL 5013 cobalt blue",
+	"doors": "#B3282D",
+	"doors_name": "RAL 3020 red",
+	"window_pillars": "#2B2E31",
+	"_confidence": "VERIFIED - SNCB design-office livery spec. The body is light grey, not white."
+  },
+
+  "audio": {
+	"traction_hz_per_ms": 47.0,
+	"_comment": "Traction inverter fundamental scales with road speed; placeholder mapping until recorded samples exist."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "note": "Fitted from Infrabel WGS84 vs Lambert72 exports of the same Line 75 vertices. Position-vector Helmert, WGS84(GRS80) -> BD72(Hayford).",
+  "control_points": 8461,
+  "params": {
+    "tx_m": 96.02132116619171,
+    "ty_m": 8.052985857454896,
+    "tz_m": 78.708054942999,
+    "rx_arcsec": 0.9423208124694564,
+    "ry_arcsec": 1.0764964448251095,
+    "rz_arcsec": -3.3527431945539194,
+    "ds_ppm": -1277.730048037269
+  },
+  "max_residual_m": 0.014949414840931869,
+  "rms_residual_m": 0.0059669449422738215
+}

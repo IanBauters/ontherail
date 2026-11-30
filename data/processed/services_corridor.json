@@ -1,0 +1,6379 @@
+{
+ "source": "SNCB/NMBS GTFS via iRail",
+ "feed_info": {
+  "feed_id": "nmbssncb",
+  "default_lang": "",
+  "feed_contact_email": "",
+  "feed_contact_url": "http://www.belgiantrain.be/",
+  "feed_end_date": " 20270930",
+  "feed_lang": "fr",
+  "feed_publisher_name": "nmbssncb",
+  "feed_publisher_url": "http://www.belgiantrain.be/",
+  "feed_start_date": " 20261126",
+  "feed_version": "2026-11-28"
+ },
+ "corridor": "Courtrai -> Gand-Saint-Pierre -> Brussels",
+ "count": 95,
+ "note": "Scheduled passenger data only. Track paths are assigned in Phase 5.",
+ "services": [
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:556:20270108",
+   "service_id": "gc:nmbssncb:000777",
+   "train_number": "404",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "03:45:00",
+     "dep": "03:45:00",
+     "arr_s": 13500,
+     "dep_s": 13500,
+     "dwell_s": 0
+    },
+    {
+     "name": "Lichtervelde",
+     "stop_id": "gs:nmbssncb:8892205_2",
+     "arr": "04:04:00",
+     "dep": "04:16:00",
+     "arr_s": 14640,
+     "dep_s": 15360,
+     "dwell_s": 720
+    },
+    {
+     "name": "Tielt",
+     "stop_id": "gs:nmbssncb:8892254_1",
+     "arr": "04:27:00",
+     "dep": "04:27:00",
+     "arr_s": 16020,
+     "dep_s": 16020,
+     "dwell_s": 0
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_3",
+     "arr": "04:37:00",
+     "dep": "04:38:00",
+     "arr_s": 16620,
+     "dep_s": 16680,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "04:44:00",
+     "dep": "04:45:00",
+     "arr_s": 17040,
+     "dep_s": 17100,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "04:51:00",
+     "dep": "04:55:00",
+     "arr_s": 17460,
+     "dep_s": 17700,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "05:24:00",
+     "dep": "05:28:00",
+     "arr_s": 19440,
+     "dep_s": 19680,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:556:20270930:1",
+   "service_id": "gc:nmbssncb:002875",
+   "train_number": "404",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "04:16:00",
+     "dep": "04:16:00",
+     "arr_s": 15360,
+     "dep_s": 15360,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "04:21:00",
+     "dep": "04:22:00",
+     "arr_s": 15660,
+     "dep_s": 15720,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "04:28:00",
+     "dep": "04:29:00",
+     "arr_s": 16080,
+     "dep_s": 16140,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_3",
+     "arr": "04:37:00",
+     "dep": "04:38:00",
+     "arr_s": 16620,
+     "dep_s": 16680,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "04:44:00",
+     "dep": "04:45:00",
+     "arr_s": 17040,
+     "dep_s": 17100,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_8",
+     "arr": "04:51:00",
+     "dep": "04:55:00",
+     "arr_s": 17460,
+     "dep_s": 17700,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "05:24:00",
+     "dep": "05:28:00",
+     "arr_s": 19440,
+     "dep_s": 19680,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:556:20270930:2",
+   "service_id": "gc:nmbssncb:008938",
+   "train_number": "404",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "04:16:00",
+     "dep": "04:16:00",
+     "arr_s": 15360,
+     "dep_s": 15360,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "04:21:00",
+     "dep": "04:22:00",
+     "arr_s": 15660,
+     "dep_s": 15720,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "04:28:00",
+     "dep": "04:29:00",
+     "arr_s": 16080,
+     "dep_s": 16140,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_3",
+     "arr": "04:37:00",
+     "dep": "04:38:00",
+     "arr_s": 16620,
+     "dep_s": 16680,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "04:44:00",
+     "dep": "04:45:00",
+     "arr_s": 17040,
+     "dep_s": 17100,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "04:51:00",
+     "dep": "04:55:00",
+     "arr_s": 17460,
+     "dep_s": 17700,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_8",
+     "arr": "05:24:00",
+     "dep": "05:28:00",
+     "arr_s": 19440,
+     "dep_s": 19680,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:556:20270930:3",
+   "service_id": "gc:nmbssncb:012157",
+   "train_number": "404",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "04:16:00",
+     "dep": "04:16:00",
+     "arr_s": 15360,
+     "dep_s": 15360,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "04:21:00",
+     "dep": "04:22:00",
+     "arr_s": 15660,
+     "dep_s": 15720,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "04:28:00",
+     "dep": "04:29:00",
+     "arr_s": 16080,
+     "dep_s": 16140,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_3",
+     "arr": "04:37:00",
+     "dep": "04:38:00",
+     "arr_s": 16620,
+     "dep_s": 16680,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "04:44:00",
+     "dep": "04:45:00",
+     "arr_s": 17040,
+     "dep_s": 17100,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "04:51:00",
+     "dep": "04:55:00",
+     "arr_s": 17460,
+     "dep_s": 17700,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "05:24:00",
+     "dep": "05:28:00",
+     "arr_s": 19440,
+     "dep_s": 19680,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:556:20270930:4",
+   "service_id": "gc:nmbssncb:001999",
+   "train_number": "404",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_3",
+     "arr": "04:16:00",
+     "dep": "04:16:00",
+     "arr_s": 15360,
+     "dep_s": 15360,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "04:21:00",
+     "dep": "04:22:00",
+     "arr_s": 15660,
+     "dep_s": 15720,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "04:28:00",
+     "dep": "04:29:00",
+     "arr_s": 16080,
+     "dep_s": 16140,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_3",
+     "arr": "04:37:00",
+     "dep": "04:38:00",
+     "arr_s": 16620,
+     "dep_s": 16680,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "04:44:00",
+     "dep": "04:45:00",
+     "arr_s": 17040,
+     "dep_s": 17100,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "04:51:00",
+     "dep": "04:55:00",
+     "arr_s": 17460,
+     "dep_s": 17700,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "05:24:00",
+     "dep": "05:28:00",
+     "arr_s": 19440,
+     "dep_s": 19680,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:811:20261211",
+   "service_id": "gc:nmbssncb:000116",
+   "train_number": "405",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "05:17:00",
+     "dep": "05:17:00",
+     "arr_s": 19020,
+     "dep_s": 19020,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "05:22:00",
+     "dep": "05:23:00",
+     "arr_s": 19320,
+     "dep_s": 19380,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "05:29:00",
+     "dep": "05:30:00",
+     "arr_s": 19740,
+     "dep_s": 19800,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "05:37:00",
+     "dep": "05:38:00",
+     "arr_s": 20220,
+     "dep_s": 20280,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "05:44:00",
+     "dep": "05:45:00",
+     "arr_s": 20640,
+     "dep_s": 20700,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "05:51:00",
+     "dep": "05:55:00",
+     "arr_s": 21060,
+     "dep_s": 21300,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_3",
+     "arr": "06:24:00",
+     "dep": "06:28:00",
+     "arr_s": 23040,
+     "dep_s": 23280,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:811:20270930:1",
+   "service_id": "gc:nmbssncb:012166",
+   "train_number": "405",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "05:17:00",
+     "dep": "05:17:00",
+     "arr_s": 19020,
+     "dep_s": 19020,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "05:22:00",
+     "dep": "05:23:00",
+     "arr_s": 19320,
+     "dep_s": 19380,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "05:29:00",
+     "dep": "05:30:00",
+     "arr_s": 19740,
+     "dep_s": 19800,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "05:37:00",
+     "dep": "05:38:00",
+     "arr_s": 20220,
+     "dep_s": 20280,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "05:44:00",
+     "dep": "05:45:00",
+     "arr_s": 20640,
+     "dep_s": 20700,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "05:51:00",
+     "dep": "05:55:00",
+     "arr_s": 21060,
+     "dep_s": 21300,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_3",
+     "arr": "06:23:00",
+     "dep": "06:28:00",
+     "arr_s": 22980,
+     "dep_s": 23280,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:811:20270930:2",
+   "service_id": "gc:nmbssncb:005198",
+   "train_number": "405",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "05:17:00",
+     "dep": "05:17:00",
+     "arr_s": 19020,
+     "dep_s": 19020,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "05:22:00",
+     "dep": "05:23:00",
+     "arr_s": 19320,
+     "dep_s": 19380,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "05:29:00",
+     "dep": "05:30:00",
+     "arr_s": 19740,
+     "dep_s": 19800,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "05:37:00",
+     "dep": "05:38:00",
+     "arr_s": 20220,
+     "dep_s": 20280,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "05:44:00",
+     "dep": "05:45:00",
+     "arr_s": 20640,
+     "dep_s": 20700,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "05:51:00",
+     "dep": "05:55:00",
+     "arr_s": 21060,
+     "dep_s": 21300,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_3",
+     "arr": "06:23:00",
+     "dep": "06:28:00",
+     "arr_s": 22980,
+     "dep_s": 23280,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:811:20270930:3",
+   "service_id": "gc:nmbssncb:008445",
+   "train_number": "405",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "05:17:00",
+     "dep": "05:17:00",
+     "arr_s": 19020,
+     "dep_s": 19020,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "05:22:00",
+     "dep": "05:23:00",
+     "arr_s": 19320,
+     "dep_s": 19380,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "05:29:00",
+     "dep": "05:30:00",
+     "arr_s": 19740,
+     "dep_s": 19800,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "05:37:00",
+     "dep": "05:38:00",
+     "arr_s": 20220,
+     "dep_s": 20280,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "05:44:00",
+     "dep": "05:45:00",
+     "arr_s": 20640,
+     "dep_s": 20700,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "05:51:00",
+     "dep": "05:55:00",
+     "arr_s": 21060,
+     "dep_s": 21300,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_4",
+     "arr": "06:23:00",
+     "dep": "06:28:00",
+     "arr_s": 22980,
+     "dep_s": 23280,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8811007:6:711:20270402",
+   "service_id": "gc:nmbssncb:000024",
+   "train_number": "5105",
+   "train_type": "IC",
+   "route_long_name": "Schaerbeek -- Courtrai",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_5",
+     "arr": "05:56:00",
+     "dep": "05:56:00",
+     "arr_s": 21360,
+     "dep_s": 21360,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "06:19:00",
+     "dep": "06:22:00",
+     "arr_s": 22740,
+     "dep_s": 22920,
+     "dwell_s": 180
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_13",
+     "arr": "06:51:00",
+     "dep": "06:55:00",
+     "arr_s": 24660,
+     "dep_s": 24900,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:912:20261211",
+   "service_id": "gc:nmbssncb:000116",
+   "train_number": "406",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "06:17:00",
+     "dep": "06:17:00",
+     "arr_s": 22620,
+     "dep_s": 22620,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "06:22:00",
+     "dep": "06:23:00",
+     "arr_s": 22920,
+     "dep_s": 22980,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "06:29:00",
+     "dep": "06:30:00",
+     "arr_s": 23340,
+     "dep_s": 23400,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "06:37:00",
+     "dep": "06:38:00",
+     "arr_s": 23820,
+     "dep_s": 23880,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "06:44:00",
+     "dep": "06:45:00",
+     "arr_s": 24240,
+     "dep_s": 24300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "06:51:00",
+     "dep": "06:55:00",
+     "arr_s": 24660,
+     "dep_s": 24900,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_5",
+     "arr": "07:24:00",
+     "dep": "07:28:00",
+     "arr_s": 26640,
+     "dep_s": 26880,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:912:20270930:1",
+   "service_id": "gc:nmbssncb:010671",
+   "train_number": "406",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "06:17:00",
+     "dep": "06:17:00",
+     "arr_s": 22620,
+     "dep_s": 22620,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "06:22:00",
+     "dep": "06:23:00",
+     "arr_s": 22920,
+     "dep_s": 22980,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "06:29:00",
+     "dep": "06:30:00",
+     "arr_s": 23340,
+     "dep_s": 23400,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "06:37:00",
+     "dep": "06:38:00",
+     "arr_s": 23820,
+     "dep_s": 23880,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "06:44:00",
+     "dep": "06:45:00",
+     "arr_s": 24240,
+     "dep_s": 24300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "06:51:00",
+     "dep": "06:56:00",
+     "arr_s": 24660,
+     "dep_s": 24960,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_3",
+     "arr": "07:23:00",
+     "dep": "07:28:00",
+     "arr_s": 26580,
+     "dep_s": 26880,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:912:20270930:2",
+   "service_id": "gc:nmbssncb:005200",
+   "train_number": "406",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "06:17:00",
+     "dep": "06:17:00",
+     "arr_s": 22620,
+     "dep_s": 22620,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "06:22:00",
+     "dep": "06:23:00",
+     "arr_s": 22920,
+     "dep_s": 22980,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "06:29:00",
+     "dep": "06:30:00",
+     "arr_s": 23340,
+     "dep_s": 23400,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "06:37:00",
+     "dep": "06:38:00",
+     "arr_s": 23820,
+     "dep_s": 23880,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "06:44:00",
+     "dep": "06:45:00",
+     "arr_s": 24240,
+     "dep_s": 24300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "06:51:00",
+     "dep": "06:56:00",
+     "arr_s": 24660,
+     "dep_s": 24960,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_3",
+     "arr": "07:23:00",
+     "dep": "07:28:00",
+     "arr_s": 26580,
+     "dep_s": 26880,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:921:20270219",
+   "service_id": "gc:nmbssncb:001245",
+   "train_number": "406",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "06:17:00",
+     "dep": "06:17:00",
+     "arr_s": 22620,
+     "dep_s": 22620,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "06:22:00",
+     "dep": "06:23:00",
+     "arr_s": 22920,
+     "dep_s": 22980,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "06:29:00",
+     "dep": "06:30:00",
+     "arr_s": 23340,
+     "dep_s": 23400,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "06:37:00",
+     "dep": "06:38:00",
+     "arr_s": 23820,
+     "dep_s": 23880,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "06:44:00",
+     "dep": "06:45:00",
+     "arr_s": 24240,
+     "dep_s": 24300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "06:51:00",
+     "dep": "06:56:00",
+     "arr_s": 24660,
+     "dep_s": 24960,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_3",
+     "arr": "07:23:00",
+     "dep": "07:28:00",
+     "arr_s": 26580,
+     "dep_s": 26880,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:914:20270212",
+   "service_id": "gc:nmbssncb:000455",
+   "train_number": "406",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "06:17:00",
+     "dep": "06:17:00",
+     "arr_s": 22620,
+     "dep_s": 22620,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "06:22:00",
+     "dep": "06:23:00",
+     "arr_s": 22920,
+     "dep_s": 22980,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "06:29:00",
+     "dep": "06:30:00",
+     "arr_s": 23340,
+     "dep_s": 23400,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "06:37:00",
+     "dep": "06:38:00",
+     "arr_s": 23820,
+     "dep_s": 23880,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "06:44:00",
+     "dep": "06:45:00",
+     "arr_s": 24240,
+     "dep_s": 24300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "06:51:00",
+     "dep": "06:56:00",
+     "arr_s": 24660,
+     "dep_s": 24960,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_3",
+     "arr": "07:23:00",
+     "dep": "07:28:00",
+     "arr_s": 26580,
+     "dep_s": 26880,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:044::8896735:8811007:17:811:20261211",
+   "service_id": "gc:nmbssncb:000116",
+   "train_number": "7008",
+   "train_type": "P",
+   "route_long_name": "Schaerbeek -- Poperinge",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "06:33:00",
+     "dep": "06:39:00",
+     "arr_s": 23580,
+     "dep_s": 23940,
+     "dwell_s": 360
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "06:44:00",
+     "dep": "06:45:00",
+     "arr_s": 24240,
+     "dep_s": 24300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "06:51:00",
+     "dep": "06:53:00",
+     "arr_s": 24660,
+     "dep_s": 24780,
+     "dwell_s": 120
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "07:01:00",
+     "dep": "07:02:00",
+     "arr_s": 25260,
+     "dep_s": 25320,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "07:08:00",
+     "dep": "07:10:00",
+     "arr_s": 25680,
+     "dep_s": 25800,
+     "dwell_s": 120
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "07:17:00",
+     "dep": "07:20:00",
+     "arr_s": 26220,
+     "dep_s": 26400,
+     "dwell_s": 180
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_14",
+     "arr": "07:49:00",
+     "dep": "07:55:00",
+     "arr_s": 28140,
+     "dep_s": 28500,
+     "dwell_s": 360
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:044::8896735:8811007:17:811:20270930:1",
+   "service_id": "gc:nmbssncb:002002",
+   "train_number": "7008",
+   "train_type": "P",
+   "route_long_name": "Schaerbeek -- Poperinge",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "06:33:00",
+     "dep": "06:39:00",
+     "arr_s": 23580,
+     "dep_s": 23940,
+     "dwell_s": 360
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "06:44:00",
+     "dep": "06:45:00",
+     "arr_s": 24240,
+     "dep_s": 24300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "06:51:00",
+     "dep": "06:53:00",
+     "arr_s": 24660,
+     "dep_s": 24780,
+     "dwell_s": 120
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "07:01:00",
+     "dep": "07:02:00",
+     "arr_s": 25260,
+     "dep_s": 25320,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "07:08:00",
+     "dep": "07:10:00",
+     "arr_s": 25680,
+     "dep_s": 25800,
+     "dwell_s": 120
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "07:17:00",
+     "dep": "07:21:00",
+     "arr_s": 26220,
+     "dep_s": 26460,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_14",
+     "arr": "07:49:00",
+     "dep": "07:55:00",
+     "arr_s": 28140,
+     "dep_s": 28500,
+     "dwell_s": 360
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:044::8896735:8811007:17:811:20270930:2",
+   "service_id": "gc:nmbssncb:001999",
+   "train_number": "7008",
+   "train_type": "P",
+   "route_long_name": "Schaerbeek -- Poperinge",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_4",
+     "arr": "06:33:00",
+     "dep": "06:39:00",
+     "arr_s": 23580,
+     "dep_s": 23940,
+     "dwell_s": 360
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "06:44:00",
+     "dep": "06:45:00",
+     "arr_s": 24240,
+     "dep_s": 24300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "06:51:00",
+     "dep": "06:53:00",
+     "arr_s": 24660,
+     "dep_s": 24780,
+     "dwell_s": 120
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "07:01:00",
+     "dep": "07:02:00",
+     "arr_s": 25260,
+     "dep_s": 25320,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "07:08:00",
+     "dep": "07:10:00",
+     "arr_s": 25680,
+     "dep_s": 25800,
+     "dwell_s": 120
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "07:17:00",
+     "dep": "07:21:00",
+     "arr_s": 26220,
+     "dep_s": 26460,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_14",
+     "arr": "07:49:00",
+     "dep": "07:55:00",
+     "arr_s": 28140,
+     "dep_s": 28500,
+     "dwell_s": 360
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8811007:6:815:20270402",
+   "service_id": "gc:nmbssncb:000024",
+   "train_number": "5106",
+   "train_type": "IC",
+   "route_long_name": "Schaerbeek -- Courtrai",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "07:08:00",
+     "dep": "07:08:00",
+     "arr_s": 25680,
+     "dep_s": 25680,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "07:28:00",
+     "dep": "07:31:00",
+     "arr_s": 26880,
+     "dep_s": 27060,
+     "dwell_s": 180
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_12",
+     "arr": "07:56:00",
+     "dep": "07:59:00",
+     "arr_s": 28560,
+     "dep_s": 28740,
+     "dwell_s": 180
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1011:20261211",
+   "service_id": "gc:nmbssncb:000116",
+   "train_number": "407",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_1",
+     "arr": "07:17:00",
+     "dep": "07:17:00",
+     "arr_s": 26220,
+     "dep_s": 26220,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "07:22:00",
+     "dep": "07:23:00",
+     "arr_s": 26520,
+     "dep_s": 26580,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "07:29:00",
+     "dep": "07:30:00",
+     "arr_s": 26940,
+     "dep_s": 27000,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "07:37:00",
+     "dep": "07:38:00",
+     "arr_s": 27420,
+     "dep_s": 27480,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "07:44:00",
+     "dep": "07:45:00",
+     "arr_s": 27840,
+     "dep_s": 27900,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_8",
+     "arr": "07:51:00",
+     "dep": "07:55:00",
+     "arr_s": 28260,
+     "dep_s": 28500,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "08:24:00",
+     "dep": "08:28:00",
+     "arr_s": 30240,
+     "dep_s": 30480,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1011:20270930:1",
+   "service_id": "gc:nmbssncb:012158",
+   "train_number": "407",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_1",
+     "arr": "07:17:00",
+     "dep": "07:17:00",
+     "arr_s": 26220,
+     "dep_s": 26220,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "07:22:00",
+     "dep": "07:23:00",
+     "arr_s": 26520,
+     "dep_s": 26580,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "07:29:00",
+     "dep": "07:30:00",
+     "arr_s": 26940,
+     "dep_s": 27000,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "07:37:00",
+     "dep": "07:38:00",
+     "arr_s": 27420,
+     "dep_s": 27480,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "07:44:00",
+     "dep": "07:45:00",
+     "arr_s": 27840,
+     "dep_s": 27900,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "07:51:00",
+     "dep": "07:55:00",
+     "arr_s": 28260,
+     "dep_s": 28500,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "08:22:00",
+     "dep": "08:28:00",
+     "arr_s": 30120,
+     "dep_s": 30480,
+     "dwell_s": 360
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1011:20270930:2",
+   "service_id": "gc:nmbssncb:005200",
+   "train_number": "407",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_1",
+     "arr": "07:17:00",
+     "dep": "07:17:00",
+     "arr_s": 26220,
+     "dep_s": 26220,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "07:22:00",
+     "dep": "07:23:00",
+     "arr_s": 26520,
+     "dep_s": 26580,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "07:29:00",
+     "dep": "07:30:00",
+     "arr_s": 26940,
+     "dep_s": 27000,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "07:37:00",
+     "dep": "07:38:00",
+     "arr_s": 27420,
+     "dep_s": 27480,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "07:44:00",
+     "dep": "07:45:00",
+     "arr_s": 27840,
+     "dep_s": 27900,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "07:51:00",
+     "dep": "07:55:00",
+     "arr_s": 28260,
+     "dep_s": 28500,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "08:22:00",
+     "dep": "08:28:00",
+     "arr_s": 30120,
+     "dep_s": 30480,
+     "dwell_s": 360
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1011:20270930:3",
+   "service_id": "gc:nmbssncb:001999",
+   "train_number": "407",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_7",
+     "arr": "07:17:00",
+     "dep": "07:17:00",
+     "arr_s": 26220,
+     "dep_s": 26220,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "07:22:00",
+     "dep": "07:23:00",
+     "arr_s": 26520,
+     "dep_s": 26580,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "07:29:00",
+     "dep": "07:30:00",
+     "arr_s": 26940,
+     "dep_s": 27000,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "07:37:00",
+     "dep": "07:38:00",
+     "arr_s": 27420,
+     "dep_s": 27480,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "07:44:00",
+     "dep": "07:45:00",
+     "arr_s": 27840,
+     "dep_s": 27900,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "07:51:00",
+     "dep": "07:55:00",
+     "arr_s": 28260,
+     "dep_s": 28500,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "08:22:00",
+     "dep": "08:28:00",
+     "arr_s": 30120,
+     "dep_s": 30480,
+     "dwell_s": 360
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1021:20270219",
+   "service_id": "gc:nmbssncb:001245",
+   "train_number": "407",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_1",
+     "arr": "07:17:00",
+     "dep": "07:17:00",
+     "arr_s": 26220,
+     "dep_s": 26220,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "07:22:00",
+     "dep": "07:23:00",
+     "arr_s": 26520,
+     "dep_s": 26580,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "07:29:00",
+     "dep": "07:30:00",
+     "arr_s": 26940,
+     "dep_s": 27000,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "07:37:00",
+     "dep": "07:38:00",
+     "arr_s": 27420,
+     "dep_s": 27480,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "07:44:00",
+     "dep": "07:45:00",
+     "arr_s": 27840,
+     "dep_s": 27900,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "07:51:00",
+     "dep": "07:55:00",
+     "arr_s": 28260,
+     "dep_s": 28500,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "08:22:00",
+     "dep": "08:28:00",
+     "arr_s": 30120,
+     "dep_s": 30480,
+     "dwell_s": 360
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:044::8896735:8811007:17:912:20261211",
+   "service_id": "gc:nmbssncb:000116",
+   "train_number": "7009",
+   "train_type": "P",
+   "route_long_name": "Schaerbeek -- Poperinge",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "07:35:00",
+     "dep": "07:38:00",
+     "arr_s": 27300,
+     "dep_s": 27480,
+     "dwell_s": 180
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "07:43:00",
+     "dep": "07:44:00",
+     "arr_s": 27780,
+     "dep_s": 27840,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "07:50:00",
+     "dep": "07:52:00",
+     "arr_s": 28200,
+     "dep_s": 28320,
+     "dwell_s": 120
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "08:00:00",
+     "dep": "08:02:00",
+     "arr_s": 28800,
+     "dep_s": 28920,
+     "dwell_s": 120
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "08:08:00",
+     "dep": "08:09:00",
+     "arr_s": 29280,
+     "dep_s": 29340,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "08:16:00",
+     "dep": "08:20:00",
+     "arr_s": 29760,
+     "dep_s": 30000,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_13",
+     "arr": "08:49:00",
+     "dep": "08:55:00",
+     "arr_s": 31740,
+     "dep_s": 32100,
+     "dwell_s": 360
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:044::8896735:8811007:17:912:20270930:1",
+   "service_id": "gc:nmbssncb:010703",
+   "train_number": "7009",
+   "train_type": "P",
+   "route_long_name": "Schaerbeek -- Poperinge",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "07:35:00",
+     "dep": "07:38:00",
+     "arr_s": 27300,
+     "dep_s": 27480,
+     "dwell_s": 180
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "07:43:00",
+     "dep": "07:44:00",
+     "arr_s": 27780,
+     "dep_s": 27840,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "07:50:00",
+     "dep": "07:52:00",
+     "arr_s": 28200,
+     "dep_s": 28320,
+     "dwell_s": 120
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "08:00:00",
+     "dep": "08:02:00",
+     "arr_s": 28800,
+     "dep_s": 28920,
+     "dwell_s": 120
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "08:08:00",
+     "dep": "08:09:00",
+     "arr_s": 29280,
+     "dep_s": 29340,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "08:16:00",
+     "dep": "08:21:00",
+     "arr_s": 29760,
+     "dep_s": 30060,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_12",
+     "arr": "08:49:00",
+     "dep": "08:55:00",
+     "arr_s": 31740,
+     "dep_s": 32100,
+     "dwell_s": 360
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:044::8896735:8811007:17:912:20270930:2",
+   "service_id": "gc:nmbssncb:001999",
+   "train_number": "7009",
+   "train_type": "P",
+   "route_long_name": "Schaerbeek -- Poperinge",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_3",
+     "arr": "07:35:00",
+     "dep": "07:38:00",
+     "arr_s": 27300,
+     "dep_s": 27480,
+     "dwell_s": 180
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "07:43:00",
+     "dep": "07:44:00",
+     "arr_s": 27780,
+     "dep_s": 27840,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "07:50:00",
+     "dep": "07:52:00",
+     "arr_s": 28200,
+     "dep_s": 28320,
+     "dwell_s": 120
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "08:00:00",
+     "dep": "08:02:00",
+     "arr_s": 28800,
+     "dep_s": 28920,
+     "dwell_s": 120
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "08:08:00",
+     "dep": "08:09:00",
+     "arr_s": 29280,
+     "dep_s": 29340,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "08:16:00",
+     "dep": "08:21:00",
+     "arr_s": 29760,
+     "dep_s": 30060,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_12",
+     "arr": "08:49:00",
+     "dep": "08:55:00",
+     "arr_s": 31740,
+     "dep_s": 32100,
+     "dwell_s": 360
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:044::8896735:8811007:17:911:20270129",
+   "service_id": "gc:nmbssncb:000892",
+   "train_number": "7009",
+   "train_type": "P",
+   "route_long_name": "Schaerbeek -- Poperinge",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "07:35:00",
+     "dep": "07:38:00",
+     "arr_s": 27300,
+     "dep_s": 27480,
+     "dwell_s": 180
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "07:43:00",
+     "dep": "07:44:00",
+     "arr_s": 27780,
+     "dep_s": 27840,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "07:50:00",
+     "dep": "07:52:00",
+     "arr_s": 28200,
+     "dep_s": 28320,
+     "dwell_s": 120
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "08:00:00",
+     "dep": "08:02:00",
+     "arr_s": 28800,
+     "dep_s": 28920,
+     "dwell_s": 120
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "08:08:00",
+     "dep": "08:09:00",
+     "arr_s": 29280,
+     "dep_s": 29340,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "08:16:00",
+     "dep": "08:21:00",
+     "arr_s": 29760,
+     "dep_s": 30060,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_12",
+     "arr": "08:49:00",
+     "dep": "08:55:00",
+     "arr_s": 31740,
+     "dep_s": 32100,
+     "dwell_s": 360
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8811007:6:917:20270402",
+   "service_id": "gc:nmbssncb:000024",
+   "train_number": "5107",
+   "train_type": "IC",
+   "route_long_name": "Schaerbeek -- Courtrai",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_5",
+     "arr": "08:08:00",
+     "dep": "08:08:00",
+     "arr_s": 29280,
+     "dep_s": 29280,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "08:28:00",
+     "dep": "08:31:00",
+     "arr_s": 30480,
+     "dep_s": 30660,
+     "dwell_s": 180
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_13",
+     "arr": "08:56:00",
+     "dep": "08:59:00",
+     "arr_s": 32160,
+     "dep_s": 32340,
+     "dwell_s": 180
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8891702:8833001:18:955:20261211",
+   "service_id": "gc:nmbssncb:000116",
+   "train_number": "408",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Ostende",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_3",
+     "arr": "08:05:00",
+     "dep": "08:15:00",
+     "arr_s": 29100,
+     "dep_s": 29700,
+     "dwell_s": 600
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "08:20:00",
+     "dep": "08:21:00",
+     "arr_s": 30000,
+     "dep_s": 30060,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "08:27:00",
+     "dep": "08:28:00",
+     "arr_s": 30420,
+     "dep_s": 30480,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "08:35:00",
+     "dep": "08:37:00",
+     "arr_s": 30900,
+     "dep_s": 31020,
+     "dwell_s": 120
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "08:42:00",
+     "dep": "08:45:00",
+     "arr_s": 31320,
+     "dep_s": 31500,
+     "dwell_s": 180
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "08:51:00",
+     "dep": "08:55:00",
+     "arr_s": 31860,
+     "dep_s": 32100,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_8",
+     "arr": "09:24:00",
+     "dep": "09:28:00",
+     "arr_s": 33840,
+     "dep_s": 34080,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8891702:8833001:18:955:20270930:1",
+   "service_id": "gc:nmbssncb:010639",
+   "train_number": "408",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Ostende",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_3",
+     "arr": "08:05:00",
+     "dep": "08:15:00",
+     "arr_s": 29100,
+     "dep_s": 29700,
+     "dwell_s": 600
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "08:20:00",
+     "dep": "08:21:00",
+     "arr_s": 30000,
+     "dep_s": 30060,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "08:27:00",
+     "dep": "08:28:00",
+     "arr_s": 30420,
+     "dep_s": 30480,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "08:35:00",
+     "dep": "08:37:00",
+     "arr_s": 30900,
+     "dep_s": 31020,
+     "dwell_s": 120
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "08:42:00",
+     "dep": "08:45:00",
+     "arr_s": 31320,
+     "dep_s": 31500,
+     "dwell_s": 180
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "08:51:00",
+     "dep": "08:56:00",
+     "arr_s": 31860,
+     "dep_s": 32160,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_8",
+     "arr": "09:23:00",
+     "dep": "09:28:00",
+     "arr_s": 33780,
+     "dep_s": 34080,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8891702:8833001:18:955:20270930:2",
+   "service_id": "gc:nmbssncb:001999",
+   "train_number": "408",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Ostende",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_4",
+     "arr": "08:05:00",
+     "dep": "08:15:00",
+     "arr_s": 29100,
+     "dep_s": 29700,
+     "dwell_s": 600
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "08:20:00",
+     "dep": "08:21:00",
+     "arr_s": 30000,
+     "dep_s": 30060,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "08:27:00",
+     "dep": "08:28:00",
+     "arr_s": 30420,
+     "dep_s": 30480,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "08:35:00",
+     "dep": "08:37:00",
+     "arr_s": 30900,
+     "dep_s": 31020,
+     "dwell_s": 120
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "08:42:00",
+     "dep": "08:45:00",
+     "arr_s": 31320,
+     "dep_s": 31500,
+     "dwell_s": 180
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "08:51:00",
+     "dep": "08:56:00",
+     "arr_s": 31860,
+     "dep_s": 32160,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_8",
+     "arr": "09:23:00",
+     "dep": "09:28:00",
+     "arr_s": 33780,
+     "dep_s": 34080,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:955:20270212",
+   "service_id": "gc:nmbssncb:000026",
+   "train_number": "408",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_3",
+     "arr": "08:15:00",
+     "dep": "08:15:00",
+     "arr_s": 29700,
+     "dep_s": 29700,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "08:20:00",
+     "dep": "08:21:00",
+     "arr_s": 30000,
+     "dep_s": 30060,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "08:27:00",
+     "dep": "08:28:00",
+     "arr_s": 30420,
+     "dep_s": 30480,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "08:35:00",
+     "dep": "08:37:00",
+     "arr_s": 30900,
+     "dep_s": 31020,
+     "dwell_s": 120
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "08:42:00",
+     "dep": "08:45:00",
+     "arr_s": 31320,
+     "dep_s": 31500,
+     "dwell_s": 180
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "08:51:00",
+     "dep": "08:56:00",
+     "arr_s": 31860,
+     "dep_s": 32160,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_8",
+     "arr": "09:23:00",
+     "dep": "09:28:00",
+     "arr_s": 33780,
+     "dep_s": 34080,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8811007:6:1015:20270402",
+   "service_id": "gc:nmbssncb:000024",
+   "train_number": "5108",
+   "train_type": "IC",
+   "route_long_name": "Schaerbeek -- Courtrai",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "09:08:00",
+     "dep": "09:08:00",
+     "arr_s": 32880,
+     "dep_s": 32880,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "09:28:00",
+     "dep": "09:31:00",
+     "arr_s": 34080,
+     "dep_s": 34260,
+     "dwell_s": 180
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_14",
+     "arr": "09:56:00",
+     "dep": "09:59:00",
+     "arr_s": 35760,
+     "dep_s": 35940,
+     "dwell_s": 180
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1211:20261211",
+   "service_id": "gc:nmbssncb:000116",
+   "train_number": "409",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "09:17:00",
+     "dep": "09:17:00",
+     "arr_s": 33420,
+     "dep_s": 33420,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "09:22:00",
+     "dep": "09:23:00",
+     "arr_s": 33720,
+     "dep_s": 33780,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "09:29:00",
+     "dep": "09:30:00",
+     "arr_s": 34140,
+     "dep_s": 34200,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "09:37:00",
+     "dep": "09:38:00",
+     "arr_s": 34620,
+     "dep_s": 34680,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "09:44:00",
+     "dep": "09:45:00",
+     "arr_s": 35040,
+     "dep_s": 35100,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "09:51:00",
+     "dep": "09:55:00",
+     "arr_s": 35460,
+     "dep_s": 35700,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_9",
+     "arr": "10:24:00",
+     "dep": "10:28:00",
+     "arr_s": 37440,
+     "dep_s": 37680,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1211:20270930:1",
+   "service_id": "gc:nmbssncb:002019",
+   "train_number": "409",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_5",
+     "arr": "09:17:00",
+     "dep": "09:17:00",
+     "arr_s": 33420,
+     "dep_s": 33420,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "09:22:00",
+     "dep": "09:23:00",
+     "arr_s": 33720,
+     "dep_s": 33780,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "09:29:00",
+     "dep": "09:30:00",
+     "arr_s": 34140,
+     "dep_s": 34200,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "09:37:00",
+     "dep": "09:38:00",
+     "arr_s": 34620,
+     "dep_s": 34680,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "09:44:00",
+     "dep": "09:45:00",
+     "arr_s": 35040,
+     "dep_s": 35100,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "09:51:00",
+     "dep": "09:56:00",
+     "arr_s": 35460,
+     "dep_s": 35760,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_9",
+     "arr": "10:23:00",
+     "dep": "10:28:00",
+     "arr_s": 37380,
+     "dep_s": 37680,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1211:20270930:2",
+   "service_id": "gc:nmbssncb:011744",
+   "train_number": "409",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "09:17:00",
+     "dep": "09:17:00",
+     "arr_s": 33420,
+     "dep_s": 33420,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "09:22:00",
+     "dep": "09:23:00",
+     "arr_s": 33720,
+     "dep_s": 33780,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "09:29:00",
+     "dep": "09:30:00",
+     "arr_s": 34140,
+     "dep_s": 34200,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "09:37:00",
+     "dep": "09:38:00",
+     "arr_s": 34620,
+     "dep_s": 34680,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "09:44:00",
+     "dep": "09:45:00",
+     "arr_s": 35040,
+     "dep_s": 35100,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "09:51:00",
+     "dep": "09:56:00",
+     "arr_s": 35460,
+     "dep_s": 35760,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_9",
+     "arr": "10:23:00",
+     "dep": "10:28:00",
+     "arr_s": 37380,
+     "dep_s": 37680,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1211:20270930:3",
+   "service_id": "gc:nmbssncb:005200",
+   "train_number": "409",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "09:17:00",
+     "dep": "09:17:00",
+     "arr_s": 33420,
+     "dep_s": 33420,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "09:22:00",
+     "dep": "09:23:00",
+     "arr_s": 33720,
+     "dep_s": 33780,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "09:29:00",
+     "dep": "09:30:00",
+     "arr_s": 34140,
+     "dep_s": 34200,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "09:37:00",
+     "dep": "09:38:00",
+     "arr_s": 34620,
+     "dep_s": 34680,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "09:44:00",
+     "dep": "09:45:00",
+     "arr_s": 35040,
+     "dep_s": 35100,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "09:51:00",
+     "dep": "09:56:00",
+     "arr_s": 35460,
+     "dep_s": 35760,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_9",
+     "arr": "10:23:00",
+     "dep": "10:28:00",
+     "arr_s": 37380,
+     "dep_s": 37680,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1221:20270219",
+   "service_id": "gc:nmbssncb:001245",
+   "train_number": "409",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "09:17:00",
+     "dep": "09:17:00",
+     "arr_s": 33420,
+     "dep_s": 33420,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "09:22:00",
+     "dep": "09:23:00",
+     "arr_s": 33720,
+     "dep_s": 33780,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "09:29:00",
+     "dep": "09:30:00",
+     "arr_s": 34140,
+     "dep_s": 34200,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "09:37:00",
+     "dep": "09:38:00",
+     "arr_s": 34620,
+     "dep_s": 34680,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "09:44:00",
+     "dep": "09:45:00",
+     "arr_s": 35040,
+     "dep_s": 35100,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "09:51:00",
+     "dep": "09:56:00",
+     "arr_s": 35460,
+     "dep_s": 35760,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_9",
+     "arr": "10:23:00",
+     "dep": "10:28:00",
+     "arr_s": 37380,
+     "dep_s": 37680,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8811007:6:1115:20270402:1",
+   "service_id": "gc:nmbssncb:000043",
+   "train_number": "5109",
+   "train_type": "IC",
+   "route_long_name": "Schaerbeek -- Courtrai",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "10:08:00",
+     "dep": "10:08:00",
+     "arr_s": 36480,
+     "dep_s": 36480,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "10:28:00",
+     "dep": "10:31:00",
+     "arr_s": 37680,
+     "dep_s": 37860,
+     "dwell_s": 180
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_12",
+     "arr": "10:56:00",
+     "dep": "10:59:00",
+     "arr_s": 39360,
+     "dep_s": 39540,
+     "dwell_s": 180
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8811007:6:1115:20270402:2",
+   "service_id": "gc:nmbssncb:007587",
+   "train_number": "5109",
+   "train_type": "IC",
+   "route_long_name": "Schaerbeek -- Courtrai",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "10:08:00",
+     "dep": "10:08:00",
+     "arr_s": 36480,
+     "dep_s": 36480,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "10:28:00",
+     "dep": "10:31:00",
+     "arr_s": 37680,
+     "dep_s": 37860,
+     "dwell_s": 180
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_13",
+     "arr": "10:56:00",
+     "dep": "10:59:00",
+     "arr_s": 39360,
+     "dep_s": 39540,
+     "dwell_s": 180
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:1155:20261211:1",
+   "service_id": "gc:nmbssncb:010669",
+   "train_number": "410",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "10:17:00",
+     "dep": "10:17:00",
+     "arr_s": 37020,
+     "dep_s": 37020,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "10:22:00",
+     "dep": "10:23:00",
+     "arr_s": 37320,
+     "dep_s": 37380,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "10:29:00",
+     "dep": "10:30:00",
+     "arr_s": 37740,
+     "dep_s": 37800,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "10:37:00",
+     "dep": "10:38:00",
+     "arr_s": 38220,
+     "dep_s": 38280,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "10:44:00",
+     "dep": "10:45:00",
+     "arr_s": 38640,
+     "dep_s": 38700,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "10:51:00",
+     "dep": "10:55:00",
+     "arr_s": 39060,
+     "dep_s": 39300,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "11:24:00",
+     "dep": "11:28:00",
+     "arr_s": 41040,
+     "dep_s": 41280,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:1155:20261211:2",
+   "service_id": "gc:nmbssncb:002166",
+   "train_number": "410",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "10:17:00",
+     "dep": "10:17:00",
+     "arr_s": 37020,
+     "dep_s": 37020,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "10:22:00",
+     "dep": "10:23:00",
+     "arr_s": 37320,
+     "dep_s": 37380,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "10:29:00",
+     "dep": "10:30:00",
+     "arr_s": 37740,
+     "dep_s": 37800,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "10:37:00",
+     "dep": "10:38:00",
+     "arr_s": 38220,
+     "dep_s": 38280,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "10:44:00",
+     "dep": "10:45:00",
+     "arr_s": 38640,
+     "dep_s": 38700,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_8",
+     "arr": "10:51:00",
+     "dep": "10:55:00",
+     "arr_s": 39060,
+     "dep_s": 39300,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "11:24:00",
+     "dep": "11:28:00",
+     "arr_s": 41040,
+     "dep_s": 41280,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:1155:20270930:1",
+   "service_id": "gc:nmbssncb:002019",
+   "train_number": "410",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "10:17:00",
+     "dep": "10:17:00",
+     "arr_s": 37020,
+     "dep_s": 37020,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "10:22:00",
+     "dep": "10:23:00",
+     "arr_s": 37320,
+     "dep_s": 37380,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "10:29:00",
+     "dep": "10:30:00",
+     "arr_s": 37740,
+     "dep_s": 37800,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "10:37:00",
+     "dep": "10:38:00",
+     "arr_s": 38220,
+     "dep_s": 38280,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "10:44:00",
+     "dep": "10:45:00",
+     "arr_s": 38640,
+     "dep_s": 38700,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "10:51:00",
+     "dep": "10:56:00",
+     "arr_s": 39060,
+     "dep_s": 39360,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "11:24:00",
+     "dep": "11:28:00",
+     "arr_s": 41040,
+     "dep_s": 41280,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:1155:20270930:2",
+   "service_id": "gc:nmbssncb:012155",
+   "train_number": "410",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "10:17:00",
+     "dep": "10:17:00",
+     "arr_s": 37020,
+     "dep_s": 37020,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "10:22:00",
+     "dep": "10:23:00",
+     "arr_s": 37320,
+     "dep_s": 37380,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "10:29:00",
+     "dep": "10:30:00",
+     "arr_s": 37740,
+     "dep_s": 37800,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "10:37:00",
+     "dep": "10:38:00",
+     "arr_s": 38220,
+     "dep_s": 38280,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "10:44:00",
+     "dep": "10:45:00",
+     "arr_s": 38640,
+     "dep_s": 38700,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "10:51:00",
+     "dep": "10:56:00",
+     "arr_s": 39060,
+     "dep_s": 39360,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "11:24:00",
+     "dep": "11:28:00",
+     "arr_s": 41040,
+     "dep_s": 41280,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:1155:20270930:3",
+   "service_id": "gc:nmbssncb:007464",
+   "train_number": "410",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "10:17:00",
+     "dep": "10:17:00",
+     "arr_s": 37020,
+     "dep_s": 37020,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "10:22:00",
+     "dep": "10:23:00",
+     "arr_s": 37320,
+     "dep_s": 37380,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "10:29:00",
+     "dep": "10:30:00",
+     "arr_s": 37740,
+     "dep_s": 37800,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "10:37:00",
+     "dep": "10:38:00",
+     "arr_s": 38220,
+     "dep_s": 38280,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "10:44:00",
+     "dep": "10:45:00",
+     "arr_s": 38640,
+     "dep_s": 38700,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "10:51:00",
+     "dep": "10:56:00",
+     "arr_s": 39060,
+     "dep_s": 39360,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_14",
+     "arr": "11:24:00",
+     "dep": "11:28:00",
+     "arr_s": 41040,
+     "dep_s": 41280,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8811007:6:1215:20270402",
+   "service_id": "gc:nmbssncb:000024",
+   "train_number": "5110",
+   "train_type": "IC",
+   "route_long_name": "Schaerbeek -- Courtrai",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_3",
+     "arr": "11:08:00",
+     "dep": "11:08:00",
+     "arr_s": 40080,
+     "dep_s": 40080,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "11:28:00",
+     "dep": "11:31:00",
+     "arr_s": 41280,
+     "dep_s": 41460,
+     "dwell_s": 180
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_14",
+     "arr": "11:56:00",
+     "dep": "11:59:00",
+     "arr_s": 42960,
+     "dep_s": 43140,
+     "dwell_s": 180
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1409:20270930:1",
+   "service_id": "gc:nmbssncb:002019",
+   "train_number": "411",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "11:17:00",
+     "dep": "11:17:00",
+     "arr_s": 40620,
+     "dep_s": 40620,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "11:22:00",
+     "dep": "11:23:00",
+     "arr_s": 40920,
+     "dep_s": 40980,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "11:29:00",
+     "dep": "11:30:00",
+     "arr_s": 41340,
+     "dep_s": 41400,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "11:37:00",
+     "dep": "11:38:00",
+     "arr_s": 41820,
+     "dep_s": 41880,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "11:44:00",
+     "dep": "11:45:00",
+     "arr_s": 42240,
+     "dep_s": 42300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "11:51:00",
+     "dep": "11:56:00",
+     "arr_s": 42660,
+     "dep_s": 42960,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_9",
+     "arr": "12:23:00",
+     "dep": "12:28:00",
+     "arr_s": 44580,
+     "dep_s": 44880,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1409:20270930:2",
+   "service_id": "gc:nmbssncb:000142",
+   "train_number": "411",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "11:17:00",
+     "dep": "11:17:00",
+     "arr_s": 40620,
+     "dep_s": 40620,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "11:22:00",
+     "dep": "11:23:00",
+     "arr_s": 40920,
+     "dep_s": 40980,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "11:29:00",
+     "dep": "11:30:00",
+     "arr_s": 41340,
+     "dep_s": 41400,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "11:37:00",
+     "dep": "11:38:00",
+     "arr_s": 41820,
+     "dep_s": 41880,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "11:44:00",
+     "dep": "11:45:00",
+     "arr_s": 42240,
+     "dep_s": 42300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "11:51:00",
+     "dep": "11:56:00",
+     "arr_s": 42660,
+     "dep_s": 42960,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_10",
+     "arr": "12:23:00",
+     "dep": "12:28:00",
+     "arr_s": 44580,
+     "dep_s": 44880,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1409:20270930:3",
+   "service_id": "gc:nmbssncb:012159",
+   "train_number": "411",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "11:17:00",
+     "dep": "11:17:00",
+     "arr_s": 40620,
+     "dep_s": 40620,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "11:22:00",
+     "dep": "11:23:00",
+     "arr_s": 40920,
+     "dep_s": 40980,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "11:29:00",
+     "dep": "11:30:00",
+     "arr_s": 41340,
+     "dep_s": 41400,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "11:37:00",
+     "dep": "11:38:00",
+     "arr_s": 41820,
+     "dep_s": 41880,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "11:44:00",
+     "dep": "11:45:00",
+     "arr_s": 42240,
+     "dep_s": 42300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "11:51:00",
+     "dep": "11:56:00",
+     "arr_s": 42660,
+     "dep_s": 42960,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_8",
+     "arr": "12:23:00",
+     "dep": "12:28:00",
+     "arr_s": 44580,
+     "dep_s": 44880,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1409:20270930:4",
+   "service_id": "gc:nmbssncb:012160",
+   "train_number": "411",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "11:17:00",
+     "dep": "11:17:00",
+     "arr_s": 40620,
+     "dep_s": 40620,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "11:22:00",
+     "dep": "11:23:00",
+     "arr_s": 40920,
+     "dep_s": 40980,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "11:29:00",
+     "dep": "11:30:00",
+     "arr_s": 41340,
+     "dep_s": 41400,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "11:37:00",
+     "dep": "11:38:00",
+     "arr_s": 41820,
+     "dep_s": 41880,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "11:44:00",
+     "dep": "11:45:00",
+     "arr_s": 42240,
+     "dep_s": 42300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "11:51:00",
+     "dep": "11:56:00",
+     "arr_s": 42660,
+     "dep_s": 42960,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_8",
+     "arr": "12:23:00",
+     "dep": "12:28:00",
+     "arr_s": 44580,
+     "dep_s": 44880,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1409:20270930:5",
+   "service_id": "gc:nmbssncb:012161",
+   "train_number": "411",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "11:17:00",
+     "dep": "11:17:00",
+     "arr_s": 40620,
+     "dep_s": 40620,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "11:22:00",
+     "dep": "11:23:00",
+     "arr_s": 40920,
+     "dep_s": 40980,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "11:29:00",
+     "dep": "11:30:00",
+     "arr_s": 41340,
+     "dep_s": 41400,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "11:37:00",
+     "dep": "11:38:00",
+     "arr_s": 41820,
+     "dep_s": 41880,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "11:44:00",
+     "dep": "11:45:00",
+     "arr_s": 42240,
+     "dep_s": 42300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "11:51:00",
+     "dep": "11:56:00",
+     "arr_s": 42660,
+     "dep_s": 42960,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_9",
+     "arr": "12:23:00",
+     "dep": "12:28:00",
+     "arr_s": 44580,
+     "dep_s": 44880,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1409:20270930:6",
+   "service_id": "gc:nmbssncb:012162",
+   "train_number": "411",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "11:17:00",
+     "dep": "11:17:00",
+     "arr_s": 40620,
+     "dep_s": 40620,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "11:22:00",
+     "dep": "11:23:00",
+     "arr_s": 40920,
+     "dep_s": 40980,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "11:29:00",
+     "dep": "11:30:00",
+     "arr_s": 41340,
+     "dep_s": 41400,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "11:37:00",
+     "dep": "11:38:00",
+     "arr_s": 41820,
+     "dep_s": 41880,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "11:44:00",
+     "dep": "11:45:00",
+     "arr_s": 42240,
+     "dep_s": 42300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "11:51:00",
+     "dep": "11:56:00",
+     "arr_s": 42660,
+     "dep_s": 42960,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_9",
+     "arr": "12:23:00",
+     "dep": "12:28:00",
+     "arr_s": 44580,
+     "dep_s": 44880,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1409:20261211",
+   "service_id": "gc:nmbssncb:000116",
+   "train_number": "411",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "11:17:00",
+     "dep": "11:17:00",
+     "arr_s": 40620,
+     "dep_s": 40620,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "11:22:00",
+     "dep": "11:23:00",
+     "arr_s": 40920,
+     "dep_s": 40980,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "11:29:00",
+     "dep": "11:30:00",
+     "arr_s": 41340,
+     "dep_s": 41400,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "11:37:00",
+     "dep": "11:38:00",
+     "arr_s": 41820,
+     "dep_s": 41880,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "11:44:00",
+     "dep": "11:45:00",
+     "arr_s": 42240,
+     "dep_s": 42300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "11:51:00",
+     "dep": "11:55:00",
+     "arr_s": 42660,
+     "dep_s": 42900,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_9",
+     "arr": "12:24:00",
+     "dep": "12:28:00",
+     "arr_s": 44640,
+     "dep_s": 44880,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8811007:6:1315:20270402",
+   "service_id": "gc:nmbssncb:000024",
+   "train_number": "5111",
+   "train_type": "IC",
+   "route_long_name": "Schaerbeek -- Courtrai",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_3",
+     "arr": "12:10:00",
+     "dep": "12:10:00",
+     "arr_s": 43800,
+     "dep_s": 43800,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "12:28:00",
+     "dep": "12:31:00",
+     "arr_s": 44880,
+     "dep_s": 45060,
+     "dwell_s": 180
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_14",
+     "arr": "12:56:00",
+     "dep": "12:59:00",
+     "arr_s": 46560,
+     "dep_s": 46740,
+     "dwell_s": 180
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1512:20261211:1",
+   "service_id": "gc:nmbssncb:002793",
+   "train_number": "412",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "12:17:00",
+     "dep": "12:17:00",
+     "arr_s": 44220,
+     "dep_s": 44220,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "12:22:00",
+     "dep": "12:23:00",
+     "arr_s": 44520,
+     "dep_s": 44580,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "12:29:00",
+     "dep": "12:30:00",
+     "arr_s": 44940,
+     "dep_s": 45000,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "12:37:00",
+     "dep": "12:38:00",
+     "arr_s": 45420,
+     "dep_s": 45480,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "12:44:00",
+     "dep": "12:45:00",
+     "arr_s": 45840,
+     "dep_s": 45900,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_8",
+     "arr": "12:51:00",
+     "dep": "12:55:00",
+     "arr_s": 46260,
+     "dep_s": 46500,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "13:24:00",
+     "dep": "13:28:00",
+     "arr_s": 48240,
+     "dep_s": 48480,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1512:20261211:2",
+   "service_id": "gc:nmbssncb:010670",
+   "train_number": "412",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "12:17:00",
+     "dep": "12:17:00",
+     "arr_s": 44220,
+     "dep_s": 44220,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "12:22:00",
+     "dep": "12:23:00",
+     "arr_s": 44520,
+     "dep_s": 44580,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "12:29:00",
+     "dep": "12:30:00",
+     "arr_s": 44940,
+     "dep_s": 45000,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "12:37:00",
+     "dep": "12:38:00",
+     "arr_s": 45420,
+     "dep_s": 45480,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "12:44:00",
+     "dep": "12:45:00",
+     "arr_s": 45840,
+     "dep_s": 45900,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "12:51:00",
+     "dep": "12:55:00",
+     "arr_s": 46260,
+     "dep_s": 46500,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "13:24:00",
+     "dep": "13:28:00",
+     "arr_s": 48240,
+     "dep_s": 48480,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1512:20270930:1",
+   "service_id": "gc:nmbssncb:002019",
+   "train_number": "412",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "12:17:00",
+     "dep": "12:17:00",
+     "arr_s": 44220,
+     "dep_s": 44220,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "12:22:00",
+     "dep": "12:23:00",
+     "arr_s": 44520,
+     "dep_s": 44580,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "12:29:00",
+     "dep": "12:30:00",
+     "arr_s": 44940,
+     "dep_s": 45000,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "12:37:00",
+     "dep": "12:38:00",
+     "arr_s": 45420,
+     "dep_s": 45480,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "12:44:00",
+     "dep": "12:45:00",
+     "arr_s": 45840,
+     "dep_s": 45900,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "12:51:00",
+     "dep": "12:56:00",
+     "arr_s": 46260,
+     "dep_s": 46560,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "13:23:00",
+     "dep": "13:28:00",
+     "arr_s": 48180,
+     "dep_s": 48480,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1512:20270930:2",
+   "service_id": "gc:nmbssncb:011747",
+   "train_number": "412",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "12:17:00",
+     "dep": "12:17:00",
+     "arr_s": 44220,
+     "dep_s": 44220,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "12:22:00",
+     "dep": "12:23:00",
+     "arr_s": 44520,
+     "dep_s": 44580,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "12:29:00",
+     "dep": "12:30:00",
+     "arr_s": 44940,
+     "dep_s": 45000,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "12:37:00",
+     "dep": "12:38:00",
+     "arr_s": 45420,
+     "dep_s": 45480,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "12:44:00",
+     "dep": "12:45:00",
+     "arr_s": 45840,
+     "dep_s": 45900,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "12:51:00",
+     "dep": "12:56:00",
+     "arr_s": 46260,
+     "dep_s": 46560,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "13:23:00",
+     "dep": "13:28:00",
+     "arr_s": 48180,
+     "dep_s": 48480,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1512:20270930:3",
+   "service_id": "gc:nmbssncb:005198",
+   "train_number": "412",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "12:17:00",
+     "dep": "12:17:00",
+     "arr_s": 44220,
+     "dep_s": 44220,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "12:22:00",
+     "dep": "12:23:00",
+     "arr_s": 44520,
+     "dep_s": 44580,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "12:29:00",
+     "dep": "12:30:00",
+     "arr_s": 44940,
+     "dep_s": 45000,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "12:37:00",
+     "dep": "12:38:00",
+     "arr_s": 45420,
+     "dep_s": 45480,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "12:44:00",
+     "dep": "12:45:00",
+     "arr_s": 45840,
+     "dep_s": 45900,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "12:51:00",
+     "dep": "12:56:00",
+     "arr_s": 46260,
+     "dep_s": 46560,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "13:23:00",
+     "dep": "13:28:00",
+     "arr_s": 48180,
+     "dep_s": 48480,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8811007:6:1415:20270402",
+   "service_id": "gc:nmbssncb:000024",
+   "train_number": "5112",
+   "train_type": "IC",
+   "route_long_name": "Schaerbeek -- Courtrai",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_4",
+     "arr": "13:08:00",
+     "dep": "13:08:00",
+     "arr_s": 47280,
+     "dep_s": 47280,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "13:28:00",
+     "dep": "13:31:00",
+     "arr_s": 48480,
+     "dep_s": 48660,
+     "dwell_s": 180
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_14",
+     "arr": "13:56:00",
+     "dep": "13:59:00",
+     "arr_s": 50160,
+     "dep_s": 50340,
+     "dwell_s": 180
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1611:20270930:1",
+   "service_id": "gc:nmbssncb:002019",
+   "train_number": "413",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "13:17:00",
+     "dep": "13:17:00",
+     "arr_s": 47820,
+     "dep_s": 47820,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "13:22:00",
+     "dep": "13:23:00",
+     "arr_s": 48120,
+     "dep_s": 48180,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "13:29:00",
+     "dep": "13:30:00",
+     "arr_s": 48540,
+     "dep_s": 48600,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "13:37:00",
+     "dep": "13:38:00",
+     "arr_s": 49020,
+     "dep_s": 49080,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "13:44:00",
+     "dep": "13:45:00",
+     "arr_s": 49440,
+     "dep_s": 49500,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "13:51:00",
+     "dep": "13:56:00",
+     "arr_s": 49860,
+     "dep_s": 50160,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_8",
+     "arr": "14:23:00",
+     "dep": "14:28:00",
+     "arr_s": 51780,
+     "dep_s": 52080,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1611:20270930:2",
+   "service_id": "gc:nmbssncb:010551",
+   "train_number": "413",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "13:17:00",
+     "dep": "13:17:00",
+     "arr_s": 47820,
+     "dep_s": 47820,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "13:22:00",
+     "dep": "13:23:00",
+     "arr_s": 48120,
+     "dep_s": 48180,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "13:29:00",
+     "dep": "13:30:00",
+     "arr_s": 48540,
+     "dep_s": 48600,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "13:37:00",
+     "dep": "13:38:00",
+     "arr_s": 49020,
+     "dep_s": 49080,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "13:44:00",
+     "dep": "13:45:00",
+     "arr_s": 49440,
+     "dep_s": 49500,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "13:51:00",
+     "dep": "13:56:00",
+     "arr_s": 49860,
+     "dep_s": 50160,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_8",
+     "arr": "14:23:00",
+     "dep": "14:28:00",
+     "arr_s": 51780,
+     "dep_s": 52080,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1611:20261211",
+   "service_id": "gc:nmbssncb:000116",
+   "train_number": "413",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "13:17:00",
+     "dep": "13:17:00",
+     "arr_s": 47820,
+     "dep_s": 47820,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "13:22:00",
+     "dep": "13:23:00",
+     "arr_s": 48120,
+     "dep_s": 48180,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "13:29:00",
+     "dep": "13:30:00",
+     "arr_s": 48540,
+     "dep_s": 48600,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "13:37:00",
+     "dep": "13:38:00",
+     "arr_s": 49020,
+     "dep_s": 49080,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "13:44:00",
+     "dep": "13:45:00",
+     "arr_s": 49440,
+     "dep_s": 49500,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "13:51:00",
+     "dep": "13:55:00",
+     "arr_s": 49860,
+     "dep_s": 50100,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_8",
+     "arr": "14:24:00",
+     "dep": "14:28:00",
+     "arr_s": 51840,
+     "dep_s": 52080,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8811007:6:1515:20270402",
+   "service_id": "gc:nmbssncb:000024",
+   "train_number": "5113",
+   "train_type": "IC",
+   "route_long_name": "Schaerbeek -- Courtrai",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_5",
+     "arr": "14:08:00",
+     "dep": "14:08:00",
+     "arr_s": 50880,
+     "dep_s": 50880,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "14:28:00",
+     "dep": "14:31:00",
+     "arr_s": 52080,
+     "dep_s": 52260,
+     "dwell_s": 180
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_14",
+     "arr": "14:56:00",
+     "dep": "14:59:00",
+     "arr_s": 53760,
+     "dep_s": 53940,
+     "dwell_s": 180
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1712:20261211",
+   "service_id": "gc:nmbssncb:000116",
+   "train_number": "414",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "14:19:00",
+     "dep": "14:19:00",
+     "arr_s": 51540,
+     "dep_s": 51540,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "14:24:00",
+     "dep": "14:25:00",
+     "arr_s": 51840,
+     "dep_s": 51900,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "14:31:00",
+     "dep": "14:32:00",
+     "arr_s": 52260,
+     "dep_s": 52320,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "14:39:00",
+     "dep": "14:40:00",
+     "arr_s": 52740,
+     "dep_s": 52800,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "14:45:00",
+     "dep": "14:46:00",
+     "arr_s": 53100,
+     "dep_s": 53160,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "14:52:00",
+     "dep": "14:56:00",
+     "arr_s": 53520,
+     "dep_s": 53760,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_6",
+     "arr": "15:24:00",
+     "dep": "15:28:00",
+     "arr_s": 55440,
+     "dep_s": 55680,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1712:20270930:1",
+   "service_id": "gc:nmbssncb:002019",
+   "train_number": "414",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "14:19:00",
+     "dep": "14:19:00",
+     "arr_s": 51540,
+     "dep_s": 51540,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "14:24:00",
+     "dep": "14:25:00",
+     "arr_s": 51840,
+     "dep_s": 51900,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "14:31:00",
+     "dep": "14:32:00",
+     "arr_s": 52260,
+     "dep_s": 52320,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "14:39:00",
+     "dep": "14:40:00",
+     "arr_s": 52740,
+     "dep_s": 52800,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "14:45:00",
+     "dep": "14:46:00",
+     "arr_s": 53100,
+     "dep_s": 53160,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "14:52:00",
+     "dep": "14:56:00",
+     "arr_s": 53520,
+     "dep_s": 53760,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_8",
+     "arr": "15:24:00",
+     "dep": "15:28:00",
+     "arr_s": 55440,
+     "dep_s": 55680,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1712:20270930:2",
+   "service_id": "gc:nmbssncb:000192",
+   "train_number": "414",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "14:19:00",
+     "dep": "14:19:00",
+     "arr_s": 51540,
+     "dep_s": 51540,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "14:24:00",
+     "dep": "14:25:00",
+     "arr_s": 51840,
+     "dep_s": 51900,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "14:31:00",
+     "dep": "14:32:00",
+     "arr_s": 52260,
+     "dep_s": 52320,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "14:39:00",
+     "dep": "14:40:00",
+     "arr_s": 52740,
+     "dep_s": 52800,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "14:45:00",
+     "dep": "14:46:00",
+     "arr_s": 53100,
+     "dep_s": 53160,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "14:52:00",
+     "dep": "14:56:00",
+     "arr_s": 53520,
+     "dep_s": 53760,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_5",
+     "arr": "15:24:00",
+     "dep": "15:28:00",
+     "arr_s": 55440,
+     "dep_s": 55680,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1712:20270930:3",
+   "service_id": "gc:nmbssncb:009663",
+   "train_number": "414",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "14:19:00",
+     "dep": "14:19:00",
+     "arr_s": 51540,
+     "dep_s": 51540,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "14:24:00",
+     "dep": "14:25:00",
+     "arr_s": 51840,
+     "dep_s": 51900,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "14:31:00",
+     "dep": "14:32:00",
+     "arr_s": 52260,
+     "dep_s": 52320,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "14:39:00",
+     "dep": "14:40:00",
+     "arr_s": 52740,
+     "dep_s": 52800,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "14:45:00",
+     "dep": "14:46:00",
+     "arr_s": 53100,
+     "dep_s": 53160,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "14:52:00",
+     "dep": "14:56:00",
+     "arr_s": 53520,
+     "dep_s": 53760,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "15:24:00",
+     "dep": "15:28:00",
+     "arr_s": 55440,
+     "dep_s": 55680,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1712:20270930:4",
+   "service_id": "gc:nmbssncb:012163",
+   "train_number": "414",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "14:19:00",
+     "dep": "14:19:00",
+     "arr_s": 51540,
+     "dep_s": 51540,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "14:24:00",
+     "dep": "14:25:00",
+     "arr_s": 51840,
+     "dep_s": 51900,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "14:31:00",
+     "dep": "14:32:00",
+     "arr_s": 52260,
+     "dep_s": 52320,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "14:39:00",
+     "dep": "14:40:00",
+     "arr_s": 52740,
+     "dep_s": 52800,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "14:45:00",
+     "dep": "14:46:00",
+     "arr_s": 53100,
+     "dep_s": 53160,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "14:52:00",
+     "dep": "14:56:00",
+     "arr_s": 53520,
+     "dep_s": 53760,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_8",
+     "arr": "15:24:00",
+     "dep": "15:28:00",
+     "arr_s": 55440,
+     "dep_s": 55680,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8814001:3:1602:20270402",
+   "service_id": "gc:nmbssncb:000024",
+   "train_number": "5114",
+   "train_type": "IC",
+   "route_long_name": "Bruxelles-Midi -- Courtrai",
+   "headsign": "Bruxelles-Midi",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "15:08:00",
+     "dep": "15:08:00",
+     "arr_s": 54480,
+     "dep_s": 54480,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "15:28:00",
+     "dep": "15:37:00",
+     "arr_s": 55680,
+     "dep_s": 56220,
+     "dwell_s": 540
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "16:02:00",
+     "dep": "16:02:00",
+     "arr_s": 57720,
+     "dep_s": 57720,
+     "dwell_s": 0
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1811:20261211",
+   "service_id": "gc:nmbssncb:000116",
+   "train_number": "415",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "15:17:00",
+     "dep": "15:17:00",
+     "arr_s": 55020,
+     "dep_s": 55020,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "15:22:00",
+     "dep": "15:23:00",
+     "arr_s": 55320,
+     "dep_s": 55380,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "15:29:00",
+     "dep": "15:30:00",
+     "arr_s": 55740,
+     "dep_s": 55800,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "15:37:00",
+     "dep": "15:38:00",
+     "arr_s": 56220,
+     "dep_s": 56280,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "15:44:00",
+     "dep": "15:45:00",
+     "arr_s": 56640,
+     "dep_s": 56700,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "15:51:00",
+     "dep": "15:55:00",
+     "arr_s": 57060,
+     "dep_s": 57300,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_5",
+     "arr": "16:24:00",
+     "dep": "16:28:00",
+     "arr_s": 59040,
+     "dep_s": 59280,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1811:20270930:1",
+   "service_id": "gc:nmbssncb:002019",
+   "train_number": "415",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_5",
+     "arr": "15:17:00",
+     "dep": "15:17:00",
+     "arr_s": 55020,
+     "dep_s": 55020,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "15:22:00",
+     "dep": "15:23:00",
+     "arr_s": 55320,
+     "dep_s": 55380,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "15:29:00",
+     "dep": "15:30:00",
+     "arr_s": 55740,
+     "dep_s": 55800,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "15:37:00",
+     "dep": "15:38:00",
+     "arr_s": 56220,
+     "dep_s": 56280,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "15:44:00",
+     "dep": "15:45:00",
+     "arr_s": 56640,
+     "dep_s": 56700,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "15:51:00",
+     "dep": "15:56:00",
+     "arr_s": 57060,
+     "dep_s": 57360,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_5",
+     "arr": "16:23:00",
+     "dep": "16:28:00",
+     "arr_s": 58980,
+     "dep_s": 59280,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1811:20270930:2",
+   "service_id": "gc:nmbssncb:009665",
+   "train_number": "415",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "15:17:00",
+     "dep": "15:17:00",
+     "arr_s": 55020,
+     "dep_s": 55020,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "15:22:00",
+     "dep": "15:23:00",
+     "arr_s": 55320,
+     "dep_s": 55380,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "15:29:00",
+     "dep": "15:30:00",
+     "arr_s": 55740,
+     "dep_s": 55800,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "15:37:00",
+     "dep": "15:38:00",
+     "arr_s": 56220,
+     "dep_s": 56280,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "15:44:00",
+     "dep": "15:45:00",
+     "arr_s": 56640,
+     "dep_s": 56700,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "15:51:00",
+     "dep": "15:56:00",
+     "arr_s": 57060,
+     "dep_s": 57360,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_4",
+     "arr": "16:23:00",
+     "dep": "16:28:00",
+     "arr_s": 58980,
+     "dep_s": 59280,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1811:20270930:3",
+   "service_id": "gc:nmbssncb:012164",
+   "train_number": "415",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "15:17:00",
+     "dep": "15:17:00",
+     "arr_s": 55020,
+     "dep_s": 55020,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "15:22:00",
+     "dep": "15:23:00",
+     "arr_s": 55320,
+     "dep_s": 55380,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "15:29:00",
+     "dep": "15:30:00",
+     "arr_s": 55740,
+     "dep_s": 55800,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "15:37:00",
+     "dep": "15:38:00",
+     "arr_s": 56220,
+     "dep_s": 56280,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "15:44:00",
+     "dep": "15:45:00",
+     "arr_s": 56640,
+     "dep_s": 56700,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "15:51:00",
+     "dep": "15:56:00",
+     "arr_s": 57060,
+     "dep_s": 57360,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_5",
+     "arr": "16:23:00",
+     "dep": "16:28:00",
+     "arr_s": 58980,
+     "dep_s": 59280,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1811:20270930:4",
+   "service_id": "gc:nmbssncb:009667",
+   "train_number": "415",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "15:17:00",
+     "dep": "15:17:00",
+     "arr_s": 55020,
+     "dep_s": 55020,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "15:22:00",
+     "dep": "15:23:00",
+     "arr_s": 55320,
+     "dep_s": 55380,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "15:29:00",
+     "dep": "15:30:00",
+     "arr_s": 55740,
+     "dep_s": 55800,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "15:37:00",
+     "dep": "15:38:00",
+     "arr_s": 56220,
+     "dep_s": 56280,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "15:44:00",
+     "dep": "15:45:00",
+     "arr_s": 56640,
+     "dep_s": 56700,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "15:51:00",
+     "dep": "15:56:00",
+     "arr_s": 57060,
+     "dep_s": 57360,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_6",
+     "arr": "16:23:00",
+     "dep": "16:28:00",
+     "arr_s": 58980,
+     "dep_s": 59280,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8814001:3:1702:20270402",
+   "service_id": "gc:nmbssncb:000024",
+   "train_number": "5115",
+   "train_type": "IC",
+   "route_long_name": "Bruxelles-Midi -- Courtrai",
+   "headsign": "Bruxelles-Midi",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "16:08:00",
+     "dep": "16:08:00",
+     "arr_s": 58080,
+     "dep_s": 58080,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "16:28:00",
+     "dep": "16:34:00",
+     "arr_s": 59280,
+     "dep_s": 59640,
+     "dwell_s": 360
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_4",
+     "arr": "17:02:00",
+     "dep": "17:02:00",
+     "arr_s": 61320,
+     "dep_s": 61320,
+     "dwell_s": 0
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1911:20270930:1",
+   "service_id": "gc:nmbssncb:002019",
+   "train_number": "416",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_5",
+     "arr": "16:17:00",
+     "dep": "16:17:00",
+     "arr_s": 58620,
+     "dep_s": 58620,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "16:22:00",
+     "dep": "16:23:00",
+     "arr_s": 58920,
+     "dep_s": 58980,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "16:29:00",
+     "dep": "16:30:00",
+     "arr_s": 59340,
+     "dep_s": 59400,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "16:37:00",
+     "dep": "16:38:00",
+     "arr_s": 59820,
+     "dep_s": 59880,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "16:44:00",
+     "dep": "16:45:00",
+     "arr_s": 60240,
+     "dep_s": 60300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "16:51:00",
+     "dep": "16:56:00",
+     "arr_s": 60660,
+     "dep_s": 60960,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_11",
+     "arr": "17:24:00",
+     "dep": "17:27:00",
+     "arr_s": 62640,
+     "dep_s": 62820,
+     "dwell_s": 180
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:1911:20270930:2",
+   "service_id": "gc:nmbssncb:002041",
+   "train_number": "416",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "16:17:00",
+     "dep": "16:17:00",
+     "arr_s": 58620,
+     "dep_s": 58620,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "16:22:00",
+     "dep": "16:23:00",
+     "arr_s": 58920,
+     "dep_s": 58980,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "16:29:00",
+     "dep": "16:30:00",
+     "arr_s": 59340,
+     "dep_s": 59400,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "16:37:00",
+     "dep": "16:38:00",
+     "arr_s": 59820,
+     "dep_s": 59880,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "16:44:00",
+     "dep": "16:45:00",
+     "arr_s": 60240,
+     "dep_s": 60300,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "16:51:00",
+     "dep": "16:56:00",
+     "arr_s": 60660,
+     "dep_s": 60960,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_11",
+     "arr": "17:24:00",
+     "dep": "17:27:00",
+     "arr_s": 62640,
+     "dep_s": 62820,
+     "dwell_s": 180
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8811007:6:1815:20270402",
+   "service_id": "gc:nmbssncb:000024",
+   "train_number": "5116",
+   "train_type": "IC",
+   "route_long_name": "Schaerbeek -- Courtrai",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "17:08:00",
+     "dep": "17:08:00",
+     "arr_s": 61680,
+     "dep_s": 61680,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "17:28:00",
+     "dep": "17:31:00",
+     "arr_s": 62880,
+     "dep_s": 63060,
+     "dwell_s": 180
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_13",
+     "arr": "17:56:00",
+     "dep": "17:59:00",
+     "arr_s": 64560,
+     "dep_s": 64740,
+     "dwell_s": 180
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:2011:20261211",
+   "service_id": "gc:nmbssncb:000116",
+   "train_number": "417",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "17:16:00",
+     "dep": "17:16:00",
+     "arr_s": 62160,
+     "dep_s": 62160,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "17:21:00",
+     "dep": "17:22:00",
+     "arr_s": 62460,
+     "dep_s": 62520,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "17:28:00",
+     "dep": "17:29:00",
+     "arr_s": 62880,
+     "dep_s": 62940,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "17:36:00",
+     "dep": "17:37:00",
+     "arr_s": 63360,
+     "dep_s": 63420,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "17:43:00",
+     "dep": "17:45:00",
+     "arr_s": 63780,
+     "dep_s": 63900,
+     "dwell_s": 120
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "17:51:00",
+     "dep": "17:55:00",
+     "arr_s": 64260,
+     "dep_s": 64500,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "18:24:00",
+     "dep": "18:28:00",
+     "arr_s": 66240,
+     "dep_s": 66480,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:2011:20270930:1",
+   "service_id": "gc:nmbssncb:008488",
+   "train_number": "417",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "17:16:00",
+     "dep": "17:16:00",
+     "arr_s": 62160,
+     "dep_s": 62160,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "17:21:00",
+     "dep": "17:22:00",
+     "arr_s": 62460,
+     "dep_s": 62520,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "17:28:00",
+     "dep": "17:29:00",
+     "arr_s": 62880,
+     "dep_s": 62940,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "17:36:00",
+     "dep": "17:37:00",
+     "arr_s": 63360,
+     "dep_s": 63420,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "17:43:00",
+     "dep": "17:45:00",
+     "arr_s": 63780,
+     "dep_s": 63900,
+     "dwell_s": 120
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "17:51:00",
+     "dep": "17:56:00",
+     "arr_s": 64260,
+     "dep_s": 64560,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_9",
+     "arr": "18:23:00",
+     "dep": "18:28:00",
+     "arr_s": 66180,
+     "dep_s": 66480,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:2011:20270930:2",
+   "service_id": "gc:nmbssncb:012165",
+   "train_number": "417",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "17:16:00",
+     "dep": "17:16:00",
+     "arr_s": 62160,
+     "dep_s": 62160,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "17:21:00",
+     "dep": "17:22:00",
+     "arr_s": 62460,
+     "dep_s": 62520,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "17:28:00",
+     "dep": "17:29:00",
+     "arr_s": 62880,
+     "dep_s": 62940,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "17:36:00",
+     "dep": "17:37:00",
+     "arr_s": 63360,
+     "dep_s": 63420,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "17:43:00",
+     "dep": "17:45:00",
+     "arr_s": 63780,
+     "dep_s": 63900,
+     "dwell_s": 120
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "17:51:00",
+     "dep": "17:56:00",
+     "arr_s": 64260,
+     "dep_s": 64560,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "18:23:00",
+     "dep": "18:28:00",
+     "arr_s": 66180,
+     "dep_s": 66480,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8844503:16:2011:20270930:3",
+   "service_id": "gc:nmbssncb:002001",
+   "train_number": "417",
+   "train_type": "IC",
+   "route_long_name": "Welkenraedt -- Courtrai",
+   "headsign": "Welkenraedt",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "17:16:00",
+     "dep": "17:16:00",
+     "arr_s": 62160,
+     "dep_s": 62160,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "17:21:00",
+     "dep": "17:22:00",
+     "arr_s": 62460,
+     "dep_s": 62520,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "17:28:00",
+     "dep": "17:29:00",
+     "arr_s": 62880,
+     "dep_s": 62940,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "17:36:00",
+     "dep": "17:37:00",
+     "arr_s": 63360,
+     "dep_s": 63420,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "17:43:00",
+     "dep": "17:45:00",
+     "arr_s": 63780,
+     "dep_s": 63900,
+     "dwell_s": 120
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "17:51:00",
+     "dep": "17:56:00",
+     "arr_s": 64260,
+     "dep_s": 64560,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_7",
+     "arr": "18:23:00",
+     "dep": "18:28:00",
+     "arr_s": 66180,
+     "dep_s": 66480,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8811007:6:1917:20270402",
+   "service_id": "gc:nmbssncb:000024",
+   "train_number": "5117",
+   "train_type": "IC",
+   "route_long_name": "Schaerbeek -- Courtrai",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "18:08:00",
+     "dep": "18:08:00",
+     "arr_s": 65280,
+     "dep_s": 65280,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "18:28:00",
+     "dep": "18:31:00",
+     "arr_s": 66480,
+     "dep_s": 66660,
+     "dwell_s": 180
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_14",
+     "arr": "18:56:00",
+     "dep": "18:59:00",
+     "arr_s": 68160,
+     "dep_s": 68340,
+     "dwell_s": 180
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:1955:20261211",
+   "service_id": "gc:nmbssncb:000116",
+   "train_number": "418",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "18:16:00",
+     "dep": "18:16:00",
+     "arr_s": 65760,
+     "dep_s": 65760,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "18:21:00",
+     "dep": "18:22:00",
+     "arr_s": 66060,
+     "dep_s": 66120,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "18:28:00",
+     "dep": "18:29:00",
+     "arr_s": 66480,
+     "dep_s": 66540,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "18:36:00",
+     "dep": "18:37:00",
+     "arr_s": 66960,
+     "dep_s": 67020,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "18:43:00",
+     "dep": "18:46:00",
+     "arr_s": 67380,
+     "dep_s": 67560,
+     "dwell_s": 180
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "18:52:00",
+     "dep": "18:55:00",
+     "arr_s": 67920,
+     "dep_s": 68100,
+     "dwell_s": 180
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_8",
+     "arr": "19:24:00",
+     "dep": "19:28:00",
+     "arr_s": 69840,
+     "dep_s": 70080,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:1955:20270930:1",
+   "service_id": "gc:nmbssncb:000142",
+   "train_number": "418",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "18:16:00",
+     "dep": "18:16:00",
+     "arr_s": 65760,
+     "dep_s": 65760,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "18:21:00",
+     "dep": "18:22:00",
+     "arr_s": 66060,
+     "dep_s": 66120,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "18:28:00",
+     "dep": "18:29:00",
+     "arr_s": 66480,
+     "dep_s": 66540,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "18:36:00",
+     "dep": "18:37:00",
+     "arr_s": 66960,
+     "dep_s": 67020,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "18:43:00",
+     "dep": "18:45:00",
+     "arr_s": 67380,
+     "dep_s": 67500,
+     "dwell_s": 120
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "18:51:00",
+     "dep": "18:56:00",
+     "arr_s": 67860,
+     "dep_s": 68160,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_3",
+     "arr": "19:23:00",
+     "dep": "19:28:00",
+     "arr_s": 69780,
+     "dep_s": 70080,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:1955:20270930:2",
+   "service_id": "gc:nmbssncb:009665",
+   "train_number": "418",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "18:16:00",
+     "dep": "18:16:00",
+     "arr_s": 65760,
+     "dep_s": 65760,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "18:21:00",
+     "dep": "18:22:00",
+     "arr_s": 66060,
+     "dep_s": 66120,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "18:28:00",
+     "dep": "18:29:00",
+     "arr_s": 66480,
+     "dep_s": 66540,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "18:36:00",
+     "dep": "18:37:00",
+     "arr_s": 66960,
+     "dep_s": 67020,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "18:43:00",
+     "dep": "18:45:00",
+     "arr_s": 67380,
+     "dep_s": 67500,
+     "dwell_s": 120
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "18:51:00",
+     "dep": "18:56:00",
+     "arr_s": 67860,
+     "dep_s": 68160,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_4",
+     "arr": "19:23:00",
+     "dep": "19:28:00",
+     "arr_s": 69780,
+     "dep_s": 70080,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:1955:20270930:3",
+   "service_id": "gc:nmbssncb:012156",
+   "train_number": "418",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_2",
+     "arr": "18:16:00",
+     "dep": "18:16:00",
+     "arr_s": 65760,
+     "dep_s": 65760,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "18:21:00",
+     "dep": "18:22:00",
+     "arr_s": 66060,
+     "dep_s": 66120,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "18:28:00",
+     "dep": "18:29:00",
+     "arr_s": 66480,
+     "dep_s": 66540,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "18:36:00",
+     "dep": "18:37:00",
+     "arr_s": 66960,
+     "dep_s": 67020,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "18:43:00",
+     "dep": "18:45:00",
+     "arr_s": 67380,
+     "dep_s": 67500,
+     "dwell_s": 120
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "18:51:00",
+     "dep": "18:56:00",
+     "arr_s": 67860,
+     "dep_s": 68160,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_6",
+     "arr": "19:23:00",
+     "dep": "19:28:00",
+     "arr_s": 69780,
+     "dep_s": 70080,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:1955:20270930:4",
+   "service_id": "gc:nmbssncb:002001",
+   "train_number": "418",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_6",
+     "arr": "18:16:00",
+     "dep": "18:16:00",
+     "arr_s": 65760,
+     "dep_s": 65760,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "18:21:00",
+     "dep": "18:22:00",
+     "arr_s": 66060,
+     "dep_s": 66120,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "18:28:00",
+     "dep": "18:29:00",
+     "arr_s": 66480,
+     "dep_s": 66540,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "18:36:00",
+     "dep": "18:37:00",
+     "arr_s": 66960,
+     "dep_s": 67020,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "18:43:00",
+     "dep": "18:45:00",
+     "arr_s": 67380,
+     "dep_s": 67500,
+     "dwell_s": 120
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "18:51:00",
+     "dep": "18:56:00",
+     "arr_s": 67860,
+     "dep_s": 68160,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_6",
+     "arr": "19:23:00",
+     "dep": "19:28:00",
+     "arr_s": 69780,
+     "dep_s": 70080,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8811007:6:2015:20270402",
+   "service_id": "gc:nmbssncb:000024",
+   "train_number": "5118",
+   "train_type": "IC",
+   "route_long_name": "Schaerbeek -- Courtrai",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_5",
+     "arr": "19:06:00",
+     "dep": "19:06:00",
+     "arr_s": 68760,
+     "dep_s": 68760,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "19:27:00",
+     "dep": "19:31:00",
+     "arr_s": 70020,
+     "dep_s": 70260,
+     "dwell_s": 240
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_15",
+     "arr": "19:56:00",
+     "dep": "19:59:00",
+     "arr_s": 71760,
+     "dep_s": 71940,
+     "dwell_s": 180
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:2056:20261211",
+   "service_id": "gc:nmbssncb:000116",
+   "train_number": "419",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_3",
+     "arr": "19:17:00",
+     "dep": "19:17:00",
+     "arr_s": 69420,
+     "dep_s": 69420,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "19:22:00",
+     "dep": "19:23:00",
+     "arr_s": 69720,
+     "dep_s": 69780,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "19:29:00",
+     "dep": "19:30:00",
+     "arr_s": 70140,
+     "dep_s": 70200,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "19:37:00",
+     "dep": "19:38:00",
+     "arr_s": 70620,
+     "dep_s": 70680,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "19:44:00",
+     "dep": "19:45:00",
+     "arr_s": 71040,
+     "dep_s": 71100,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "19:51:00",
+     "dep": "19:56:00",
+     "arr_s": 71460,
+     "dep_s": 71760,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_6",
+     "arr": "20:24:00",
+     "dep": "20:28:00",
+     "arr_s": 73440,
+     "dep_s": 73680,
+     "dwell_s": 240
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:2056:20270930:1",
+   "service_id": "gc:nmbssncb:010473",
+   "train_number": "419",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_3",
+     "arr": "19:17:00",
+     "dep": "19:17:00",
+     "arr_s": 69420,
+     "dep_s": 69420,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "19:22:00",
+     "dep": "19:23:00",
+     "arr_s": 69720,
+     "dep_s": 69780,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "19:29:00",
+     "dep": "19:30:00",
+     "arr_s": 70140,
+     "dep_s": 70200,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "19:37:00",
+     "dep": "19:38:00",
+     "arr_s": 70620,
+     "dep_s": 70680,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "19:44:00",
+     "dep": "19:45:00",
+     "arr_s": 71040,
+     "dep_s": 71100,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "19:51:00",
+     "dep": "19:56:00",
+     "arr_s": 71460,
+     "dep_s": 71760,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_9",
+     "arr": "20:23:00",
+     "dep": "20:28:00",
+     "arr_s": 73380,
+     "dep_s": 73680,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8833001:10:2056:20270930:2",
+   "service_id": "gc:nmbssncb:002001",
+   "train_number": "419",
+   "train_type": "IC",
+   "route_long_name": "Louvain -- Courtrai",
+   "headsign": "Louvain",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_7",
+     "arr": "19:17:00",
+     "dep": "19:17:00",
+     "arr_s": 69420,
+     "dep_s": 69420,
+     "dwell_s": 0
+    },
+    {
+     "name": "Harelbeke",
+     "stop_id": "gs:nmbssncb:8896115_1",
+     "arr": "19:22:00",
+     "dep": "19:23:00",
+     "arr_s": 69720,
+     "dep_s": 69780,
+     "dwell_s": 60
+    },
+    {
+     "name": "Waregem",
+     "stop_id": "gs:nmbssncb:8896149_2",
+     "arr": "19:29:00",
+     "dep": "19:30:00",
+     "arr_s": 70140,
+     "dep_s": 70200,
+     "dwell_s": 60
+    },
+    {
+     "name": "Deinze",
+     "stop_id": "gs:nmbssncb:8892106_2",
+     "arr": "19:37:00",
+     "dep": "19:38:00",
+     "arr_s": 70620,
+     "dep_s": 70680,
+     "dwell_s": 60
+    },
+    {
+     "name": "De Pinte",
+     "stop_id": "gs:nmbssncb:8892080_4",
+     "arr": "19:44:00",
+     "dep": "19:45:00",
+     "arr_s": 71040,
+     "dep_s": 71100,
+     "dwell_s": 60
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "19:51:00",
+     "dep": "19:56:00",
+     "arr_s": 71460,
+     "dep_s": 71760,
+     "dwell_s": 300
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_9",
+     "arr": "20:23:00",
+     "dep": "20:28:00",
+     "arr_s": 73380,
+     "dep_s": 73680,
+     "dwell_s": 300
+    }
+   ]
+  },
+  {
+   "trip_id": "gt:nmbssncb:88____:007::8896008:8811007:6:2115:20270402",
+   "service_id": "gc:nmbssncb:000024",
+   "train_number": "5119",
+   "train_type": "IC",
+   "route_long_name": "Schaerbeek -- Courtrai",
+   "headsign": "Schaerbeek",
+   "stops": [
+    {
+     "name": "Courtrai",
+     "stop_id": "gs:nmbssncb:8896008_8",
+     "arr": "20:08:00",
+     "dep": "20:08:00",
+     "arr_s": 72480,
+     "dep_s": 72480,
+     "dwell_s": 0
+    },
+    {
+     "name": "Gand-Saint-Pierre",
+     "stop_id": "gs:nmbssncb:8892007_9",
+     "arr": "20:28:00",
+     "dep": "20:31:00",
+     "arr_s": 73680,
+     "dep_s": 73860,
+     "dwell_s": 180
+    },
+    {
+     "name": "Bruxelles-Midi",
+     "stop_id": "gs:nmbssncb:8814001_14",
+     "arr": "20:56:00",
+     "dep": "20:59:00",
+     "arr_s": 75360,
+     "dep_s": 75540,
+     "dwell_s": 180
+    }
+   ]
+  }
+ ]
+}

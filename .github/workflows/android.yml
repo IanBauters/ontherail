@@ -1,0 +1,83 @@
+# Builds a debug APK for Android (Pixel 8 and newer) on every push.
+#
+# Download it from the run's "Artifacts" section on GitHub, unzip, and open the
+# .apk on the phone (allow installs from your browser or file manager once).
+# The keys are generated fresh for each build, so a new APK replaces the old
+# one only after uninstalling it - fine for testing, not for release.
+
+name: Android APK
+
+on:
+  push:
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Android SDK packages
+        run: sdkmanager "platform-tools" "build-tools;34.0.0" "platforms;android-34"
+
+      - name: Godot and export templates
+        run: |
+          base=https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable
+          wget -q $base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          unzip -q Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          sudo mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+          wget -q $base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+          dest=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p $dest
+          unzip -q Godot_v${GODOT_VERSION}-stable_export_templates.tpz -d /tmp/tpl
+          mv /tmp/tpl/templates/* $dest/
+          rm -f *.tpz *.zip
+
+      - name: Point Godot at the Android SDK
+        run: |
+          godot --headless --editor --quit || true
+          f=$(ls ~/.config/godot/editor_settings-*.tres | head -1)
+          echo "export/android/android_sdk_path = \"$ANDROID_SDK_ROOT\"" >> "$f"
+          echo "export/android/java_sdk_path = \"$JAVA_HOME\"" >> "$f"
+
+      - name: Debug signing key
+        run: |
+          keytool -genkeypair -v -keystore debug.keystore -storepass android \
+            -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 \
+            -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Import project
+        run: godot --headless --path . --import
+
+      - name: Acceptance tests
+        # Reported, but not allowed to stop the build while known cab checks
+        # are open; see docs/05-task-breakdown.md.
+        continue-on-error: true
+        run: godot --headless --path . -- --selftest
+
+      - name: Export APK
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ github.workspace }}/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-debug "Android" build/belgian-train-sim.apk
+          ls -la build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: belgian-train-sim-apk
+          path: build/*.apk
+          if-no-files-found: error

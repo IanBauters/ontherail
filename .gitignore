@@ -1,0 +1,29 @@
+# Godot
+.godot/
+*.import
+export/
+build/
+
+# The vendored Godot engine is 350 MB - far over GitHub's 100 MB file limit.
+# Never commit it; CI downloads the engine itself.
+tools/bin/
+shots/
+
+# Android signing: never commit keys
+*.keystore
+*.jks
+*.apk
+*.aab
+
+# Python
+__pycache__/
+*.pyc
+
+# Large source data: reproducible with tools/fetch_infrabel.py
+data/raw/*.geojson
+data/raw/*.zip
+# ...except the OSM scenery, which the game loads at runtime (8 MB).
+!data/raw/osm_corridor.geojson
+
+# macOS
+.DS_Store

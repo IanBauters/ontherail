@@ -1,0 +1,39 @@
+OSM scenery, Line 75 corridor Kortrijk -> Deinze
+generated: 2026-11-29T17:00:51+00:00
+source: OpenStreetMap via https://overpass-api.de/api/interpreter
+data timestamp: 2026-11-29T16:56:50Z
+attribution: © OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright
+CRS: EPSG:31370 (Belgian Lambert 72)
+corridor: 900 m wide (450 m either side of the real Line 75), 75652 fetched elements outside it dropped
+corridor bbox (WGS84): 50.81677,3.24629 .. 50.98430,3.55452
+tiles: 8 (lat step 0.02 deg)
+simplification: Douglas-Peucker 1 m, min building area 12 m2, coords rounded to 0.1 m
+output: data/raw/osm_corridor.geojson  8.46 MB
+
+kind              features    vertices
+--------------------------------------
+building             28433      180969
+road                  2803        5606
+rail                   317         634
+level_crossing          28          28
+platform                34         191
+water                  256        1477
+landuse               2225       32110
+barrier                306         612
+bridge                  87         174
+tunnel                  40          80
+power                   38          53
+--------------------------------------
+TOTAL                34567      221934
+
+verification
+  buildings within 500 m of Kortrijk station: 1519
+  level_crossing nodes: 28
+  WGS84-looking coordinates: 0
+  total vertices: 221934
+  Lambert extent: x 69514.9..100004.0  y 163971.8..200715.1
+
+dropped during simplification:
+  degenerate_building: 46
+  degenerate_polygon: 4
+  small_building: 1653
