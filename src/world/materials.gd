@@ -382,6 +382,8 @@ static func vehicle_paint(spec: String) -> ShaderMaterial:
 	m.set_shader_parameter("noise_tex", vehicle_noise())
 	if finish.begins_with("cabin") or finish in ["rubber_in", "blind", "needle"]:
 		m.set_shader_parameter("sky_occlusion", 0.28)
+		if finish == "cabin":
+			m.set_shader_parameter("specular_amt", 0.12)
 	if finish == "yellow":
 		# Retroreflective return: a faint glow of its own colour, so it holds
 		# its hue in the shade the front of a train is nearly always in.

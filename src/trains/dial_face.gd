@@ -25,6 +25,8 @@ var face_colour := Color(0.055, 0.060, 0.066)
 var ink := Color(0.93, 0.93, 0.90)
 var label_every := 1
 var decimals := 0
+## Square instrument (MS96 voltmeter, speedometer, ammeter) instead of round.
+var square := false
 
 
 func value_angle(v: float) -> float:
@@ -38,9 +40,13 @@ func _draw() -> void:
 	var r := s * 0.5
 	var font := ThemeDB.fallback_font
 	# Face and a thin inner rim.
-	draw_circle(c, r, Color(0.02, 0.02, 0.02))
-	draw_circle(c, r * 0.965, face_colour)
-	draw_arc(c, r * 0.94, 0, TAU, 96, Color(0.25, 0.26, 0.27), s * 0.006, true)
+	if square:
+		draw_rect(Rect2(Vector2.ZERO, Vector2(s, s)), Color(0.02, 0.02, 0.02))
+		draw_rect(Rect2(Vector2(s, s) * 0.025, Vector2(s, s) * 0.95), face_colour)
+	else:
+		draw_circle(c, r, Color(0.02, 0.02, 0.02))
+		draw_circle(c, r * 0.965, face_colour)
+		draw_arc(c, r * 0.94, 0, TAU, 96, Color(0.25, 0.26, 0.27), s * 0.006, true)
 
 	for band in bands:
 		var a0 := value_angle(float(band[0]))
@@ -59,7 +65,7 @@ func _draw() -> void:
 				s * (0.014 if is_major else 0.007), true)
 
 	# Numerals, inside the ticks.
-	var n_major := int(round((v_max - v_min) / major))
+	var n_major := int(floor((v_max - v_min) / major + 0.001))
 	var fs := int(s * 0.085)
 	for i in n_major + 1:
 		if i % label_every != 0:

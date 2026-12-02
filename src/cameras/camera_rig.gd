@@ -74,7 +74,7 @@ func build(visual: TrainVisual) -> void:
 	# than about 44 and the cab becomes a corridor.
 	# Seated high and looking down the line: the windscreen takes the top 70%
 	# of the frame and the desk with its instruments the bottom 30%.
-	cab.rotation_degrees.x = -14.0
+	cab.rotation_degrees.x = -9.0
 	cab.fov = 54.0
 
 	# Exterior views: a three-quarter shot of each driving end, close enough

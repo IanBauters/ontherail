@@ -912,7 +912,10 @@ func _update_cab() -> void:
 	var sys := "ETCS" if session.protection_mode == Protection.Mode.ETCS else "TBL1+"
 	visual.cab.update_instruments(physics.speed_kmh(), limit, physics.power_step,
 			physics.brake_fraction(), physics.emergency, physics.traction_force,
-			physics.v, physics.doors_open, _clock_text(), tgt_v, tgt_d, sys, "")
+			physics.v, physics.doors_open, _clock_text(), tgt_v, tgt_d, sys, "",
+			protection != null and protection.ack_pending,
+			protection != null and protection.tbl_state == "FU",
+			1 if Time.get_ticks_msec() < _horn_until_ms else 0)
 
 
 ## Screenshot helper: hold power up to the line speed, then coast. Only used
