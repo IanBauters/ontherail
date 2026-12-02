@@ -47,7 +47,7 @@ const FLOOR_Y := 1.10
 ## ESTIMATED. Driver's eye, relative to the car's front face.
 const EYE_X := 0.0
 const EYE_Y := 2.72
-const EYE_FROM_FRONT := 2.05
+const EYE_FROM_FRONT := 1.55
 
 ## ESTIMATED. Windscreen aperture.
 const SCREEN_SILL := 1.99
@@ -81,8 +81,8 @@ const PANEL_FACE := "#30373D:cabin"
 ## Panel geometry, ESTIMATED from cab pictures: the raked face runs from its
 ## bottom edge on the desk to its top edge under the glass, as (distance back
 ## from the front face, height). The wings turn in towards the driver.
-const PANEL_BOTTOM := Vector2(0.73, 1.905)
-const PANEL_TOP := Vector2(0.45, 2.17)
+const PANEL_BOTTOM := Vector2(0.68, 1.905)
+const PANEL_TOP := Vector2(0.48, 2.20)
 const CENTRE_W := 0.80
 const WING_W := 0.72
 const WING_YAW := 24.0
@@ -160,7 +160,9 @@ func _shell(hw: float) -> void:
 	# Side walls round a window each side.
 	var win_y0 := 2.00
 	var win_y1 := 3.00
-	var win_d0 := 0.62
+	# The side windows start behind the driver's seat: from the driving
+	# position only the windscreen is in view, as in the real cab.
+	var win_d0 := 2.30
 	for side in [-1.0, 1.0]:
 		var x: float = side * hw
 		_box(self, Vector3(0.08, win_y0 - FLOOR_Y, CAB_DEPTH),
@@ -269,15 +271,23 @@ func _panels() -> void:
 	_console = _panel("Console", Transform3D(rake, mid), CENTRE_W, face_len)
 	_centre_instruments()
 
+	# The wings fold in towards the driver about the centre panel's own side
+	# edges (the face's y axis), so each shares that edge with the centre panel
+	# from bottom to top and there is no gap anywhere along the join. They are
+	# built a few centimetres wider on the inner side, tucked behind the centre
+	# face, so not even a hairline shows.
 	var yaw := deg_to_rad(WING_YAW)
-	var lt := Transform3D(Basis(Vector3.UP, yaw) * rake,
-			Vector3(-half, mid.y, mid.z) + Basis(Vector3.UP, yaw) * Vector3(-WING_W * 0.5, 0, 0))
-	_left_panel = _panel("ConsoleLeft", lt, WING_W, face_len)
+	var tuck := 0.04
+	var lb := rake * Basis(Vector3.UP, yaw)
+	var lt := Transform3D(lb, mid + rake * Vector3(-half, 0, 0)
+			+ lb * Vector3(-(WING_W - tuck) * 0.5, 0, 0))
+	_left_panel = _panel("ConsoleLeft", lt, WING_W + tuck, face_len)
 	_left_instruments()
 
-	var rt := Transform3D(Basis(Vector3.UP, -yaw) * rake,
-			Vector3(half, mid.y, mid.z) + Basis(Vector3.UP, -yaw) * Vector3(WING_W * 0.5, 0, 0))
-	_right_panel = _panel("ConsoleRight", rt, WING_W, face_len)
+	var rb := rake * Basis(Vector3.UP, -yaw)
+	var rt := Transform3D(rb, mid + rake * Vector3(half, 0, 0)
+			+ rb * Vector3((WING_W - tuck) * 0.5, 0, 0))
+	_right_panel = _panel("ConsoleRight", rt, WING_W + tuck, face_len)
 	_right_instruments()
 
 
@@ -545,8 +555,8 @@ func _controller_build() -> void:
 func _gauge(key: String, at: Vector2, r: float, spec: Dictionary,
 		square := false) -> void:
 	if square:
-		_cbox(Vector3(r * 2.0 + 0.022, r * 2.0 + 0.022, 0.014),
-				Vector3(at.x, at.y, 0.007), "#1B1E21:cabin_dark")
+		_cbox(Vector3(r * 2.0 + 0.022, r * 2.0 + 0.022, 0.012),
+				Vector3(at.x, at.y, 0.006), "#1B1E21:cabin")
 	else:
 		_cdisc(Vector3(at.x, at.y, 0.006), r + 0.012, 0.014, METAL)
 		_cdisc(Vector3(at.x, at.y, 0.012), r + 0.004, 0.004, "#0A0B0C:cabin_dark")
@@ -554,7 +564,7 @@ func _gauge(key: String, at: Vector2, r: float, spec: Dictionary,
 	var q := QuadMesh.new()
 	q.size = Vector2(r * 2.0, r * 2.0)
 	face.mesh = q
-	face.position = Vector3(at.x, at.y, 0.0145)
+	face.position = Vector3(at.x, at.y, 0.016)
 	face.layers = layer
 	face.material_override = _dial_material(key, 512 if key == "speed" else 256,
 			spec)
@@ -610,7 +620,10 @@ func _dial_material(key: String, px: int, spec: Dictionary) -> Material:
 	add_child(vp)
 	var m := StandardMaterial3D.new()
 	m.albedo_texture = vp.get_texture()
-	m.roughness = 0.35
+	# Matt: a glossy face mirrors the sky at the driver's viewing angle and the
+	# figures disappear in the glare.
+	m.roughness = 0.85
+	m.metallic_specular = 0.08
 	m.emission_enabled = true
 	m.emission_texture = vp.get_texture()
 	m.emission_energy_multiplier = 0.35
