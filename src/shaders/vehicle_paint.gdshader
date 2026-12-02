@@ -25,8 +25,6 @@ uniform vec3 glow : source_color = vec3(0.0);
 // where the roof and walls block most of it. There is no GI on a phone, so
 // this is set per finish rather than computed.
 uniform float sky_occlusion : hint_range(0.0, 1.0) = 1.0;
-// Specular strength. Matt cab plastics reflect far less sky than paint.
-uniform float specular_amt : hint_range(0.0, 1.0) = 0.5;
 uniform sampler2D noise_tex : hint_default_white, repeat_enable, filter_linear_mipmap;
 
 uniform mat4 car_inv = mat4(1.0);
@@ -62,7 +60,7 @@ void fragment() {
 	ALBEDO = col;
 	METALLIC = metal;
 	ROUGHNESS = mix(roughness_base, 0.88, clamp(dirt * 1.1, 0.0, 1.0));
-	SPECULAR = specular_amt;
+	SPECULAR = 0.5;
 	CLEARCOAT = clearcoat_amt * (1.0 - clamp(dirt * 1.4, 0.0, 1.0));
 	CLEARCOAT_ROUGHNESS = 0.18;
 	EMISSION = glow;

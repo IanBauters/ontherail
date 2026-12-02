@@ -11,24 +11,23 @@ extends Node3D
 ##
 ## ## Layout
 ##
-## The driver sits in the middle, as in the MS96. Looking out, from a cab
-## render Ian annotated:
+## The driver sits on the left, as in Belgium. Looking out:
 ##
-##   - left wing, turned in: two rows of white switches with the start key,
-##     the "3 kV" plate (the 501-547 single-voltage units), lamps and buttons;
-##     the TBL1+ receiver stands on top, its yellow key the acknowledgement;
-##   - centre panel: traction notch display, catenary voltmeter, square
-##     0-170 km/h speedometer and brake-pipe gauge on top; ammeter, buttons and
-##     brake-cylinder gauge below; horn lever, red mushroom and switches on the
-##     bottom ledge;
-##   - right wing, turned in: the warning lamp field, air-conditioning knobs and
-##     the GSM-R radio;
-##   - on the desk: the reverser on the left, the traction/brake lever right of
-##     centre, a teal mushroom far left.
+##   - one large windscreen in a rubber gasket, slim pillars each side, a sun
+##     blind housing across the top;
+##   - a moulded desk the full width of the cab;
+##   - in front of the driver, a raked instrument binnacle under an anti-glare
+##     hood: brake gauge (brake pipe and brake cylinder), speedometer,
+##     catenary voltmeter and traction ammeter, a row of warning lamps, and the
+##     TBL1+ panel on its left;
+##   - to the driver's left, the combined traction/brake controller, which
+##     follows the on-screen levers;
+##   - to the right, the ETCS-style DMI screen angled towards the driver, door
+##     and horn buttons, the cab radio, and the red emergency button.
 ##
 ## Dial faces are drawn once in 2D (`DialFace`) and baked into textures, so
 ## they carry real numerals for the cost of a texture; the needles are meshes
-## turned every frame. The GSM-R screen is drawn once and baked (`GsmrScreen`).
+## turned every frame. The DMI is a small live 2D viewport (`DmiDisplay`).
 ##
 ## ## Dimensions
 ##
@@ -45,9 +44,9 @@ const ROOF_Y := 4.05
 const FLOOR_Y := 1.10
 
 ## ESTIMATED. Driver's eye, relative to the car's front face.
-const EYE_X := 0.0
+const EYE_X := -0.40
 const EYE_Y := 2.72
-const EYE_FROM_FRONT := 1.55
+const EYE_FROM_FRONT := 1.58
 
 ## ESTIMATED. Windscreen aperture.
 const SCREEN_SILL := 1.99
@@ -74,18 +73,6 @@ const BINNACLE := "#2D3237:cabin_dark"
 const GASKET := "#111213:rubber_in"
 const DARK := "#17191B:cabin_dark"
 const METAL := "#8C9196:cabin_metal"
-const SHELF := "#7A8085:cabin"
-const PANEL_BODY := "#2A3035:cabin"
-const PANEL_FACE := "#30373D:cabin"
-
-## Panel geometry, ESTIMATED from cab pictures: the raked face runs from its
-## bottom edge on the desk to its top edge under the glass, as (distance back
-## from the front face, height). The wings turn in towards the driver.
-const PANEL_BOTTOM := Vector2(0.68, 1.905)
-const PANEL_TOP := Vector2(0.48, 2.20)
-const CENTRE_W := 0.80
-const WING_W := 0.72
-const WING_YAW := 24.0
 
 ## Lamps: see `_lights`.
 const FILL_DAY := 0.85
@@ -107,16 +94,9 @@ var _console: Node3D
 var _needles: Dictionary = {}
 var _faces: Dictionary = {}
 var _controller: Node3D
-var _left_panel: Node3D
-var _right_panel: Node3D
-var _notch_label: Label3D
-var _horn_lever: Node3D
-var _reverser: Node3D
-var _tbl_ack: MeshInstance3D
-var _tbl_lamp: MeshInstance3D
-var _tbl_red_round: MeshInstance3D
-## Warning lamp field: Vector2i(col, row) -> {node, hex}.
-var _warning := {}
+var _dmi: DmiDisplay
+var _dmi_vp: SubViewport
+var _door_lamps: Array[MeshInstance3D] = []
 var _lamp_on: Material
 var _lamp_off: Material
 
@@ -135,8 +115,8 @@ func build(layer_mask: int) -> void:
 	_shell(hw)
 	_windscreen(hw)
 	_desk(hw)
-	_panels()
-	_tbl_unit()
+	_binnacle()
+	_right_desk()
 	_controller_build()
 	_wipers()
 	_lights()
@@ -160,9 +140,7 @@ func _shell(hw: float) -> void:
 	# Side walls round a window each side.
 	var win_y0 := 2.00
 	var win_y1 := 3.00
-	# The side windows start behind the driver's seat: from the driving
-	# position only the windscreen is in view, as in the real cab.
-	var win_d0 := 2.30
+	var win_d0 := 0.62
 	for side in [-1.0, 1.0]:
 		var x: float = side * hw
 		_box(self, Vector3(0.08, win_y0 - FLOOR_Y, CAB_DEPTH),
@@ -230,341 +208,140 @@ func _windscreen(hw: float) -> void:
 
 func _desk(hw: float) -> void:
 	# The desk is a profile in (distance back from the front, height) extruded
-	# across the cab: a flat light-grey shelf the driver's hands rest on, a soft
-	# front edge, and the knee panel down to the floor. The instrument panels
-	# stand on its far half.
+	# across the cab: under the glass, back over the desk top, round a soft
+	# front edge, and down the knee panel.
 	var prof := PackedVector2Array([
 		Vector2(SCREEN_D - 0.01, FLOOR_Y),
-		Vector2(1.10, FLOOR_Y),
-		Vector2(1.10, 1.78),
-		Vector2(1.13, 1.84),
-		Vector2(1.115, 1.89),
-		Vector2(1.07, 1.905),
-		Vector2(0.60, 1.905),
-		Vector2(SCREEN_D - 0.01, 1.96),
+		Vector2(1.00, FLOOR_Y),
+		Vector2(1.00, 1.60),
+		Vector2(1.035, 1.70),
+		Vector2(1.04, 1.79),
+		Vector2(1.015, 1.845),
+		Vector2(0.97, 1.87),
+		Vector2(0.62, 1.89),
+		Vector2(0.40, 1.93),
+		Vector2(SCREEN_D - 0.01, 1.985),
 	])
-	add_child(_extrude(prof, -hw, hw, SHELF))
-	# Knee panel, darker, so the shelf reads as a separate surface.
-	_box(self, Vector3(hw * 2.0 - 0.04, 0.62, 0.01),
-			Vector3(0, 1.48, _front + 1.106), DESK)
+	add_child(_extrude(prof, -hw, hw, DESK))
+	# A slightly darker inlay on the desk top where the hands rest.
+	_box(self, Vector3(hw * 2.0 - 0.06, 0.008, 0.30),
+			Vector3(0, 1.874, _front + 0.86), DESK_TOP_COL).rotation_degrees.x = 3.3
 	# Foot well step.
-	_box(self, Vector3(1.0, 0.12, 0.35), Vector3(0.0, FLOOR_Y + 0.06,
+	_box(self, Vector3(1.0, 0.12, 0.35), Vector3(-0.40, FLOOR_Y + 0.06,
 			_front + 0.82), "#2A2D30:cabin")
 
 
-# --- instrument panels -------------------------------------------------------
+# --- instruments ---------------------------------------------------------------
 
-## The three raked panels, as on the MS96: a centre panel straight ahead of the
-## driver with the gauges, and a wing each side turned in towards the driver -
-## switches and the TBL1+ unit on the left, warning lamps and the GSM-R radio
-## on the right.
-func _panels() -> void:
-	var c := PANEL_BOTTOM
-	var d := PANEL_TOP
+## The raked binnacle in front of the driver, and the instruments on it.
+func _binnacle() -> void:
+	var x0 := -1.14
+	var x1 := 0.54
+	# Face from C (near, low) to D (far, high).
+	var c := Vector2(0.80, 1.915)
+	var d := Vector2(0.58, 2.145)
+	var prof := PackedVector2Array([
+		Vector2(0.36, 1.92),
+		Vector2(0.79, 1.885),
+		c,
+		d,
+		Vector2(0.46, 2.165),
+		Vector2(0.36, 2.06),
+	])
+	add_child(_extrude(prof, x0, x1, BINNACLE))
+
+	# The console node sits on the face, x across, y up the face, z out of it.
 	var up := Vector3(0, d.y - c.y, d.x - c.x).normalized()
 	var normal := Vector3.RIGHT.cross(up)
 	var mid := Vector3(0, (c.y + d.y) * 0.5, _front + (c.x + d.x) * 0.5)
+	_console = Node3D.new()
+	_console.name = "Console"
+	_console.transform = Transform3D(Basis(Vector3.RIGHT, up, normal),
+			mid + normal * 0.004)
+	add_child(_console)
 	var face_len := c.distance_to(d)
-	var half := CENTRE_W * 0.5
-	var rake := Basis(Vector3.RIGHT, up, normal)
 
-	_console = _panel("Console", Transform3D(rake, mid), CENTRE_W, face_len)
-	_centre_instruments()
+	# Face plate, slightly lighter than the moulding so the gauges sit in a
+	# panel, and the anti-glare hood over the top edge.
+	_cbox(Vector3(x1 - x0 - 0.04, face_len - 0.03, 0.006),
+			Vector3((x0 + x1) * 0.5, 0, 0.0), "#24282C:cabin_dark")
+	var hood := _cbox(Vector3(x1 - x0 + 0.02, 0.022, 0.16),
+			Vector3((x0 + x1) * 0.5, face_len * 0.5 + 0.004, 0.07), BINNACLE)
+	hood.rotation_degrees.x = -12.0
 
-	# The wings fold in towards the driver about the centre panel's own side
-	# edges (the face's y axis), so each shares that edge with the centre panel
-	# from bottom to top and there is no gap anywhere along the join. They are
-	# built a few centimetres wider on the inner side, tucked behind the centre
-	# face, so not even a hairline shows.
-	var yaw := deg_to_rad(WING_YAW)
-	var tuck := 0.04
-	var lb := rake * Basis(Vector3.UP, yaw)
-	var lt := Transform3D(lb, mid + rake * Vector3(-half, 0, 0)
-			+ lb * Vector3(-(WING_W - tuck) * 0.5, 0, 0))
-	_left_panel = _panel("ConsoleLeft", lt, WING_W + tuck, face_len)
-	_left_instruments()
-
-	var rb := rake * Basis(Vector3.UP, -yaw)
-	var rt := Transform3D(rb, mid + rake * Vector3(half, 0, 0)
-			+ rb * Vector3((WING_W - tuck) * 0.5, 0, 0))
-	_right_panel = _panel("ConsoleRight", rt, WING_W + tuck, face_len)
-	_right_instruments()
-
-
-## One raked panel: a body behind the face, a face plate, and a node in the
-## face's own frame (x across, y up the face, z out of it) to build on.
-func _panel(node_name: String, xf: Transform3D, w: float, face_len: float) -> Node3D:
-	var p := Node3D.new()
-	p.name = node_name
-	p.transform = xf
-	add_child(p)
-	# Body: deep enough to reach down into the desk and forward under the glass,
-	# so its top surface is the panel's top cover.
-	_box(p, Vector3(w, face_len, 0.32), Vector3(0, 0, -0.162), PANEL_BODY)
-	_box(p, Vector3(w - 0.03, face_len - 0.03, 0.006), Vector3(0, 0, 0.0), PANEL_FACE)
-	# A slim lip along the top edge.
-	_box(p, Vector3(w, 0.014, 0.03), Vector3(0, face_len * 0.5, 0.012), PANEL_BODY)
-	return p
-
-
-## Centre panel: traction notch display, catenary voltmeter, speedometer and
-## brake-pipe gauge on top; ammeter, buttons and brake-cylinder gauge below;
-## horn lever, a red mushroom and small switches along the bottom ledge.
-func _centre_instruments() -> void:
-	# (10) Traction notch indicator: red figures in a black window.
-	_cbox(Vector3(0.06, 0.10, 0.02), Vector3(-0.335, 0.085, 0.010), DARK)
-	_cbox(Vector3(0.042, 0.07, 0.004), Vector3(-0.335, 0.085, 0.021), "#050506:screen")
-	_notch_label = Label3D.new()
-	_notch_label.text = "0"
-	_notch_label.font_size = 64
-	_notch_label.pixel_size = 0.055 / (64.0 * 0.72)
-	_notch_label.modulate = Color(1.0, 0.18, 0.10)
-	_notch_label.outline_size = 0
-	_notch_label.shaded = false
-	_notch_label.double_sided = false
-	_notch_label.layers = layer
-	_notch_label.position = Vector3(-0.335, 0.085, 0.024)
-	_console.add_child(_notch_label)
-
-	# (11) Catenary voltmeter, 0-4 kV.
-	_gauge("kv", Vector2(-0.215, 0.088), 0.062,
-			{"v_max": 4.0, "major": 1.0, "minor": 0.5, "caption": "kV",
-			"square": true, "bands": [[3.6, 4.0, Color(0.8, 0.1, 0.1)]]}, true)
-	_needle("kv", Vector2(-0.215, 0.088), 0.052, "#F3F1E8:needle")
-	# (12) Speedometer, square, 0-170 with figures to 160.
-	_gauge("speed", Vector2(0.0, 0.068), 0.095,
-			{"v_max": 170.0, "major": 20.0, "minor": 5.0, "caption": "km/h",
-			"square": true}, true)
-	_needle("speed", Vector2(0.0, 0.068), 0.085, "#F6F3EA:needle")
-	# (13) Brake pipe pressure, round.
-	_gauge("bp", Vector2(0.215, 0.092), 0.056,
+	# Gauges. Positions are on the face plate, metres from its centre. The
+	# speedometer is straight ahead of the driver's eye (x = -0.40).
+	_gauge("speed", Vector2(-0.40, -0.005), 0.108,
+			{"v_max": 160.0, "major": 20.0, "minor": 5.0, "caption": "km/h"})
+	_gauge("brake", Vector2(-0.73, -0.01), 0.078,
 			{"v_max": 10.0, "major": 1.0, "minor": 0.5, "caption": "bar",
-			"caption2": "CG", "label_every": 2})
-	_needle("bp", Vector2(0.215, 0.092), 0.048, "#E0241B:needle")
-	# (14) Traction ammeter, square.
-	_gauge("amp", Vector2(-0.215, -0.072), 0.058,
+			"caption2": "CG  CF", "label_every": 2})
+	_gauge("kv", Vector2(-0.99, 0.03), 0.056,
+			{"v_max": 4.0, "major": 1.0, "minor": 0.5, "caption": "kV",
+			"bands": [[3.6, 4.0, Color(0.8, 0.1, 0.1)]]})
+	_gauge("amp", Vector2(0.44, 0.03), 0.056,
 			{"v_min": -1000.0, "v_max": 1000.0, "major": 500.0, "minor": 250.0,
-			"caption": "A", "label_every": 2, "square": true}, true)
-	_needle("amp", Vector2(-0.215, -0.072), 0.050, "#F3F1E8:needle")
-	# (15) Buttons: black, black, red, black, black.
-	for i in 5:
-		var bx := -0.09 + float(i) * 0.045
-		if i == 2:
-			_cbox(Vector3(0.028, 0.028, 0.014), Vector3(bx, -0.085, 0.008), "#B3161B:cabin_dark")
-		else:
-			_cdisc(Vector3(bx, -0.085, 0.008), 0.014, 0.012, "#151617:cabin_dark")
-	# (16) Brake cylinder pressure, small round.
-	_gauge("bc", Vector2(0.215, -0.068), 0.040,
-			{"v_max": 6.0, "major": 1.0, "minor": 0.5, "caption": "bar",
-			"caption2": "CF"})
-	_needle("bc", Vector2(0.215, -0.068), 0.034, "#E0241B:needle")
+			"caption": "A", "label_every": 2})
+	# The brake gauge has two needles: red brake cylinder over white brake pipe.
+	_needle("bp", Vector2(-0.73, -0.01), 0.068, "#F3F1E8:needle")
+	_needle("bc", Vector2(-0.73, -0.01), 0.060, "#E0241B:needle")
+	_needle("speed", Vector2(-0.40, -0.005), 0.096, "#F6F3EA:needle")
+	_needle("kv", Vector2(-0.99, 0.03), 0.048, "#F3F1E8:needle")
+	_needle("amp", Vector2(0.44, 0.03), 0.048, "#F3F1E8:needle")
+	# Line-speed marker on the speedometer's rim.
+	_pip("limit", Vector2(-0.40, -0.005), 0.103, "#FF8A00:lamp")
 
-	# Bottom ledge, a lighter strip.
-	_cbox(Vector3(CENTRE_W - 0.04, 0.05, 0.008), Vector3(0, -0.165, 0.006), "#4E565D:cabin")
-	# (17) Horn lever: forward high tone, back low tone.
-	_cdisc(Vector3(-0.33, -0.165, 0.012), 0.016, 0.008, METAL)
-	_horn_lever = Node3D.new()
-	_horn_lever.position = Vector3(-0.33, -0.165, 0.014)
-	_console.add_child(_horn_lever)
-	var stem := _box(_horn_lever, Vector3(0.008, 0.008, 0.05), Vector3(0, 0, 0.025), METAL)
-	stem.name = "HornStem"
-	_box(_horn_lever, Vector3(0.016, 0.016, 0.022), Vector3(0, 0, 0.055), "#1A1C1E:cabin_dark")
-	# (18) Red mushroom.
-	_cdisc(Vector3(-0.255, -0.165, 0.012), 0.014, 0.010, "#2A2D30:cabin_dark")
-	_cdisc(Vector3(-0.255, -0.165, 0.024), 0.022, 0.012, "#C8161B:cabin_dark")
-	# (19) Small switches and knobs.
-	for i in 8:
-		var sx := -0.15 + float(i) * 0.06
-		if i % 3 == 1:
-			_cdisc(Vector3(sx, -0.165, 0.016), 0.012, 0.018, "#151617:cabin_dark")
-		else:
-			_cdisc(Vector3(sx, -0.165, 0.011), 0.010, 0.006, METAL)
-			var t := _cbox(Vector3(0.007, 0.007, 0.03), Vector3(sx, -0.158, 0.026),
-					"#151617:cabin_dark")
-			t.rotation_degrees.x = 25.0
+	# Warning lamps along the top edge: traction, brake, doors, pantograph...
+	var lamp_cols := ["#FF2A1A", "#FFB000", "#2EE36B", "#2EE36B", "#4FA8FF",
+			"#FFB000", "#FF2A1A", "#F4F4F4"]
+	for i in lamp_cols.size():
+		var lx := -0.98 + float(i) * 0.07
+		var lamp := _cdisc(Vector3(lx, 0.135, 0.008), 0.013, 0.012,
+				lamp_cols[i] + (":lamp" if i in [2, 3] else ":cabin_dark"))
+		if i in [2, 3]:
+			_door_lamps.append(lamp)
 
-
-## Left wing: the white switch block and the start key, the 3 kV plate, lamps
-## and buttons; the TBL1+ unit stands on top of it.
-func _left_instruments() -> void:
-	var p := _left_panel
-	# (4) Switch block: two rows of seven white rocker switches with a white
-	# legend strip between them.
-	_box(p, Vector3(0.27, 0.15, 0.012), Vector3(0.03, 0.088, 0.006), "#202427:cabin_dark")
-	_box(p, Vector3(0.25, 0.022, 0.004), Vector3(0.03, 0.088, 0.013), "#D8DADB:cabin")
-	for row in [0.135, 0.040]:
-		for i in 7:
-			var sw := _box(p, Vector3(0.022, 0.036, 0.016),
-					Vector3(-0.075 + float(i) * 0.035, float(row), 0.020), "#E4E6E6:cabin")
-			sw.rotation_degrees.x = -10.0
-	# (5) The key that switches the unit on.
-	_cyl_on(p, Vector3(0.235, 0.125, 0.010), 0.024, 0.012, METAL)
-	_cyl_on(p, Vector3(0.235, 0.125, 0.018), 0.012, 0.008, "#151617:cabin_dark")
-	var key := _box(p, Vector3(0.060, 0.012, 0.010), Vector3(0.265, 0.125, 0.026), "#2B2E31:cabin_dark")
-	key.rotation_degrees.z = 8.0
-	# (3) The voltage plate: these are the 3 kV single-voltage units (501-547).
-	_box(p, Vector3(0.13, 0.095, 0.010), Vector3(-0.235, -0.085, 0.006), "#0B0C0D:cabin_dark")
-	var kv := Label3D.new()
-	kv.text = "3 kV"
-	kv.font_size = 128
-	kv.pixel_size = 0.036 / (128.0 * 0.72)
-	kv.modulate = Color(0.95, 0.95, 0.95)
-	kv.outline_modulate = Color(0.95, 0.95, 0.95)
-	kv.outline_size = 8
-	kv.shaded = true
-	kv.double_sided = false
-	kv.layers = layer
-	kv.position = Vector3(-0.235, -0.085, 0.012)
-	p.add_child(kv)
-	# (6) Lamp row: red, a dark legend strip, then red, green, yellow.
-	_box(p, Vector3(0.040, 0.022, 0.008), Vector3(-0.10, -0.030, 0.006), "#9C1A16:cabin_dark")
-	_box(p, Vector3(0.11, 0.016, 0.006), Vector3(-0.015, -0.030, 0.005), "#121314:cabin_dark")
-	var cols := ["#9C1A16", "#1C7A34", "#B88A12"]
-	for i in 3:
-		_box(p, Vector3(0.030, 0.022, 0.008), Vector3(0.07 + float(i) * 0.04, -0.030, 0.006),
-				cols[i] + ":cabin_dark")
-	# (7) Three small white push buttons.
-	for i in 3:
-		_box(p, Vector3(0.034, 0.022, 0.010), Vector3(-0.09 + float(i) * 0.042, -0.085, 0.007),
-				"#D9DBDC:cabin")
-
-
-## Right wing: the warning-lamp field, the air-conditioning knobs and the GSM-R
-## radio.
-func _right_instruments() -> void:
-	var p := _right_panel
-	# (22) Warning lamps. Some are live (see update_instruments); the rest are
-	# drawn unlit in their own colour.
-	var grid := [
-		["R", "R", "R", "-", "W", "W"],
-		["Y", "Y", "Y", "R", "-", "-"],
-		["R", "Y", "W", "R", "Y", "R"],
-		["R", "Y", "R", "Y", "-", "W"],
-	]
-	var hexes := {"R": "#C41E16", "Y": "#E3A514", "W": "#E8E8E2"}
-	_box(p, Vector3(0.20, 0.135, 0.008), Vector3(-0.19, 0.105, 0.005), "#16181A:cabin_dark")
-	for r in grid.size():
-		for k in 6:
-			var code: String = grid[r][k]
-			if code == "-":
-				continue
-			var lamp := _box(p, Vector3(0.024, 0.024, 0.010),
-					Vector3(-0.265 + float(k) * 0.03, 0.150 - float(r) * 0.03, 0.012),
-					_dim(hexes[code]))
-			_warning[Vector2i(k, r)] = {"node": lamp, "hex": hexes[code]}
-	# (21) Air-conditioning knobs.
-	for i in 2:
-		var kx := -0.26 + float(i) * 0.06
-		_cyl_on(p, Vector3(kx, -0.075, 0.008), 0.020, 0.010, "#2A2D30:cabin_dark")
-		_cyl_on(p, Vector3(kx, -0.075, 0.020), 0.013, 0.016, "#151617:cabin_dark")
-	_cyl_on(p, Vector3(-0.17, -0.075, 0.008), 0.006, 0.006, "#2E6FFF:lamp")
-	# (23) GSM-R cab radio: housing, a red LED display, a red call button, the
-	# screen, and soft keys down the left and along the bottom.
-	var gx := 0.135
-	_box(p, Vector3(0.26, 0.33, 0.035), Vector3(gx, -0.005, 0.016), "#1A1D20:cabin_dark")
-	_box(p, Vector3(0.08, 0.026, 0.004), Vector3(gx - 0.05, 0.135, 0.035), "#2A0705:screen")
-	_cyl_on(p, Vector3(gx + 0.085, 0.135, 0.036), 0.020, 0.010, "#7A1010:cabin_dark")
-	_cyl_on(p, Vector3(gx + 0.085, 0.135, 0.042), 0.014, 0.006, "#D21A16:cabin_dark")
-	for i in 6:
-		_box(p, Vector3(0.016, 0.018, 0.008), Vector3(gx - 0.105, 0.075 - float(i) * 0.035, 0.036),
-				"#3A3F44:cabin")
-	for i in 5:
-		_box(p, Vector3(0.022, 0.014, 0.008), Vector3(gx - 0.05 + float(i) * 0.03, -0.150, 0.036),
-				"#3A3F44:cabin")
-	var vp := SubViewport.new()
-	vp.size = Vector2i(320, 400)
-	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
-	var gs := GsmrScreen.new()
-	gs.size = Vector2(320, 400)
-	vp.add_child(gs)
-	add_child(vp)
+	# The DMI, set into the binnacle right of the speedometer and turned a
+	# little towards the driver.
+	var dmi_root := Node3D.new()
+	dmi_root.name = "DMI"
+	dmi_root.position = Vector3(0.10, 0.0, 0.012)
+	dmi_root.rotation_degrees = Vector3(0.0, 12.0, 0.0)
+	_console.add_child(dmi_root)
+	_box(dmi_root, Vector3(0.36, 0.28, 0.035), Vector3(0, 0, 0.0), DARK)
+	_dmi_vp = SubViewport.new()
+	_dmi_vp.size = Vector2i(480, 360)
+	_dmi_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_dmi = DmiDisplay.new()
+	_dmi.size = Vector2(480, 360)
+	_dmi_vp.add_child(_dmi)
+	add_child(_dmi_vp)
 	var scr := MeshInstance3D.new()
 	var q := QuadMesh.new()
-	q.size = Vector2(0.15, 0.19)
+	q.size = Vector2(0.304, 0.228)
 	scr.mesh = q
-	scr.position = Vector3(gx + 0.015, -0.010, 0.0345)
+	scr.position = Vector3(-0.012, 0, 0.0185)
 	scr.layers = layer
 	var sm := StandardMaterial3D.new()
 	sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	sm.albedo_texture = vp.get_texture()
-	sm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	sm.albedo_texture = _dmi_vp.get_texture()
+	sm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	scr.material_override = sm
-	p.add_child(scr)
-	_bake_later(vp, sm)
-
-
-## The TBL1+ receiver unit, a black box standing on top of the left panel,
-## upright and turned towards the driver. Its yellow key is the one pressed to
-## acknowledge a restrictive aspect.
-func _tbl_unit() -> void:
-	var base := Vector3(-0.66, PANEL_TOP.y + 0.058, _front + PANEL_TOP.x + 0.06)
-	var u := Node3D.new()
-	u.name = "TBL1Plus"
-	u.position = base
-	var to_eye := Vector3(EYE_X, base.y, _front + EYE_FROM_FRONT) - base
-	u.rotation.y = atan2(to_eye.x, to_eye.z)
-	add_child(u)
-	_box(u, Vector3(0.24, 0.115, 0.10), Vector3.ZERO, "#141618:cabin_dark")
-	# Top row: a red push button, a round indicator, a small white key.
-	_tbl_red_round = _cyl_on(u, Vector3(-0.065, 0.028, 0.052), 0.014, 0.008, "#8E1512:cabin_dark")
-	_tbl_lamp = _cyl_on(u, Vector3(-0.005, 0.028, 0.052), 0.014, 0.006, "#2B2D2F:cabin_dark")
-	_box(u, Vector3(0.024, 0.020, 0.008), Vector3(0.075, 0.028, 0.052), "#E6E6E6:cabin")
-	# Bottom row: red, yellow (acknowledge), red, blue, white.
-	var keys := ["#B71A14", "#E5B000", "#B71A14", "#1F55C8", "#E6E6E6"]
-	for i in keys.size():
-		var k := _box(u, Vector3(0.032, 0.026, 0.010),
-				Vector3(-0.088 + float(i) * 0.044, -0.024, 0.053), keys[i] + ":cabin_dark")
-		if i == 1:
-			_tbl_ack = k
-
-
-## The combined traction / brake controller, on the desk right of centre, and
-## the reverser on the left.
-func _controller_build() -> void:
-	var base := Vector3(CENTRE_W * 0.5 + 0.03, 1.905, _front + 0.86)
-	_box(self, Vector3(0.13, 0.03, 0.26), base + Vector3(0, 0.015, 0), "#141618:cabin_dark")
-	_box(self, Vector3(0.022, 0.004, 0.22), base + Vector3(0, 0.031, 0), "#050505:cabin_dark")
-	_controller = Node3D.new()
-	_controller.name = "Controller"
-	_controller.position = base + Vector3(0, 0.03, 0)
-	add_child(_controller)
-	_cylinder(_controller, 0.010, 0.16, Vector3(0, 0.08, 0), METAL, Vector3.UP)
-	# Upright grip with a rounded top, as on the MS96.
-	_cylinder(_controller, 0.021, 0.12, Vector3(0, 0.215, 0), "#16181A:cabin_dark", Vector3.UP)
-	_cylinder(_controller, 0.023, 0.012, Vector3(0, 0.278, 0), "#16181A:cabin_dark", Vector3.UP)
-
-	# (9) Reverser (keersleutel): a short lever in a slotted plate. Forward is
-	# away from the driver.
-	var rb := Vector3(-CENTRE_W * 0.5 - 0.20, 1.905, _front + 0.80)
-	_box(self, Vector3(0.07, 0.012, 0.13), rb + Vector3(0, 0.006, 0), "#141618:cabin_dark")
-	_box(self, Vector3(0.012, 0.004, 0.10), rb + Vector3(0, 0.0125, 0), "#050505:cabin_dark")
-	_reverser = Node3D.new()
-	_reverser.name = "Reverser"
-	_reverser.position = rb + Vector3(0, 0.012, 0)
-	add_child(_reverser)
-	_cylinder(_reverser, 0.006, 0.06, Vector3(0, 0.03, 0), METAL, Vector3.UP)
-	_box(_reverser, Vector3(0.022, 0.03, 0.022), Vector3(0, 0.07, 0), "#16181A:cabin_dark")
-	_reverser.rotation_degrees.x = -22.0
-
-	# (8) The teal mushroom on the desk, lower left.
-	_cylinder(self, 0.022, 0.03, Vector3(-0.98, 1.92, _front + 0.97), "#2A2D30:cabin", Vector3.UP)
-	_cylinder(self, 0.036, 0.025, Vector3(-0.98, 1.945, _front + 0.97), "#1E9FA0:cabin", Vector3.UP)
+	dmi_root.add_child(scr)
+	for i in 4:
+		_box(dmi_root, Vector3(0.020, 0.034, 0.010),
+				Vector3(0.160, 0.08 - float(i) * 0.05, 0.020), "#3A3F44:cabin")
 
 
 ## A gauge on the console: bezel, printed face, glass, hub.
-func _gauge(key: String, at: Vector2, r: float, spec: Dictionary,
-		square := false) -> void:
-	if square:
-		_cbox(Vector3(r * 2.0 + 0.022, r * 2.0 + 0.022, 0.012),
-				Vector3(at.x, at.y, 0.006), "#1B1E21:cabin")
-	else:
-		_cdisc(Vector3(at.x, at.y, 0.006), r + 0.012, 0.014, METAL)
-		_cdisc(Vector3(at.x, at.y, 0.012), r + 0.004, 0.004, "#0A0B0C:cabin_dark")
+func _gauge(key: String, at: Vector2, r: float, spec: Dictionary) -> void:
+	_cdisc(Vector3(at.x, at.y, 0.006), r + 0.012, 0.014, METAL)
+	_cdisc(Vector3(at.x, at.y, 0.012), r + 0.004, 0.004, "#0A0B0C:cabin_dark")
 	var face := MeshInstance3D.new()
 	var q := QuadMesh.new()
 	q.size = Vector2(r * 2.0, r * 2.0)
 	face.mesh = q
-	face.position = Vector3(at.x, at.y, 0.016)
+	face.position = Vector3(at.x, at.y, 0.0145)
 	face.layers = layer
 	face.material_override = _dial_material(key, 512 if key == "speed" else 256,
 			spec)
@@ -620,10 +397,7 @@ func _dial_material(key: String, px: int, spec: Dictionary) -> Material:
 	add_child(vp)
 	var m := StandardMaterial3D.new()
 	m.albedo_texture = vp.get_texture()
-	# Matt: a glossy face mirrors the sky at the driver's viewing angle and the
-	# figures disappear in the glare.
-	m.roughness = 0.85
-	m.metallic_specular = 0.08
+	m.roughness = 0.35
 	m.emission_enabled = true
 	m.emission_texture = vp.get_texture()
 	m.emission_energy_multiplier = 0.35
@@ -652,9 +426,76 @@ func _bake_later(vp: SubViewport, m: StandardMaterial3D) -> void:
 	vp.queue_free()
 
 
-## An unlit lamp: its own colour, much darker.
-static func _dim(hex: String) -> String:
-	return Color(hex).darkened(0.62).to_html(false).insert(0, "#") + ":cabin_dark"
+## The right-hand desk: DMI, buttons, radio, emergency button.
+func _right_desk() -> void:
+	var prof := PackedVector2Array([
+		Vector2(0.36, 1.92),
+		Vector2(0.74, 1.89),
+		Vector2(0.76, 1.915),
+		Vector2(0.56, 2.07),
+		Vector2(0.42, 2.09),
+		Vector2(0.36, 2.02),
+	])
+	add_child(_extrude(prof, 0.58, 1.30, BINNACLE))
+
+	# Button strip on the raked face: doors left, doors right, horn.
+	var face_root := Node3D.new()
+	var c := Vector2(0.76, 1.915)
+	var d := Vector2(0.56, 2.07)
+	var up := Vector3(0, d.y - c.y, d.x - c.x).normalized()
+	face_root.transform = Transform3D(Basis(Vector3.RIGHT, up,
+			Vector3.RIGHT.cross(up)), Vector3(0, (c.y + d.y) * 0.5,
+			_front + (c.x + d.x) * 0.5))
+	add_child(face_root)
+	var btns := [["#2EE36B", 0.95], ["#2EE36B", 1.04], ["#FFFFFF", 1.14],
+			["#FFB000", 1.23]]
+	# TBL1+ panel: a small black box with its acknowledge button and lamps.
+	_box(face_root, Vector3(0.20, 0.13, 0.03), Vector3(0.74, -0.005, 0.016), DARK)
+	for i in 3:
+		_cyl_on(face_root, Vector3(0.68 + float(i) * 0.04, 0.035, 0.034), 0.011,
+				0.01, ["#FFB000:lamp", "#1A1A1A:cabin_dark", "#2E6FFF:lamp"][i])
+	_cyl_on(face_root, Vector3(0.80, -0.02, 0.034), 0.026, 0.02, "#E8C21A:cabin_dark")
+	_cyl_on(face_root, Vector3(0.80, -0.02, 0.046), 0.019, 0.006, "#FFE14A:cabin_dark")
+	for b in btns:
+		_cyl_on(face_root, Vector3(float(b[1]), -0.02, 0.012), 0.024, 0.02,
+				METAL)
+		_cyl_on(face_root, Vector3(float(b[1]), -0.02, 0.026), 0.019, 0.012,
+				str(b[0]) + ":cabin_dark")
+
+	# Emergency mushroom on the desk top, right of the DMI.
+	_cylinder(self, 0.035, 0.05, Vector3(1.02, 1.915, _front + 0.86),
+			"#D7C21C:cabin", Vector3.UP)
+	_cylinder(self, 0.045, 0.035, Vector3(1.02, 1.955, _front + 0.86),
+			"#C8161B:cabin_dark", Vector3.UP)
+	# Cab radio (GSM-R) handset cradle, left on the dash under the glass.
+	_box(self, Vector3(0.26, 0.11, 0.16), Vector3(0.92, 2.04, _front + 0.44),
+			"#25292D:cabin")
+	_box(self, Vector3(0.12, 0.05, 0.005), Vector3(0.88, 2.07, _front + 0.523),
+			"#2E5E8E:screen")
+	# Timetable / tablet holder on the left desk wing.
+	var tab := _box(self, Vector3(0.24, 0.17, 0.012),
+			Vector3(-0.98, 1.98, _front + 0.98), "#16181A:cabin_dark")
+	tab.rotation_degrees.x = -62.0
+
+
+## The combined traction / brake controller, left of the driver.
+func _controller_build() -> void:
+	var base := Vector3(-0.92, 1.89, _front + 0.88)
+	_box(self, Vector3(0.14, 0.05, 0.26), base + Vector3(0, 0.02, 0), DARK)
+	# The gate: a slot in the base the lever runs along.
+	_box(self, Vector3(0.025, 0.006, 0.22), base + Vector3(0, 0.048, 0),
+			"#050505:cabin_dark")
+	_controller = Node3D.new()
+	_controller.name = "Controller"
+	_controller.position = base + Vector3(0, 0.04, 0)
+	add_child(_controller)
+	_cylinder(_controller, 0.011, 0.20, Vector3(0, 0.10, 0), METAL, Vector3.UP)
+	# T-handle grip.
+	_cylinder(_controller, 0.015, 0.085, Vector3(0, 0.205, 0), "#1A1C1E:cabin_dark",
+			Vector3(1, 0, 0))
+	# Dead-man / vigilance button on top of the grip.
+	_cylinder(_controller, 0.013, 0.012, Vector3(0.05, 0.215, 0), "#C8C8C8:cabin",
+			Vector3(1, 0, 0))
 
 
 ## The wipers, outside the glass, seen from inside.
@@ -716,24 +557,21 @@ func set_darkness(darkness: float) -> void:
 ## simulated pneumatically: 5.0 bar pipe released, a 1.5 bar drop at full
 ## service and venting on emergency, and cylinder pressure proportional to the
 ## demand up to 3.8 bar. ESTIMATED, typical of the class.
-func update_instruments(kmh: float, _limit_kmh: float, power: int, brake: float,
+func update_instruments(kmh: float, limit_kmh: float, power: int, brake: float,
 		emergency: bool, traction_n: float, v_ms: float, doors_open: bool,
-		_clock: String, _tgt_kmh := -1.0, _tgt_dist := -1.0, _sys := "TBL1+",
-		_msg := "", ack_pending := false, tbl_fu := false, horn := 0) -> void:
+		clock: String, tgt_kmh := -1.0, tgt_dist := -1.0, sys := "ETCS",
+		msg := "") -> void:
 	if _console == null:
 		return
 	var bp := 0.0 if emergency else 5.0 - 1.5 * brake
 	var bc := 3.8 if emergency else 3.8 * brake
 	var amps := traction_n * maxf(v_ms, 1.5) / 3000.0 * (1.0 if power > 0 else 0.0)
-	_set_needle("speed", kmh, 0.0, 170.0)
+	_set_needle("speed", kmh, 0.0, 160.0)
+	_set_needle("limit", limit_kmh, 0.0, 160.0)
 	_set_needle("bp", bp, 0.0, 10.0)
-	_set_needle("bc", bc, 0.0, 6.0)
+	_set_needle("bc", bc, 0.0, 10.0)
 	_set_needle("kv", 3.25, 0.0, 4.0)
 	_set_needle("amp", clampf(amps, -1000.0, 1000.0), -1000.0, 1000.0)
-	if _notch_label != null:
-		var txt := str(power)
-		if _notch_label.text != txt:
-			_notch_label.text = txt
 	if _controller != null:
 		# As on the MS96: push the handle forward (away from the driver) for
 		# traction, P7 all the way forward; pull it back for the brake, EB
@@ -747,42 +585,10 @@ func update_instruments(kmh: float, _limit_kmh: float, power: int, brake: float,
 		else:
 			ang = 30.0 * brake
 		_controller.rotation_degrees.x = ang
-	if _horn_lever != null:
-		_horn_lever.rotation_degrees.x = -25.0 * float(horn)
-	# TBL1+ unit: the yellow key flashes while an acknowledgement is due, the
-	# red button lights after an emergency intervention.
-	var blink := fmod(Time.get_ticks_msec() / 1000.0, 0.6) < 0.35
-	_set_lamp(_tbl_ack, ack_pending and blink, "#FFC21A", "#E5B000")
-	_set_lamp(_tbl_lamp, ack_pending, "#FFB000", "#2B2D2F")
-	_set_lamp(_tbl_red_round, tbl_fu, "#FF2A1A", "#8E1512")
-	# Warning lamps: pantograph up (always, the unit is energised), brakes
-	# applied once there is pressure in the cylinders, doors released.
-	_set_warning(Vector2i(0, 1), true)
-	_set_warning(Vector2i(0, 0), bc > 0.3)
-	_set_warning(Vector2i(3, 1), doors_open)
-	_set_warning(Vector2i(2, 2), emergency)
-
-
-func _set_lamp(mi: MeshInstance3D, on: bool, lit: String, unlit: String) -> void:
-	if mi == null:
-		return
-	var key := lit if on else unlit
-	if mi.get_meta("lamp", "") == key:
-		return
-	mi.set_meta("lamp", key)
-	mi.material_override = _mat(lit + ":lamp") if on else _mat(unlit + ":cabin_dark")
-
-
-func _set_warning(cell: Vector2i, on: bool) -> void:
-	var w: Dictionary = _warning.get(cell, {})
-	if w.is_empty():
-		return
-	var mi: MeshInstance3D = w["node"]
-	var key := "on" if on else "off"
-	if mi.get_meta("lamp", "") == key:
-		return
-	mi.set_meta("lamp", key)
-	mi.material_override = _mat(str(w["hex"]) + ":lamp") if on else _mat(_dim(str(w["hex"])))
+	for l in _door_lamps:
+		l.material_override = _lamp_on if doors_open else _lamp_off
+	if _dmi != null:
+		_dmi.set_state(kmh, limit_kmh, tgt_kmh, tgt_dist, clock, sys, msg)
 
 
 func _set_needle(key: String, v: float, v_min: float, v_max: float) -> void:
