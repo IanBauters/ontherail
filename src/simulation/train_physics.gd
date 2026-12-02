@@ -356,11 +356,13 @@ func step(dt: float, track: TrackData) -> void:
 		acceleration = 0.0
 	v_new = minf(v_new, v_max)
 
-	# Line speed is a hard ceiling. Without this a step-7 train on a downhill
-	# runs past the limit and the speed profile becomes decorative.
+	# The line speed caps what traction can add: a train cannot power past the
+	# limit. It does not take speed away - entering a slower zone too fast is
+	# the driver's mistake to brake for, not something the track undoes in a
+	# single frame (the zones are steps of 10 km/h and more, as on the boards).
 	var line_limit := track.speed_limit_at(s)
-	if v_new > line_limit:
-		v_new = line_limit
+	if v_new > line_limit and v_new > v:
+		v_new = maxf(v, line_limit)
 		if acceleration > 0.0:
 			acceleration = 0.0
 

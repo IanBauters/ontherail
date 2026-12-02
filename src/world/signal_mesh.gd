@@ -158,7 +158,7 @@ func _build_signal(sig: SignalPlan.TrackSignal, track: TrackData, parent: Node3D
 
 
 ## A flat polygon (in the panel's x/y plane) given thickness along +z.
-func _slab(frame: Transform3D, poly: PackedVector2Array, z0: float,
+static func _slab(frame: Transform3D, poly: PackedVector2Array, z0: float,
 		depth: float, mat: Material, label: String) -> MeshInstance3D:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)

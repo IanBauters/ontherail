@@ -50,6 +50,10 @@ var chainage := PackedFloat32Array()
 var grade := PackedFloat32Array()
 var curvature := PackedFloat32Array()
 var speed_limit := PackedFloat32Array()
+## Where the stepped line speed changes, and the speed from there (m/s), in
+## chainage order. Filled by SpeedSignage; empty on test tracks.
+var limit_change_s := PackedFloat32Array()
+var limit_change_v := PackedFloat32Array()
 
 var sample_count := 0
 var spacing := 5.0
@@ -350,6 +354,28 @@ func curvature_at(s: float) -> float:
 func speed_limit_at(s: float) -> float:
 	var r := _index_for(clamp_s(s))
 	return lerpf(speed_limit[r[0]], speed_limit[r[0] + 1], r[1])
+
+
+## The highest speed a train at `s` running in `dir` may have now and still
+## brake to every lower zone ahead with `decel`. What a driver does with the
+## announcement boards; used by the AI trains.
+func braking_ceiling(s: float, dir: int, decel: float, horizon := 2500.0) -> float:
+	var v := speed_limit_at(s)
+	var n := limit_change_s.size()
+	for k in n:
+		# Entering zone k: at its start going forward, at the start of zone
+		# k+1 (its far end) going backward.
+		var edge := limit_change_s[k]
+		var zone_v := limit_change_v[k]
+		if dir < 0:
+			if k == 0:
+				continue
+			zone_v = limit_change_v[k - 1]
+		var d := float(dir) * (edge - s)
+		if d <= 0.0 or d > horizon:
+			continue
+		v = minf(v, sqrt(zone_v * zone_v + 2.0 * decel * d))
+	return v
 
 
 ## Next speed restriction lower than the current one, as {s, limit} or {}.

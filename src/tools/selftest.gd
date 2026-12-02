@@ -25,6 +25,7 @@ static func run(track: TrackData, config: TrainConfig, physics: TrainPhysics) ->
 	_test_geometry_sane(track)
 	_test_gradient_sane(track)
 	_test_speed_profile(track)
+	_test_speed_boards(track)
 	_test_stations_on_route(track)
 	_test_double_track(track)
 	_test_traction_steps(config)
@@ -129,6 +130,42 @@ static func _test_gradient_sane(track: TrackData) -> void:
 	# Belgian main lines rarely exceed 2%; anything above 3.5% is a data error.
 	_check("no impossible gradients", worst < 0.035,
 			"max %.2f%%" % (worst * 100.0))
+
+
+## Belgian line-speed boards: zones in tens of km/h, every slower zone
+## announced in time and marked where it starts, and the limit the train is
+## held to equal to the figure on the boards.
+static func _test_speed_boards(track: TrackData) -> void:
+	var t := TrackData.new()
+	t.load_route("res://routes/kortrijk-deinze")
+	var sg := SpeedSignage.apply(t)
+	var tens := true
+	for z in sg.zones:
+		tens = tens and int(z["kmh"]) % 10 == 0
+	_check("speed zones are in tens of km/h", tens and not sg.zones.is_empty(),
+			"%d zones" % sg.zones.size())
+	var ok := true
+	var why := ""
+	for dir in [1, -1]:
+		var bs := sg.boards(dir, t.length)
+		for k in bs.size():
+			var b: Dictionary = bs[k]
+			if b["kind"] == "origin" and k > 0:
+				# The announcement for it, if the route reaches back that far,
+				# stands before it in travel order at braking distance.
+				var prev: Dictionary = bs[k - 1]
+				if prev["kind"] == "announce" and float(dir) * (float(b["s"]) - float(prev["s"])) < 290.0:
+					ok = false
+					why = "announce too close at %.0f" % float(b["s"])
+			var probe := float(b["s"]) + float(dir) * 20.0
+			if b["kind"] != "announce" and absf(t.speed_limit_at(probe) * 3.6 - float(b["kmh"])) > 0.5:
+				ok = false
+				why = "%s %d at %.0f vs limit %.0f" % [b["kind"], b["kmh"], b["s"],
+						t.speed_limit_at(probe) * 3.6]
+	_check("boards agree with the enforced limit", ok, why)
+	var ceiling := t.braking_ceiling(300.0, 1, 0.45) * 3.6
+	_check("AI brakes ahead of a slower zone", ceiling < 120.0 and ceiling >= 90.0,
+			"%.0f km/h 185 m before the 90 zone" % ceiling)
 
 
 static func _test_speed_profile(track: TrackData) -> void:

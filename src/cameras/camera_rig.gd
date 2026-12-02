@@ -72,9 +72,9 @@ func build(visual: TrainVisual) -> void:
 	# 50 degrees vertical is 78 across - still wider than a photograph, which
 	# is what a driving view wants, but close to what the eye accepts. Narrower
 	# than about 44 and the cab becomes a corridor.
-	# Pitched further down than a driver's head would be, as Hmmsim does, so
-	# the desk and its instruments sit in the bottom third of the frame.
-	cab.rotation_degrees.x = -12.0
+	# Pitched well down, as Hmmsim does: the windscreen takes the top 30% of
+	# the frame and the desk and its instruments the other 70%.
+	cab.rotation_degrees.x = -21.0
 	cab.fov = 54.0
 
 	# Exterior views: a three-quarter shot of each driving end, close enough

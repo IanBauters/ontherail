@@ -2,14 +2,14 @@ class_name DrivingHud
 extends CanvasLayer
 ## Driving information, kept to what a driver needs and nothing more.
 ##
-## Layout follows Hmmsim 2 on iPad:
+## Layout follows Hmmsim on a phone, with no text strip at the top:
 ##
-##   top strip     door release, camera, emergency - the controls a driver
-##                 touches once or twice a trip, out of the way of the handles
-##   top left      next stop and how far it is
-##   top centre    the next speed restriction, *before* the train reaches it
-##   bottom centre current speed and the permitted speed above it
-##   left / right  the power and brake handles (DriveControls)
+##   top left      the two door keys (left / right release)
+##   left column   horn and the TBL1+ acknowledge key
+##   top right     camera and pause
+##   top centre    the stop marker, only on the approach to a booked stop
+##   bottom centre speed and limit, exterior views only (the cab has dials)
+##   right edge    the master controller (DriveControls)
 ##
 ## Everything is placed with explicit anchors and offsets. Setting `position`
 ## after an anchor preset silently does nothing in Godot 4, which is how the
@@ -53,8 +53,8 @@ var _grade_label: Label
 var _camera_button: Button
 var _emergency_button: Button
 var _horn_button: Button
-var _door_left_button: Button
-var _door_right_button: Button
+var _door_left_button: DoorKey
+var _door_right_button: DoorKey
 var _stop_banner: Label
 var _message_label: Label
 var _prot_label: Label
@@ -83,81 +83,53 @@ func build() -> void:
 	# the top is one slim strip of information.
 	var right_gutter := DriveControls.WIDTH + DriveControls.MARGIN * 2.0
 
-	# --- left column: horn, acknowledge, doors -------------------------------
+	# --- doors, top left: Hmmsim's two keys, left and right release ----------
+	# White when closed, amber when released; the chevron outside each key
+	# says which side it opens.
 	var bx := 10.0
+	_door_left_button = DoorKey.new()
+	_door_left_button.left_side = true
+	_place(_door_left_button, 0.0, 0.0, bx, 10, DoorKey.W, DoorKey.H)
+	root.add_child(_door_left_button)
+	_door_left_button.pressed.connect(func() -> void: _toggle_doors(true, not _door_left))
+	_door_right_button = DoorKey.new()
+	_door_right_button.left_side = false
+	_place(_door_right_button, 0.0, 0.0, bx + DoorKey.W + 6, 10, DoorKey.W, DoorKey.H)
+	root.add_child(_door_right_button)
+	_door_right_button.pressed.connect(func() -> void: _toggle_doors(false, not _door_right))
+
+	# --- left column below: horn, acknowledge --------------------------------
 	var bw := 128.0
 	var bh := 86.0
 	_horn_button = _button(root, "HORN", bw, bh, COL_TEXT)
-	_place(_horn_button, 0.0, 0.0, bx, 66, bw, bh)
+	_place(_horn_button, 0.0, 0.0, bx, 112, bw, bh)
 	_horn_button.pressed.connect(func() -> void: horn_pressed.emit())
 
 	_ack_button = _button(root, "ACK", bw, bh, COL_WARN)
-	_place(_ack_button, 0.0, 0.0, bx, 66 + (bh + 10) * 1, bw, bh)
+	_place(_ack_button, 0.0, 0.0, bx, 112 + bh + 10, bw, bh)
 	# The acknowledgement is a hold-and-release gesture on the real equipment,
 	# not a tap: button_down and button_up are the two halves of it.
 	_ack_button.button_down.connect(func() -> void: acknowledge.emit(true))
 	_ack_button.button_up.connect(func() -> void: acknowledge.emit(false))
 
-	_door_left_button = _button(root, "◀ DOORS", bw, bh, COL_TEXT)
-	_place(_door_left_button, 0.0, 1.0, bx, -(bh + 10) * 2, bw, bh)
-	_door_left_button.pressed.connect(func() -> void: _toggle_doors(true, not _door_left))
-
-	_door_right_button = _button(root, "DOORS ▶", bw, bh, COL_TEXT)
-	_place(_door_right_button, 0.0, 1.0, bx, -(bh + 10), bw, bh)
-	_door_right_button.pressed.connect(func() -> void: _toggle_doors(false, not _door_right))
-
-	# --- top strip: next stop | signal & protection | clock, camera, pause ----
-	var top := _panel(root)
-	top.anchor_left = 0.0
-	top.anchor_right = 1.0
-	top.offset_left = bx
-	top.offset_right = -right_gutter
-	top.offset_top = 8
-	top.offset_bottom = 58
-
-	_station_label = _label(top, "", 22, COL_TEXT)
-	_place(_station_label, 0.0, 0.0, 12, 2, 330, 26)
-	_distance_label = _label(top, "", 18, COL_DIM)
-	_place(_distance_label, 0.0, 0.0, 12, 26, 330, 22)
-
-	_prot_label = _label(top, "TBL1+", 20, COL_OK)
-	_place(_prot_label, 0.5, 0.0, -230, 2, 380, 26)
-	_prot_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_next_limit_label = _label(top, "", 18, COL_DIM)
-	_place(_next_limit_label, 0.5, 0.0, -230, 26, 380, 22)
-	_next_limit_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-
-	_time_label = _label(top, "", 24, COL_TEXT)
-	_place(_time_label, 1.0, 0.0, -268, 10, 80, 30)
-	_time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-
-	_camera_button = _button(top, "Cab", 96, 42, COL_TEXT)
-	_place(_camera_button, 1.0, 0.0, -180, 4, 96, 42)
+	# --- top right: camera and pause. No text strip: the cab has its own
+	# clock, speedometer and DMI, and the line has its boards. ---------------
+	_camera_button = _button(root, "Cab", 96, 56, COL_TEXT)
+	_place(_camera_button, 1.0, 0.0, -right_gutter - 96 - 8 - 70 - 8, 10, 96, 56)
 	_camera_button.pressed.connect(func() -> void: camera_requested.emit())
 
-	var pause := _button(top, "II", 70, 42, COL_TEXT)
-	_place(pause, 1.0, 0.0, -78, 4, 70, 42)
+	var pause := _button(root, "II", 70, 56, COL_TEXT)
+	_place(pause, 1.0, 0.0, -right_gutter - 70 - 8, 10, 70, 56)
 	pause.pressed.connect(func() -> void: pause_requested.emit())
-
-	# Gradient is shown in the stop panel line on the assist level only; kept
-	# as a label so the difficulty setting can hide it.
-	_grade_label = _label(root, "", 18, COL_DIM)
-	_place(_grade_label, 0.0, 0.0, bx + bw + 14, 66, 300, 24)
-
-	# Aspect explanation, assist level only.
-	_explain_label = _label(root, "", 18, COL_DIM)
-	_place(_explain_label, 0.5, 0.0, -300, 64, 600, 26)
-	_explain_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_explain_label.visible = false
 
 	# --- stop marker, Hmmsim-style: distance to the stop mark ----------------
 	_stop_banner = _label(root, "", 30, COL_WARN)
-	_place(_stop_banner, 0.5, 0.0, -340, 96, 600, 40)
+	_place(_stop_banner, 0.5, 0.0, -340, 18, 600, 40)
 	_stop_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	# --- transient message, centre --------------------------------------------
 	_message_label = _label(root, "", 26, COL_WARN)
-	_place(_message_label, 0.5, 0.0, -340, 140, 600, 36)
+	_place(_message_label, 0.5, 0.0, -340, 64, 600, 36)
 	_message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	# --- speed, bottom centre: exterior views only (the cab has its dials) ----
@@ -275,17 +247,17 @@ func set_door_state(left: bool, right: bool) -> void:
 
 
 func _refresh_door_buttons() -> void:
-	if _door_left_button:
-		_door_left_button.text = "◀ OPEN" if _door_left else "◀ DOORS"
-		_door_left_button.modulate = Color(1.4, 1.4, 1.4) if _door_left else Color.WHITE
-	if _door_right_button:
-		_door_right_button.text = "OPEN ▶" if _door_right else "DOORS ▶"
-		_door_right_button.modulate = Color(1.4, 1.4, 1.4) if _door_right else Color.WHITE
+	if _door_left_button and _door_left_button.open != _door_left:
+		_door_left_button.open = _door_left
+		_door_left_button.queue_redraw()
+	if _door_right_button and _door_right_button.open != _door_right:
+		_door_right_button.open = _door_right
+		_door_right_button.queue_redraw()
 
 
 # --- per-frame update -------------------------------------------------------
 
-func update_from(physics: TrainPhysics, track: TrackData, clock_text: String) -> void:
+func update_from(physics: TrainPhysics, track: TrackData, _clock_text: String) -> void:
 	var kmh := physics.speed_kmh()
 	_speed_label.text = "%d" % int(round(kmh))
 
@@ -294,55 +266,25 @@ func update_from(physics: TrainPhysics, track: TrackData, clock_text: String) ->
 	var over := kmh > limit + 0.5
 	_limit_label.add_theme_color_override("font_color", COL_DANGER if over else COL_OK)
 
-	var nxt := track.next_restriction(physics.s)
-	if nxt.is_empty():
-		_next_limit_label.text = "next restriction  --"
-		_next_limit_label.add_theme_color_override("font_color", COL_DIM)
-	else:
-		var d := (float(nxt["s"]) - physics.s) / 1000.0
-		_next_limit_label.text = "next  %d km/h  in %.1f km" % [
-			int(round(float(nxt["limit"]) * 3.6)), d]
-		_next_limit_label.add_theme_color_override(
-				"font_color", COL_WARN if d < 1.5 else COL_DIM)
-
-	var st := track.next_station(physics.s)
-	if st.is_empty():
-		_station_label.text = "End of route"
-		_distance_label.text = ""
-		_stop_banner.text = ""
-	else:
+	# Stop marker, Hmmsim-style: only on the last few hundred metres into a
+	# booked stop, counting down to the stop mark and green inside the +/- 2 m
+	# window where the doors may be released.
+	_stop_banner.text = ""
+	var st := track.next_station(physics.s - 30.0)
+	if not st.is_empty():
 		var name := str(st["name"])
 		var rem := float(st["s"]) - physics.s
 		var calls := service.is_empty() or Timetable.arrival_at(service, name) >= 0.0
-		_station_label.text = name if calls else name + "  (pass)"
-		var timing := _arrival_for(name)
-		var arr := Timetable.arrival_at(service, name)
-		if arr >= 0.0 and clock_s >= 0.0 and clock_s > arr + 30.0:
-			timing += "  +%d min" % int(ceil((clock_s - arr) / 60.0))
-		_distance_label.text = "%.1f km  ·  %s" % [maxf(rem, 0.0) / 1000.0,
-				("arr " + timing) if calls else "no stop"]
-		# The stop marker is posted at the platform end, so the countdown only
-		# appears on the approach - a permanent banner would be noise.
-		# Stop marker, Hmmsim-style: count down to the stop mark, and turn
-		# green inside the +/- 2 m window where the doors may be released.
 		if calls and _wants("show_stop_countdown") and rem < 600.0 and rem > -30.0:
 			if absf(rem) <= 2.0:
-				_stop_banner.text = "%s   STOP  ✓  %+.1f m" % [name.to_upper(), -rem]
+				_stop_banner.text = "STOP  ✓  %+.1f m" % -rem
 				_stop_banner.add_theme_color_override("font_color", COL_OK)
 			elif rem < 0.0:
-				_stop_banner.text = "%s   overshot  %d m" % [name.to_upper(), int(round(-rem))]
+				_stop_banner.text = "overshot  %d m" % int(round(-rem))
 				_stop_banner.add_theme_color_override("font_color", COL_DANGER)
 			else:
-				_stop_banner.text = "%s   stop in  %d m" % [name.to_upper(), int(round(rem))]
+				_stop_banner.text = "stop  %d m" % int(round(rem))
 				_stop_banner.add_theme_color_override("font_color", COL_WARN)
-		else:
-			_stop_banner.text = ""
-
-	var g := track.grade_at(physics.s)
-	_grade_label.text = "gradient %+.1f %%   ·   %.1f km driven" % [
-		g * 100.0, physics.distance_travelled / 1000.0]
-
-	_time_label.text = clock_text
 
 	set_door_state(physics.door_left_open, physics.door_right_open)
 
@@ -385,58 +327,19 @@ func _wants(key: String, fallback := true) -> bool:
 ## The colours follow the cab-lamp convention: green when the system is passive,
 ## amber when it is asking the driver for something, red when it has
 ## intervened. A driver should read this without reading the words.
-func update_protection(protection: Protection, plan: SignalPlan) -> void:
-	if protection == null or _prot_label == null:
+func update_protection(protection: Protection, _plan: SignalPlan) -> void:
+	# No status text any more: the ACK key itself asks. It blinks amber while
+	# TBL1+ waits for the acknowledgement and turns red after an intervention.
+	if protection == null or _ack_button == null:
 		return
-	var text := protection.state_text()
-	var colour := COL_OK
+	var tint := Color.WHITE
 	if protection.mode == Protection.Mode.TBL1PLUS:
 		if protection.tbl_state == "FU":
-			colour = COL_DANGER
-			text = "TBL1+  FU  -  BRAKE"
+			tint = Color(1.6, 0.55, 0.5)
 		elif protection.ack_pending:
-			colour = COL_WARN
-			text = "TBL1+  ACK  %.1f s" % maxf(protection.ack_timer, 0.0)
-		elif protection.tbl_state == "CVR":
-			colour = COL_WARN
-			text = "TBL1+  V<40"
-	elif protection.mode == Protection.Mode.ETCS:
-		match protection.intervention:
-			"ebi", "sbi", "warning":
-				colour = COL_DANGER if protection.intervention == "ebi" else COL_WARN
-			_:
-				colour = COL_OK
-	else:
-		colour = COL_DIM
-		text = "no protection"
-
-	# The next signal's aspect is the most useful reading in the cab: a red
-	# ahead means start braking now, not at the signal. On the real level the
-	# distance is withheld, which is the difference between reading the line and
-	# reading a number.
-	#
-	# These are two independent questions, not one either/or: the assist level
-	# shows the distance *and* the explanation, the standard level shows only the
-	# distance, the real level shows neither. Written as if/elif, the assist
-	# level's explanation could never appear, because the distance branch always
-	# won first.
-	if plan != null:
-		var sig := plan.next_signal(protection_chainage)
-		if sig != null:
-			if _wants("show_signal_distance"):
-				text += "   ·   %.0f m %s" % [sig.s - protection_chainage,
-						_short_aspect(sig.aspect)]
-			if _wants("explain_aspects", false):
-				_explain_label.text = _explain_aspect(sig.aspect)
-				_explain_label.visible = true
-			else:
-				_explain_label.visible = false
-		else:
-			_explain_label.visible = false
-	else:
-		_explain_label.visible = false
-	_prot_label.text = text
-	_prot_label.add_theme_color_override("font_color", colour)
+			var on := fmod(Time.get_ticks_msec() / 1000.0, 0.6) < 0.35
+			tint = Color(1.8, 1.5, 0.6) if on else Color(1.0, 0.9, 0.7)
+	_ack_button.modulate = tint
 
 
 ## What an aspect asks of the driver, in words. Only shown on the assist level,
@@ -479,3 +382,60 @@ func _arrival_for(station_name: String) -> String:
 	# The booked arrival from the real timetable; never an invented time.
 	var arr := Timetable.arrival_at(service, station_name)
 	return Timetable.hhmm(arr) if arr >= 0.0 else "--:--"
+
+
+## A Hmmsim-style door key: a rounded square with two outward arrows, white
+## when the doors on that side are closed and amber when they are released,
+## and a chevron outside it pointing to the side it serves.
+class DoorKey extends Button:
+	const KEY := 76.0
+	const CHEVRON := 30.0
+	const W := KEY + CHEVRON
+	const H := KEY
+	var left_side := true
+	var open := false
+
+	func _init() -> void:
+		focus_mode = Control.FOCUS_NONE
+		flat = true
+		custom_minimum_size = Vector2(W, H)
+		var empty := StyleBoxEmpty.new()
+		for k in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+			add_theme_stylebox_override(k, empty)
+		button_down.connect(queue_redraw)
+		button_up.connect(queue_redraw)
+
+	func _draw() -> void:
+		var face := Color(1.0, 0.78, 0.18) if open else Color(0.97, 0.97, 0.97)
+		var ink := Color(0.45, 0.34, 0.05) if open else Color(0.30, 0.30, 0.30)
+		if is_pressed():
+			face = face.darkened(0.25)
+		var kx := CHEVRON if left_side else 0.0
+		var r := Rect2(kx, 0.0, KEY, KEY)
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = face
+		sb.set_corner_radius_all(6)
+		sb.shadow_color = Color(0, 0, 0, 0.35)
+		sb.shadow_size = 3
+		draw_style_box(sb, r)
+		# Two small arrows pointing apart: doors sliding open.
+		var c := r.get_center()
+		var a := 9.0
+		var g := 4.0
+		draw_colored_polygon(PackedVector2Array([c + Vector2(-g, -a),
+				c + Vector2(-g, a), c + Vector2(-g - a * 1.1, 0.0)]), ink)
+		draw_colored_polygon(PackedVector2Array([c + Vector2(g, -a),
+				c + Vector2(g, a), c + Vector2(g + a * 1.1, 0.0)]), ink)
+		# Chevron outside the key, in the key's colour.
+		var cy := KEY * 0.5
+		var ch := 13.0
+		var cw := 9.0
+		var cxp := CHEVRON * 0.5 if left_side else KEY + CHEVRON * 0.5
+		var pts: PackedVector2Array
+		if left_side:
+			pts = PackedVector2Array([Vector2(cxp + cw * 0.5, cy - ch),
+					Vector2(cxp - cw * 0.5, cy), Vector2(cxp + cw * 0.5, cy + ch)])
+		else:
+			pts = PackedVector2Array([Vector2(cxp - cw * 0.5, cy - ch),
+					Vector2(cxp + cw * 0.5, cy), Vector2(cxp - cw * 0.5, cy + ch)])
+		draw_polyline(pts, face, 5.0, true)

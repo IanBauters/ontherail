@@ -190,7 +190,8 @@ func _step_one(t: Train, dt: float) -> void:
 		t.held_for = "terminated"
 		return
 
-	var vmax := track.speed_limit_at(t.s)
+	# Brake for a slower zone from its announcement board, as a driver does.
+	var vmax := track.braking_ceiling(t.s, t.dir, 0.45)
 	var target := vmax
 	t.held_for = ""
 

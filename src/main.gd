@@ -35,6 +35,8 @@ var loading: LoadingScreen
 var audio: TrainAudio
 var opposing_plan: SignalPlan
 var opposing_mesh: SignalMesh
+var speed_signage: SpeedSignage
+var _player_boards: Array = []
 var traffic: AiTraffic
 var weather := Weather.Preset.OVERCAST
 ## Real weather, when the session asks for it. See `world/live_weather.gd`.
@@ -290,6 +292,23 @@ func _ready() -> void:
 			cam.look_at(target, Vector3.UP)
 			cam.fov = 40.0
 			cam.make_current.call_deferred()
+	# Debug: --board-view looks at the next speed board on the player's line.
+	if _args.has("board-view"):
+		for b in _player_boards:
+			var bs := float(b.get("placed_s", b["s"]))
+			if bs > physics.s + 5.0:
+				var cam := Camera3D.new()
+				cam.name = "BoardView"
+				add_child(cam)
+				var side := track.left_at(bs) * track.outer_side(0)
+				cam.global_position = track.position_at(bs - 8.0) + Vector3.UP * 2.3 \
+						+ side * 0.6
+				cam.look_at(track.position_at(bs) + Vector3.UP * 2.05 \
+						+ side * SpeedBoardMesh.BOARD_OFFSET, Vector3.UP)
+				cam.fov = 40.0
+				cam.make_current.call_deferred()
+				print("board view: %s %d at %.0f" % [b["kind"], b["kmh"], bs])
+				break
 	if _args.has("top-view"):
 		var top := Camera3D.new()
 		top.name = "TopView"
@@ -495,6 +514,8 @@ func _build_environment() -> void:
 
 
 func _build_track() -> void:
+	# Line speed in Belgian zones of 10 km/h, before anything reads the limit.
+	speed_signage = SpeedSignage.apply(track)
 	var root := Node3D.new()
 	root.name = "PermanentWay"
 	add_child(root)
@@ -522,6 +543,8 @@ func _build_track() -> void:
 	signal_mesh.build(signal_plan, track, sig_root)
 	opposing_mesh = SignalMesh.new()
 	opposing_mesh.build(opposing_plan, track, sig_root)
+	_player_boards = SpeedBoardMesh.build(speed_signage, track, signal_plan, sig_root)
+	SpeedBoardMesh.build(speed_signage, track, opposing_plan, sig_root)
 	_balise_groups = signal_plan.balise_groups()
 	_skip_balises_behind(physics.s)
 
@@ -892,7 +915,7 @@ func _update_cab() -> void:
 ## Screenshot helper: hold power up to the line speed, then coast. Only used
 ## for automated visual checks, never in normal play.
 func _autodrive_step() -> void:
-	var limit := track.speed_limit_at(physics.s)
+	var limit := track.braking_ceiling(physics.s, 1, 0.45)
 	# Stop short of a red signal rather than driving through it, so an automated
 	# run exercises the protection instead of fighting it.
 	var sig := signal_plan.next_signal(physics.s)
