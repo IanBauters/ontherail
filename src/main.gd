@@ -488,6 +488,12 @@ func _build_environment() -> void:
 	sun.name = "Sun"
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_max_distance = 320.0
+	# A small first cascade: the nearest 13 m get most of the shadow map. With
+	# the default (32 m) a shadow texel is several centimetres, and the sun
+	# shadows on the desk and instruments step from texel to texel as the train
+	# moves - which reads as flicker.
+	sun.directional_shadow_split_1 = 0.04
+	sun.directional_shadow_blend_splits = true
 	add_child(sun)
 	_sun = sun
 

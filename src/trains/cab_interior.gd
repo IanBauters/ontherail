@@ -109,7 +109,8 @@ var _faces: Dictionary = {}
 var _controller: Node3D
 var _left_panel: Node3D
 var _right_panel: Node3D
-var _notch_label: Label3D
+var _notch_segments: Array[MeshInstance3D] = []
+var _notch_digit := -1
 var _horn_lever: Node3D
 var _reverser: Node3D
 var _tbl_ack: MeshInstance3D
@@ -304,17 +305,10 @@ func _centre_instruments() -> void:
 	# (10) Traction notch indicator: red figures in a black window.
 	_cbox(Vector3(0.06, 0.10, 0.02), Vector3(-0.335, 0.085, 0.010), DARK)
 	_cbox(Vector3(0.042, 0.07, 0.004), Vector3(-0.335, 0.085, 0.021), "#050506:screen")
-	_notch_label = Label3D.new()
-	_notch_label.text = "0"
-	_notch_label.font_size = 64
-	_notch_label.pixel_size = 0.055 / (64.0 * 0.72)
-	_notch_label.modulate = Color(1.0, 0.18, 0.10)
-	_notch_label.outline_size = 0
-	_notch_label.shaded = false
-	_notch_label.double_sided = false
-	_notch_label.layers = layer
-	_notch_label.position = Vector3(-0.335, 0.085, 0.024)
-	_console.add_child(_notch_label)
+	# A seven-segment digit, slanted like an LCD/LED display font: every
+	# segment is there, the unlit ones faintly visible as on the real unit.
+	_notch_segments = _seven_segment(_console, Vector3(-0.335, 0.085, 0.028), 0.056)
+	_set_digit(0)
 
 	# (11) Catenary voltmeter, 0-4 kV.
 	_gauge("kv", Vector2(-0.215, 0.088), 0.062,
@@ -381,7 +375,7 @@ func _left_instruments() -> void:
 	# (4) Switch block: two rows of seven white rocker switches with a white
 	# legend strip between them.
 	_box(p, Vector3(0.27, 0.15, 0.012), Vector3(0.03, 0.088, 0.006), "#202427:cabin_dark")
-	_box(p, Vector3(0.25, 0.022, 0.004), Vector3(0.03, 0.088, 0.013), "#D8DADB:cabin")
+	_box(p, Vector3(0.25, 0.022, 0.004), Vector3(0.03, 0.088, 0.017), "#D8DADB:cabin")
 	for row in [0.135, 0.040]:
 		for i in 7:
 			var sw := _box(p, Vector3(0.022, 0.036, 0.016),
@@ -404,7 +398,7 @@ func _left_instruments() -> void:
 	kv.shaded = true
 	kv.double_sided = false
 	kv.layers = layer
-	kv.position = Vector3(-0.235, -0.085, 0.012)
+	kv.position = Vector3(-0.235, -0.085, 0.017)
 	p.add_child(kv)
 	# (6) Lamp row: red, a dark legend strip, then red, green, yellow.
 	_box(p, Vector3(0.040, 0.022, 0.008), Vector3(-0.10, -0.030, 0.006), "#9C1A16:cabin_dark")
@@ -472,7 +466,7 @@ func _right_instruments() -> void:
 	var q := QuadMesh.new()
 	q.size = Vector2(0.15, 0.19)
 	scr.mesh = q
-	scr.position = Vector3(gx + 0.015, -0.010, 0.0345)
+	scr.position = Vector3(gx + 0.015, -0.010, 0.039)
 	scr.layers = layer
 	var sm := StandardMaterial3D.new()
 	sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -554,19 +548,21 @@ func _gauge(key: String, at: Vector2, r: float, spec: Dictionary,
 	var q := QuadMesh.new()
 	q.size = Vector2(r * 2.0, r * 2.0)
 	face.mesh = q
-	face.position = Vector3(at.x, at.y, 0.0145)
+	# 6 mm in front of the bezel: closer layers flicker while driving, because
+	# 18 km from the world origin a 32-bit position is only good to ~2 mm.
+	face.position = Vector3(at.x, at.y, 0.020)
 	face.layers = layer
 	face.material_override = _dial_material(key, 512 if key == "speed" else 256,
 			spec)
 	_console.add_child(face)
 	_faces[key] = face
-	_cdisc(Vector3(at.x, at.y, 0.026), r * 0.09, 0.008, "#202224:cabin_dark")
+	_cdisc(Vector3(at.x, at.y, 0.032), r * 0.09, 0.008, "#202224:cabin_dark")
 
 
 func _needle(key: String, at: Vector2, length: float, colour: String,
 		width := 0.006, tail := 0.22) -> void:
 	var pivot := Node3D.new()
-	pivot.position = Vector3(at.x, at.y, 0.022)
+	pivot.position = Vector3(at.x, at.y, 0.027)
 	_console.add_child(pivot)
 	var n := MeshInstance3D.new()
 	var b := BoxMesh.new()
@@ -582,7 +578,7 @@ func _needle(key: String, at: Vector2, length: float, colour: String,
 ## A short marker on the rim of a dial, turned like a needle.
 func _pip(key: String, at: Vector2, radius: float, colour: String) -> void:
 	var pivot := Node3D.new()
-	pivot.position = Vector3(at.x, at.y, 0.021)
+	pivot.position = Vector3(at.x, at.y, 0.026)
 	_console.add_child(pivot)
 	var n := MeshInstance3D.new()
 	var b := BoxMesh.new()
@@ -610,7 +606,10 @@ func _dial_material(key: String, px: int, spec: Dictionary) -> Material:
 	add_child(vp)
 	var m := StandardMaterial3D.new()
 	m.albedo_texture = vp.get_texture()
-	m.roughness = 0.35
+	# Matt: a glossy face mirrors the sky, and on every curve the reflection
+	# sweeps across the figures.
+	m.roughness = 0.85
+	m.metallic_specular = 0.08
 	m.emission_enabled = true
 	m.emission_texture = vp.get_texture()
 	m.emission_energy_multiplier = 0.35
@@ -637,6 +636,63 @@ func _bake_later(vp: SubViewport, m: StandardMaterial3D) -> void:
 	m.albedo_texture = tex
 	m.emission_texture = tex
 	vp.queue_free()
+
+
+## Segments a..g, lit for each figure.
+const SEGMENTS := {
+	0: "abcdef", 1: "bc", 2: "abdeg", 3: "abcdg", 4: "bcfg",
+	5: "acdfg", 6: "acdefg", 7: "abc", 8: "abcdefg", 9: "abcdfg",
+}
+
+
+## A seven-segment digit `h` tall on `parent`, centred at `at` (in the parent's
+## face frame), returned as segments a..g. Leaning 8 degrees forward like the
+## usual LCD and LED display faces.
+func _seven_segment(parent: Node3D, at: Vector3, h: float) -> Array[MeshInstance3D]:
+	var w := h * 0.52
+	var t := h * 0.13
+	var lean := tan(deg_to_rad(8.0))
+	var half := h * 0.5
+	# Centre and size of each segment in the upright digit.
+	var spec := {
+		"a": [Vector2(0, half - t * 0.5), Vector2(w - t, t)],
+		"g": [Vector2(0, 0), Vector2(w - t, t)],
+		"d": [Vector2(0, -half + t * 0.5), Vector2(w - t, t)],
+		"f": [Vector2(-w * 0.5 + t * 0.5, half * 0.5), Vector2(t, half - t)],
+		"b": [Vector2(w * 0.5 - t * 0.5, half * 0.5), Vector2(t, half - t)],
+		"e": [Vector2(-w * 0.5 + t * 0.5, -half * 0.5), Vector2(t, half - t)],
+		"c": [Vector2(w * 0.5 - t * 0.5, -half * 0.5), Vector2(t, half - t)],
+	}
+	var out: Array[MeshInstance3D] = []
+	for key in ["a", "b", "c", "d", "e", "f", "g"]:
+		var c: Vector2 = spec[key][0]
+		var sz: Vector2 = spec[key][1]
+		var mi := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		# Slightly short of the corners so the segments read as separate bars.
+		bm.size = Vector3(sz.x * (0.82 if sz.x > sz.y else 1.0),
+				sz.y * (0.86 if sz.y > sz.x else 1.0), 0.002)
+		mi.mesh = bm
+		mi.layers = layer
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.position = at + Vector3(c.x + c.y * lean, c.y, 0)
+		# Vertical bars lean with the face; horizontal ones only shift.
+		if sz.y > sz.x:
+			mi.transform.basis = Basis(Vector3(1, 0, 0), Vector3(lean, 1, 0).normalized(), Vector3(0, 0, 1))
+		parent.add_child(mi)
+		out.append(mi)
+	return out
+
+
+func _set_digit(n: int) -> void:
+	if n == _notch_digit or _notch_segments.is_empty():
+		return
+	_notch_digit = n
+	var on: String = SEGMENTS.get(n, "")
+	var keys := "abcdefg"
+	for i in 7:
+		var lit := on.contains(keys[i])
+		_notch_segments[i].material_override = _mat("#FF2A14:lamp") if lit else _mat("#220504:screen")
 
 
 ## An unlit lamp: its own colour, much darker.
@@ -717,10 +773,7 @@ func update_instruments(kmh: float, _limit_kmh: float, power: int, brake: float,
 	_set_needle("bc", bc, 0.0, 6.0)
 	_set_needle("kv", 3.25, 0.0, 4.0)
 	_set_needle("amp", clampf(amps, -1000.0, 1000.0), -1000.0, 1000.0)
-	if _notch_label != null:
-		var txt := str(power)
-		if _notch_label.text != txt:
-			_notch_label.text = txt
+	_set_digit(clampi(power, 0, 9))
 	if _controller != null:
 		# As on the MS96: push the handle forward (away from the driver) for
 		# traction, P7 all the way forward; pull it back for the brake, EB
