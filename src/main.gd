@@ -37,6 +37,8 @@ var opposing_plan: SignalPlan
 var opposing_mesh: SignalMesh
 var speed_signage: SpeedSignage
 var _player_boards: Array = []
+## Until when the cab's horn lever is shown pushed, for the horn sound.
+var _horn_until_ms := 0
 var traffic: AiTraffic
 var weather := Weather.Preset.OVERCAST
 ## Real weather, when the session asks for it. See `world/live_weather.gd`.
@@ -217,7 +219,8 @@ func _ready() -> void:
 	hud.acknowledge.connect(func(held: bool) -> void: protection.acknowledge(held))
 	hud.horn_pressed.connect(func() -> void:
 		if audio:
-			audio.horn())
+			audio.horn()
+			_horn_until_ms = Time.get_ticks_msec() + 900)
 	hud.set_camera_name(cameras.current_name())
 	hud.apply_difficulty(session.difficulty)
 	# `--no-hud` hides the driving overlay. Screenshots of the cab are the
@@ -909,7 +912,10 @@ func _update_cab() -> void:
 	var sys := "ETCS" if session.protection_mode == Protection.Mode.ETCS else "TBL1+"
 	visual.cab.update_instruments(physics.speed_kmh(), limit, physics.power_step,
 			physics.brake_fraction(), physics.emergency, physics.traction_force,
-			physics.v, physics.doors_open, _clock_text(), tgt_v, tgt_d, sys, "")
+			physics.v, physics.doors_open, _clock_text(), tgt_v, tgt_d, sys, "",
+			protection != null and protection.ack_pending,
+			protection != null and protection.tbl_state == "FU",
+			1 if Time.get_ticks_msec() < _horn_until_ms else 0)
 
 
 ## Screenshot helper: hold power up to the line speed, then coast. Only used
@@ -1263,6 +1269,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_H:
 			if audio:
 				audio.horn()
+				_horn_until_ms = Time.get_ticks_msec() + 900
 			return
 		_:
 			return
