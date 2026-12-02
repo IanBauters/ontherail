@@ -45,7 +45,7 @@ const FLOOR_Y := 1.10
 
 ## ESTIMATED. Driver's eye, relative to the car's front face.
 const EYE_X := -0.40
-const EYE_Y := 2.42
+const EYE_Y := 2.72
 const EYE_FROM_FRONT := 1.58
 
 ## ESTIMATED. Windscreen aperture.

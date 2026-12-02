@@ -72,9 +72,9 @@ func build(visual: TrainVisual) -> void:
 	# 50 degrees vertical is 78 across - still wider than a photograph, which
 	# is what a driving view wants, but close to what the eye accepts. Narrower
 	# than about 44 and the cab becomes a corridor.
-	# Level with the line ahead: the windscreen takes the top 70% of the frame
-	# and the desk with its instruments the bottom 30%.
-	cab.rotation_degrees.x = 2.0
+	# Seated high and looking down the line: the windscreen takes the top 70%
+	# of the frame and the desk with its instruments the bottom 30%.
+	cab.rotation_degrees.x = -14.0
 	cab.fov = 54.0
 
 	# Exterior views: a three-quarter shot of each driving end, close enough
