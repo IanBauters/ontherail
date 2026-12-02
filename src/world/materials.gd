@@ -90,7 +90,8 @@ static var _ortho_mats: Array[ShaderMaterial] = []
 static var _ortho_shader: Shader
 
 
-static func ortho_material(key: String, tint: Color, rough := 0.95) -> Material:
+static func ortho_material(key: String, tint: Color, rough := 0.95,
+		grass := 0.0) -> Material:
 	return _cached("ortho_" + key, func() -> Material:
 		if _ortho_shader == null:
 			_ortho_shader = load("res://src/shaders/ortho_ground.gdshader")
@@ -98,6 +99,7 @@ static func ortho_material(key: String, tint: Color, rough := 0.95) -> Material:
 		m.shader = _ortho_shader
 		m.set_shader_parameter("fallback_tint", tint)
 		m.set_shader_parameter("roughness_val", rough)
+		m.set_shader_parameter("grass", grass)
 		_ortho_mats.append(m)
 		return m)
 
@@ -113,7 +115,7 @@ static func ortho_set_window(tex: Texture2D, window: Vector4, basis: Dictionary)
 
 
 static func ground() -> Material:
-	return ortho_material("ground", Color(0.42, 0.46, 0.33))
+	return ortho_material("ground", Color(0.42, 0.46, 0.33), 0.95, 1.0)
 
 
 static func ground_plain() -> Material:
@@ -175,13 +177,9 @@ static func catenary() -> Material:
 ## yellow safety line is drawn as a separate accent material because it is the
 ## one strong colour on an otherwise grey platform and it is what tells the eye
 ## where the platform ends.
+## Platform paving: concrete slabs with speckle and stains (detail mode 1).
 static func platform() -> Material:
-	return _cached("platform", func() -> Material:
-		var m := StandardMaterial3D.new()
-		m.albedo_color = srgb(0.56, 0.55, 0.52)
-		m.roughness = 1.0
-		m.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
-		return m)
+	return detail("platform", 1, "#8C8A85")
 
 
 static func platform_edge() -> Material:
@@ -269,12 +267,23 @@ static func building() -> Material:
 	return detail("building", 2, "#FFFFFF", true)
 
 
+## Lineside buildings: brick, render, cladding, tiles and windows, all drawn by
+## building.gdshader from the per-vertex class the scenery emitter writes.
+static var _buildings: ShaderMaterial
+
+static func buildings() -> ShaderMaterial:
+	if _buildings == null:
+		_buildings = ShaderMaterial.new()
+		_buildings.shader = load("res://src/shaders/building.gdshader")
+	return _buildings
+
+
 static func road() -> Material:
 	return ortho_material("road", Color(1, 1, 1), 0.9)
 
 
 static func landuse() -> Material:
-	return ortho_material("landuse", Color(1, 1, 1))
+	return ortho_material("landuse", Color(1, 1, 1), 0.95, 0.6)
 
 
 static func water() -> Material:

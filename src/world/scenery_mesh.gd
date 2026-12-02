@@ -102,17 +102,38 @@ const LANDUSE_TINTS := {
 	"allotments": Color(0.46, 0.48, 0.30),
 }
 
-## Building wall tints, sRGB. A small palette cycled by footprint hash, because
-## real streets are mixed brick, render and concrete and a single colour reads
-## as a model village.
-const WALL_TINTS := [
-	Color(0.62, 0.44, 0.36),   # brick
-	Color(0.72, 0.68, 0.60),   # pale render
-	Color(0.58, 0.55, 0.50),   # grey render
-	Color(0.50, 0.42, 0.36),   # dark brick
-	Color(0.76, 0.74, 0.69),   # whitewash
-	Color(0.45, 0.47, 0.48),   # concrete
+## Wall finishes of Flemish streets, sRGB, with the shader class they use
+## (see building.gdshader). Mostly red and brown brick, some yellow brick, and
+## a share of painted render - picked per building by footprint hash.
+const HOUSE_WALLS := [
+	[Color(0.56, 0.27, 0.19), 1.0],    # red brick
+	[Color(0.60, 0.32, 0.21), 1.0],    # orange-red brick
+	[Color(0.46, 0.28, 0.21), 1.0],    # brown brick
+	[Color(0.52, 0.24, 0.18), 1.0],    # dark red brick
+	[Color(0.70, 0.58, 0.42), 1.0],    # yellow brick
+	[Color(0.62, 0.40, 0.30), 1.0],    # pale red brick
+	[Color(0.88, 0.87, 0.83), 0.75],   # white render
+	[Color(0.80, 0.77, 0.70), 0.75],   # cream render
+	[Color(0.62, 0.62, 0.60), 0.75],   # grey render
 ]
+## Roof colours: anthracite tiles dominate, then red, brown and slate.
+const ROOF_TINTS := [
+	Color(0.20, 0.21, 0.23), Color(0.22, 0.22, 0.24), Color(0.17, 0.18, 0.19),
+	Color(0.25, 0.26, 0.28), Color(0.19, 0.19, 0.20),
+	Color(0.40, 0.19, 0.14), Color(0.34, 0.17, 0.13),
+	Color(0.30, 0.22, 0.18), Color(0.26, 0.28, 0.31),
+]
+## Industrial cladding: grey, blue-grey, green-grey and off-white panels.
+const SHED_WALLS := [
+	Color(0.66, 0.68, 0.69), Color(0.44, 0.50, 0.54), Color(0.50, 0.55, 0.48),
+	Color(0.78, 0.78, 0.75), Color(0.56, 0.58, 0.60), Color(0.36, 0.40, 0.44),
+]
+## Building types that get a pitched roof when the footprint allows it.
+const PITCHED := ["house", "detached", "semidetached_house", "terrace", "yes",
+		"farm", "barn", "church", "chapel", "school", "residential", "farm_auxiliary"]
+## Building types clad as sheds.
+const SHEDS := ["industrial", "warehouse", "retail", "commercial", "service",
+		"hangar", "manufacture", "garages", "roof"]
 
 
 class MeshBuffer:
@@ -130,6 +151,8 @@ class MeshBuffer:
 	var positions := PackedVector3Array()
 	var normals := PackedVector3Array()
 	var colours := PackedColorArray()
+	## Only filled by the building emitter; other layers leave it empty.
+	var uvs := PackedVector2Array()
 
 	func tri(a: Vector3, b: Vector3, c: Vector3, n: Vector3,
 			tint: Color) -> void:
@@ -139,6 +162,38 @@ class MeshBuffer:
 		for i in 3:
 			normals.push_back(n)
 			colours.push_back(tint)
+		if not uvs.is_empty():
+			for i in 3:
+				uvs.push_back(Vector2.ZERO)
+
+	## Triangle with surface coordinates for the building shader.
+	func tri_uv(a: Vector3, b: Vector3, c: Vector3, n: Vector3, tint: Color,
+			ua: Vector2, ub: Vector2, uc: Vector2) -> void:
+		if uvs.size() < positions.size():
+			uvs.resize(positions.size())
+		positions.push_back(a)
+		positions.push_back(c)
+		positions.push_back(b)
+		uvs.push_back(ua)
+		uvs.push_back(uc)
+		uvs.push_back(ub)
+		for i in 3:
+			normals.push_back(n)
+			colours.push_back(tint)
+
+	## Wall quad from a-b at the foot to the given heights, facing `n`, with
+	## (along, height) coordinates; `u0` is where along the wall it starts.
+	func wall_uv(a: Vector3, b: Vector3, ya: float, yb: float, n: Vector3,
+			tint: Color, u0: float, ground: float) -> void:
+		var len := Vector2(a.x, a.z).distance_to(Vector2(b.x, b.z))
+		var qa := Vector3(a.x, ya, a.z)
+		var qb := Vector3(b.x, yb, b.z)
+		var A := Vector2(u0, a.y - ground)
+		var B := Vector2(u0 + len, b.y - ground)
+		var QA := Vector2(u0, ya - ground)
+		var QB := Vector2(u0 + len, yb - ground)
+		tri_uv(a, b, qb, n, tint, A, B, QB)
+		tri_uv(a, qb, qa, n, tint, A, QB, QA)
 
 	## Quad whose front face points along `n`.
 	func quad_n(a: Vector3, b: Vector3, c: Vector3, d: Vector3, n: Vector3,
@@ -175,6 +230,10 @@ class MeshBuffer:
 		arrays[Mesh.ARRAY_VERTEX] = positions
 		arrays[Mesh.ARRAY_NORMAL] = normals
 		arrays[Mesh.ARRAY_COLOR] = colours
+		if not uvs.is_empty():
+			if uvs.size() < positions.size():
+				uvs.resize(positions.size())
+			arrays[Mesh.ARRAY_TEX_UV] = uvs
 		var mesh := ArrayMesh.new()
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		return mesh
@@ -405,13 +464,9 @@ static func _emit_building(ft: Dictionary, props: Dictionary, geom: Dictionary,
 
 	# World-space footprint, minus the closing duplicate.
 	var poly := PackedVector2Array()
-	var lambert := PackedVector2Array()
 	for i in ring.size() - 1:
 		var c: Array = ring[i]
-		var ex := float(c[0])
-		var ny := float(c[1])
-		lambert.append(Vector2(ex, ny))
-		var w := TrackData.world_from_basis(basis, ex, ny, 0.0)
+		var w := TrackData.world_from_basis(basis, float(c[0]), float(c[1]), 0.0)
 		poly.append(Vector2(w.x, w.z))
 	if poly.size() < 3:
 		return false
@@ -424,7 +479,6 @@ static func _emit_building(ft: Dictionary, props: Dictionary, geom: Dictionary,
 	var g := ground.ground_at(centroid.x, centroid.y)
 	var base_y := float(g["y"])
 	var off := float(g["offset"])
-
 	# Buildings further out than the corridor profile describes are dropped:
 	# they would sit on invented ground that the mesh does not draw.
 	if off > 440.0:
@@ -432,50 +486,193 @@ static func _emit_building(ft: Dictionary, props: Dictionary, geom: Dictionary,
 
 	var btype := str(props.get("building", "yes"))
 	var height: float = BUILDING_HEIGHTS.get(btype, 7.5)
-	# Deterministic per-building variation, so a terrace is not a flat wall.
-	var h := _hash2(centroid) 
+	var h := _hash2(centroid)
 	height *= 0.88 + float(h % 25) / 100.0
 
-	var chunk := ground.chunk_of(int(g["index"]))
-	var wall_key := "building|%03d" % chunk
-	var st := _tool(buckets, wall_key)
-
-	var tint: Color = WALL_TINTS[h % WALL_TINTS.size()]
-	var top_y := base_y + height
-	var centre3 := Vector3(centroid.x, base_y + height * 0.5, centroid.y)
-
-	# Walls. Every edge faces outward from the centroid, so the winding is
-	# decided per edge rather than assumed - a reversed wall shows as a hole.
+	# Footprint area and its oriented box, along the longest edge.
+	var area := 0.0
+	var longest := 0.0
+	var axis := Vector2.RIGHT
 	for i in poly.size():
 		var a := poly[i]
 		var b := poly[(i + 1) % poly.size()]
-		if a.distance_to(b) < 0.05:
+		area += a.x * b.y - b.x * a.y
+		var e := b - a
+		if e.length() > longest:
+			longest = e.length()
+			axis = e.normalized()
+	area = absf(area) * 0.5
+	var perp := Vector2(-axis.y, axis.x)
+	var umin := INF
+	var umax := -INF
+	var vmin := INF
+	var vmax := -INF
+	for p in poly:
+		var q := p - centroid
+		umin = minf(umin, q.dot(axis))
+		umax = maxf(umax, q.dot(axis))
+		vmin = minf(vmin, q.dot(perp))
+		vmax = maxf(vmax, q.dot(perp))
+	var box_area := (umax - umin) * (vmax - vmin)
+	var rect := area / maxf(box_area, 0.01)
+
+	var shed := btype in SHEDS or (btype == "yes" and area > 600.0)
+	var small := btype in ["garage", "garages", "shed"] or area < 22.0
+	var pitched := (btype in PITCHED) and not shed and rect > 0.72 \
+			and minf(umax - umin, vmax - vmin) < 15.0 and area < 450.0 and not small
+
+	var chunk := ground.chunk_of(int(g["index"]))
+	var st := _tool(buckets, "building|%03d" % chunk)
+	if st.uvs.is_empty():
+		st.uvs.resize(st.positions.size())
+
+	var wall_col: Color
+	var wall_cls: float
+	if shed:
+		wall_col = SHED_WALLS[h % SHED_WALLS.size()]
+		wall_cls = 0.25
+	elif small:
+		var pick: Array = HOUSE_WALLS[h % 6]
+		wall_col = pick[0]
+		wall_cls = 0.5
+	else:
+		var pick: Array = HOUSE_WALLS[h % HOUSE_WALLS.size()]
+		wall_col = pick[0]
+		wall_cls = pick[1]
+	var tint := Color(wall_col.r, wall_col.g, wall_col.b, wall_cls)
+	var top_y := base_y + height
+	var centre3 := Vector3(centroid.x, base_y + height * 0.5, centroid.y)
+
+	# Walls, each facing away from the centroid, with (along, height)
+	# coordinates. Windows are centred on each wall.
+	for i in poly.size():
+		var a := poly[i]
+		var b := poly[(i + 1) % poly.size()]
+		var len := a.distance_to(b)
+		if len < 0.05:
 			continue
 		var pa := Vector3(a.x, base_y, a.y)
 		var pb := Vector3(b.x, base_y, b.y)
-		var qa := Vector3(a.x, top_y, a.y)
-		var qb := Vector3(b.x, top_y, b.y)
-		st.quad_outward(pa, pb, qb, qa, centre3, tint)
+		# Front face is the side where (b - a) x up points.
+		var n := (pb - pa).cross(Vector3.UP).normalized()
+		var mid := Vector3((a.x + b.x) * 0.5, centre3.y, (a.y + b.y) * 0.5)
+		if n.dot(mid - centre3) < 0.0:
+			n = -n
+			var t := pa
+			pa = pb
+			pb = t
+		var u0 := -fmod(len, 3.3) * 0.5
+		# A wall too short for a window gets none: it is a gable end or a
+		# party wall stub.
+		var wt := tint
+		if len < 2.6 and wall_cls > 0.6:
+			wt.a = 0.5 if wall_cls > 0.9 else 0.62
+		st.wall_uv(pa, pb, top_y, top_y, n, wt, u0 if len >= 2.6 else 0.0, base_y)
 
-	# Roof: a fan from the footprint centroid.
-	#
-	# Geometry2D.triangulate_polygon is correct for any simple polygon, but it
-	# allocates a PackedVector2Array per call and 26,000 buildings made it the
-	# dominant cost of the whole scenery build. A centroid fan is exact for
-	# convex footprints (which is most of them) and covers a star-shaped one
-	# without overlap; for a strongly concave footprint the triangles can
-	# overlap slightly, which is invisible because they are coplanar, share one
-	# colour, and are seen from below at roof height.
-	var roof_tint := Color(tint.r * 0.55, tint.g * 0.55, tint.b * 0.58)
-	var n := poly.size()
-	for i in n:
-		var a2 := poly[i]
-		var b2 := poly[(i + 1) % n]
-		st.tri(Vector3(centroid.x, top_y, centroid.y),
-				Vector3(a2.x, top_y, a2.y),
-				Vector3(b2.x, top_y, b2.y),
-				Vector3.UP, roof_tint)
+	var roof_col: Color = ROOF_TINTS[(h / 7) % ROOF_TINTS.size()]
+	if pitched:
+		_pitched_roof(st, centroid, axis, perp, umin, umax, vmin, vmax, top_y,
+				base_y, btype, tint, roof_col)
+	else:
+		# Flat roof: bitumen, with a low parapet look from the darker edge.
+		var flat := Color(0.30, 0.30, 0.31, 0.10) if not shed \
+				else Color(0.52, 0.53, 0.54, 0.10)
+		var n := poly.size()
+		for i in n:
+			var a2 := poly[i]
+			var b2 := poly[(i + 1) % n]
+			st.tri_uv(Vector3(centroid.x, top_y, centroid.y),
+					Vector3(a2.x, top_y, a2.y),
+					Vector3(b2.x, top_y, b2.y),
+					Vector3.UP, flat, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO)
 	return true
+
+
+## A gable roof over the footprint's oriented box, with a small overhang and
+## brick gable triangles at the ends.
+##
+## Which way the ridge runs: along the long side, except on a narrow, deep
+## house (a terraced house, front narrower than 8 m), where the ridge runs
+## parallel to the street and the gables are the party walls - which is how a
+## Flemish row of houses reads from the train.
+static func _pitched_roof(st: MeshBuffer, c: Vector2, axis: Vector2, perp: Vector2,
+		umin: float, umax: float, vmin: float, vmax: float, eave: float,
+		ground: float, btype: String, wall: Color, roof: Color) -> void:
+	var lu := umax - umin
+	var lv := vmax - vmin
+	var ridge_dir := axis
+	var across := perp
+	var r0 := umin
+	var r1 := umax
+	var a0 := vmin
+	var a1 := vmax
+	var terrace_like := minf(lu, lv) < 8.0 and maxf(lu, lv) / maxf(minf(lu, lv), 0.1) > 1.35
+	if (terrace_like and lu > lv) or (not terrace_like and lv > lu):
+		ridge_dir = perp
+		across = axis
+		r0 = vmin
+		r1 = vmax
+		a0 = umin
+		a1 = umax
+	var half := (a1 - a0) * 0.5
+	var pitch := deg_to_rad(52.0 if btype in ["church", "chapel"] else 40.0)
+	var rise := minf(half * tan(pitch), 6.0 if btype in ["church", "chapel"] else 4.6)
+	var ov := 0.35
+	var am := (a0 + a1) * 0.5
+	# Corners in (along ridge, across) space, then world.
+	var P := func(r: float, a: float, y: float) -> Vector3:
+		var q := c + ridge_dir * r + across * a
+		return Vector3(q.x, y, q.y)
+	var e_lo := eave - ov * tan(pitch) * 0.6
+	var ra := r0 - ov * 0.5
+	var rb := r1 + ov * 0.5
+	var top := eave + rise
+	# Two slopes. UV: x along the ridge, y down the slope from the ridge.
+	var slope_len := sqrt((half + ov) * (half + ov) + (top - e_lo) * (top - e_lo))
+	for side in [-1.0, 1.0]:
+		var edge_a: float = am + side * (half + ov)
+		var p1: Vector3 = P.call(ra, edge_a, e_lo)
+		var p2: Vector3 = P.call(rb, edge_a, e_lo)
+		var p3: Vector3 = P.call(rb, am, top)
+		var p4: Vector3 = P.call(ra, am, top)
+		var u1 := Vector2(0, slope_len)
+		var u2 := Vector2(rb - ra, slope_len)
+		var u3 := Vector2(rb - ra, 0)
+		var u4 := Vector2(0, 0)
+		var n := (p2 - p1).cross(p4 - p1)
+		if n.y < 0.0:
+			# Reverse the winding so the tiles face the sky.
+			var tp := p2
+			p2 = p4
+			p4 = tp
+			var tu := u2
+			u2 = u4
+			u4 = tu
+			n = -n
+		n = n.normalized()
+		var col := Color(roof.r, roof.g, roof.b, 0.0)
+		st.tri_uv(p1, p2, p3, n, col, u1, u2, u3)
+		st.tri_uv(p1, p3, p4, n, col, u1, u3, u4)
+		# Underside of the overhang, so the roof is not paper-thin from below.
+		st.tri(p1, p3, p2, -n, Color(0.12, 0.12, 0.12, 0.5))
+		st.tri(p1, p4, p3, -n, Color(0.12, 0.12, 0.12, 0.5))
+	# Gable triangles at both ends, in the wall's own finish, no windows.
+	var gw := Color(wall.r, wall.g, wall.b, 0.5 if wall.a > 0.9 else 0.62)
+	for end in [r0, r1]:
+		var g1: Vector3 = P.call(end, a0, eave)
+		var g2: Vector3 = P.call(end, a1, eave)
+		var g3: Vector3 = P.call(end, am, top)
+		var ug1 := Vector2(0, eave - ground)
+		var ug2 := Vector2(a1 - a0, eave - ground)
+		var out := Vector3(ridge_dir.x, 0, ridge_dir.y) * (1.0 if end == r1 else -1.0)
+		if (g2 - g1).cross(g3 - g1).dot(out) < 0.0:
+			var tg := g1
+			g1 = g2
+			g2 = tg
+			var tu := ug1
+			ug1 = ug2
+			ug2 = tu
+		st.tri_uv(g1, g2, g3, out, gw, ug1, ug2, Vector2(half, top - ground))
 
 
 static func _emit_flat(ft: Dictionary, props: Dictionary, geom: Dictionary,
@@ -506,7 +703,16 @@ static func _emit_flat(ft: Dictionary, props: Dictionary, geom: Dictionary,
 	if float(g["offset"]) > 440.0:
 		return false
 
-	var y := float(g["y"]) + y_offset
+	# The sheet is flat, so seat it at the lowest ground under its outline, not
+	# at its centre: an area that reaches the railway would otherwise hang at
+	# the height of the fields over the cess and across the platforms.
+	var y_min := float(g["y"])
+	var stride := maxi(1, poly.size() / 48)
+	for i in range(0, poly.size(), stride):
+		var gv := ground.ground_at(poly[i].x, poly[i].y)
+		if float(gv["offset"]) < 440.0:
+			y_min = minf(y_min, float(gv["y"]))
+	var y := y_min + y_offset
 	var chunk := ground.chunk_of(int(g["index"]))
 	var st := _tool(buckets, "%s|%03d" % [kind, chunk])
 
@@ -749,7 +955,7 @@ static func _emit_crossing_furniture(ft: Dictionary, geom: Dictionary,
 static func _material_for(kind: String) -> Material:
 	match kind:
 		"building":
-			return Materials.building()
+			return Materials.buildings()
 		"road":
 			return Materials.road()
 		"water", "waterway":

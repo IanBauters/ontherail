@@ -529,7 +529,7 @@ func _build_track() -> void:
 	SideTracks.build(track, root)
 	TrackMesh.build_ground(track, root)
 	TrackMesh.build_catenary(track, root)
-	TrackMesh.build_vegetation(track, root)
+	Vegetation.build(track, root)
 	StationMesh.build(track, root)
 	if not _args.has("no-scenery"):
 		SceneryMesh.build(track, root)
@@ -866,6 +866,8 @@ func _process(delta: float) -> void:
 	if _station_light_timer > 0.5:
 		_station_light_timer = 0.0
 		StationMesh.update_lights(train_root.global_position, _darkness)
+		# Windows light up from dusk, as the station lamps do.
+		Materials.buildings().set_shader_parameter("night", smoothstep(0.15, 0.6, _darkness))
 	_update_sleepers(false)
 	_update_traffic_transforms()
 	_update_weather_fx()
