@@ -486,13 +486,16 @@ func _build_environment() -> void:
 	# 0.558-albedo panel clips.
 	var sun := DirectionalLight3D.new()
 	sun.name = "Sun"
-	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	# Four cascades: 10 m for the cab (fine enough that shadows on the desk do
+	# not step texel to texel as the train moves - that read as flicker), 64 m
+	# for the track (rails are 7 cm wide and their shadows need ~3 cm texels,
+	# or they stop dead part-way along the line), then the scenery. Blended, so
+	# no cascade edge shows as a line across the track.
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_max_distance = 320.0
-	# A small first cascade: the nearest 13 m get most of the shadow map. With
-	# the default (32 m) a shadow texel is several centimetres, and the sun
-	# shadows on the desk and instruments step from texel to texel as the train
-	# moves - which reads as flicker.
-	sun.directional_shadow_split_1 = 0.04
+	sun.directional_shadow_split_1 = 0.03
+	sun.directional_shadow_split_2 = 0.20
+	sun.directional_shadow_split_3 = 0.50
 	sun.directional_shadow_blend_splits = true
 	add_child(sun)
 	_sun = sun

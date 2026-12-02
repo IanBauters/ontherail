@@ -63,12 +63,19 @@ void fragment() {
 	vec3 n = normalize(wnorm);
 
 	if (mode == 0) {
+		// Ballast fades out over a longer distance than the other surfaces, and
+		// into the *average* of its pattern rather than the plain base colour:
+		// stones with dark gaps between them average about 0.7 of the base, so
+		// fading to the base drew a light band across the track where the
+		// pattern ended.
+		float bdetail = 1.0 - smoothstep(30.0, 140.0, dist);
 		vec3 c = cells(wpos.xz * 22.0);
 		float edge = smoothstep(0.0, 0.18, c.y - c.x);
 		float stone = 0.72 + 0.5 * c.z;
 		vec3 tint = mix(vec3(0.92, 0.90, 0.86), vec3(0.75, 0.74, 0.76), hash12(vec2(c.z * 91.0, 3.0)));
 		vec3 pat = col * tint * stone * mix(0.35, 1.0, edge);
-		col = mix(col, pat, detail);
+		vec3 avg = col * vec3(0.835, 0.82, 0.81) * 0.97 * 0.86;
+		col = mix(avg, pat, bdetail);
 	} else if (mode == 1) {
 		vec3 c = cells(wpos.xz * 60.0 + wpos.y * 13.0);
 		float speck = 0.9 + 0.2 * c.z;
